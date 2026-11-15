@@ -37,25 +37,20 @@
               >
                 <span>{{ col.label }}</span>
                 @if (col.sortable) {
-                  <span
-                    class="inline-flex items-center text-slate-400 dark:text-slate-500 w-3.5 h-3.5 transition-[transform] duration-200"
-                  >
+                  <span class="inline-flex items-center text-slate-400 dark:text-slate-500 w-3.5 h-3.5">
                     @if (sortKeySignal() === col.key) {
-                      @if (sortDirectionSignal() === 'asc') {
-                        <app-icon name="arrow-up" class="w-3.5 h-3.5 text-[var(--color-primary)]" />
-                      } @else if (sortDirectionSignal() === 'desc') {
-                        <app-icon
-                          name="arrow-down"
-                          class="w-3.5 h-3.5 text-[var(--color-primary)]"
-                        />
-                      }
+                      <app-icon
+                        name="arrow-up"
+                        class="w-3.5 h-3.5 text-[var(--color-primary)] transition-transform duration-200 shrink-0 origin-center"
+                        [class.rotate-180]="sortDirectionSignal() === 'desc'"
+                      />
                     } @else {
                       <span
-                        class="opacity-0 group-hover:opacity-100 transition-opacity w-3.5 h-3.5"
+                        class="opacity-0 group-hover:opacity-100 transition-opacity w-3.5 h-3.5 inline-flex items-center justify-center"
                       >
                         <app-icon
                           name="chevron-down"
-                          class="w-3.5 h-3.5 text-slate-300 dark:text-slate-600"
+                          class="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 shrink-0"
                         />
                       </span>
                     }

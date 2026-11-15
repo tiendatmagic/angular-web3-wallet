@@ -16,8 +16,9 @@
     "
   >
     <app-icon
-      [name]="stateService.isSidebarCollapsed() ? 'chevron-right' : 'chevron-left'"
-      class="w-4.5 h-4.5"
+      name="chevron-left"
+      class="w-4.5 h-4.5 transition-transform duration-300 shrink-0 origin-center"
+      [class.rotate-180]="stateService.isSidebarCollapsed()"
     />
   </button>
 

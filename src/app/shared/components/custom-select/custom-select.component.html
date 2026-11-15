@@ -1,4 +1,4 @@
-﻿<div class="{{ containerClass }} select-none" [class.opacity-60]="disabled">
+<div class="{{ containerClass }} select-none" [class.opacity-60]="disabled">
   <button
     type="button"
     #triggerBtn
@@ -23,7 +23,7 @@
     </span>
     <app-icon
       name="chevron-down"
-      class="w-4 h-4 text-slate-400 transition-[transform] duration-200 shrink-0 ml-2"
+      class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2 origin-center"
       [class.rotate-180]="isOpen()"
       [class.text-primary]="isOpen()"
       strokeWidth="2.5"

@@ -58,8 +58,8 @@
         @if (showChevron) {
           <app-icon
             [name]="triggerIcon || 'chevron-down'"
-            class="w-4 h-4 transition-transform duration-200 opacity-70 shrink-0 ml-1.5"
-            [ngClass]="{ 'rotate-180': isOpen() }"
+            class="w-4 h-4 transition-transform duration-200 opacity-70 shrink-0 ml-1.5 origin-center"
+            [class.rotate-180]="isOpen()"
           ></app-icon>
         }
       }
