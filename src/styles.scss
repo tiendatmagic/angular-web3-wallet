@@ -962,25 +962,34 @@ body.dark ::-webkit-scrollbar-thumb {
   @apply text-violet-600 dark:text-violet-400 font-semibold;
 }
 .tok-string {
-  @apply text-green-700 dark:text-green-400;
+  @apply text-emerald-700 dark:text-emerald-400;
 }
 .tok-comment {
-  @apply text-slate-500 italic;
+  @apply text-slate-400 dark:text-slate-500 italic;
 }
 .tok-number {
-  @apply text-orange-700 dark:text-orange-400;
+  @apply text-amber-700 dark:text-amber-400;
 }
 .tok-function {
-  @apply text-sky-600 dark:text-sky-400;
+  @apply text-blue-600 dark:text-sky-400;
 }
 .tok-decorator {
   @apply text-pink-600 dark:text-pink-400 font-medium;
 }
 .tok-tag {
-  @apply text-rose-600 dark:text-rose-500 font-semibold;
+  @apply text-rose-600 dark:text-rose-400 font-semibold;
 }
 .tok-attr {
-  @apply text-cyan-600 dark:text-cyan-400;
+  @apply text-sky-700 dark:text-cyan-300;
+}
+.tok-angular {
+  @apply text-fuchsia-700 dark:text-fuchsia-400 font-medium;
+}
+.tok-type {
+  @apply text-teal-700 dark:text-teal-300;
+}
+.tok-punct {
+  @apply text-slate-400 dark:text-slate-500;
 }
 
 .alert-info-soft {

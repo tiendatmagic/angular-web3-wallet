@@ -86,4 +86,44 @@ describe('CodeBlockComponent', () => {
     expect(component.copied()).toBe(true);
     expect(mockWriteText).toHaveBeenCalledWith('const x = 10;');
   });
+
+  it('should highlight HTML tags, attributes, Angular bindings, strings, and interpolation accurately', () => {
+    component.language = 'html';
+    component.code = [
+      '<app-custom-switch',
+      '  class="block w-full"',
+      '  [checked]="demoMultiple()"',
+      '  (checkedChange)="toggle($event)"',
+      '/>',
+      `{{ 'showcase.title' | translate }}`
+    ].join('\n');
+    fixture.detectChanges();
+
+    const lines = component.lineList();
+    expect(lines[0].html).toContain('<span class="tok-tag">app-custom-switch</span>');
+    expect(lines[1].html).toContain('<span class="tok-attr">class</span>');
+    expect(lines[1].html).toContain('<span class="tok-string">&quot;block w-full&quot;</span>');
+    expect(lines[2].html).toContain('<span class="tok-angular">[checked]</span>');
+    expect(lines[2].html).toContain('<span class="tok-string">&quot;demoMultiple()&quot;</span>');
+    expect(lines[3].html).toContain('<span class="tok-angular">(checkedChange)</span>');
+    expect(lines[5].html).toContain('<span class="tok-string">&#39;showcase.title&#39;</span>');
+    expect(lines[5].html).toContain('<span class="tok-keyword">|</span>');
+  });
+
+  it('should highlight TypeScript types, object keys, and escape script tags safely', () => {
+    component.language = 'typescript';
+    component.code = [
+      'export class DemoComponent {',
+      '  selector: \'app-demo\',',
+      '  raw = "<script>alert(1)</script>";',
+      '}'
+    ].join('\n');
+    fixture.detectChanges();
+
+    const lines = component.lineList();
+    expect(lines[0].html).toContain('<span class="tok-keyword">export</span>');
+    expect(lines[0].html).toContain('<span class="tok-type">DemoComponent</span>');
+    expect(lines[1].html).toContain('<span class="tok-attr">selector</span>');
+    expect(lines[2].html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+  });
 });
