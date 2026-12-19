@@ -10,6 +10,7 @@ import {
   computed,
   ChangeDetectionStrategy,
   AfterViewInit,
+  DestroyRef,
   inject
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -39,11 +40,29 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
   @Input() length: number = 6;
   @Input() groupSize: number = 3;
   @Input() showSeparator: boolean = true;
-  @Input() mask: boolean = false;
+  @Input() set mask(val: boolean) {
+    this.maskSignal.set(Boolean(val));
+  }
+  get mask(): boolean {
+    return this.maskSignal();
+  }
   @Input() type: OtpInputType = 'numeric';
   @Input() disabled: boolean = false;
   @Input() readonly: boolean = false;
-  @Input() invalid: boolean = false;
+  @Input() set invalid(val: boolean) {
+    const next = Boolean(val);
+    const shouldShake = this.isInitialized && !this._invalid && next && !this.disabled;
+    this._invalid = next;
+    if (next) {
+      this.cancelSuccessWave();
+    }
+    if (shouldShake) {
+      this.triggerErrorShake();
+    }
+  }
+  get invalid(): boolean {
+    return this._invalid;
+  }
   @Input() size: OtpInputSize = 'md';
   @Input() autoFocus: boolean = false;
   @Input() placeholder: string = '';
@@ -55,11 +74,27 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
   @ViewChild('hiddenInput') hiddenInputRef!: ElementRef<HTMLInputElement>;
 
   valueSignal = signal<string>('');
+  maskSignal = signal<boolean>(false);
   isFocusedSignal = signal<boolean>(false);
   focusedIndexSignal = signal<number>(0);
+  isShakingSignal = signal<boolean>(false);
+  isCompletedWaveSignal = signal<boolean>(false);
+  pasteDelaysSignal = signal<Record<number, number>>({});
 
   slotsSignal = computed(() => Array.from({ length: this.length }, (_, i) => i));
   private readonly translationService = inject(TranslationService);
+  private readonly destroyRef = inject(DestroyRef);
+  private _invalid = false;
+  private isInitialized = false;
+  private waveBaseDelayMs = 30;
+  private shakeTimer: ReturnType<typeof setTimeout> | null = null;
+  private shakeResetTimer: ReturnType<typeof setTimeout> | null = null;
+  private waveTimer: ReturnType<typeof setTimeout> | null = null;
+  private pasteTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => this.clearTimers());
+  }
 
   get effectiveAriaLabel(): string {
     return this.ariaLabel || this.translationService.t('showcase.otp_code');
@@ -69,9 +104,28 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
   onTouched: () => void = () => {};
 
   ngAfterViewInit(): void {
+    this.isInitialized = true;
     if (this.autoFocus && !this.disabled && !this.readonly) {
       setTimeout(() => this.focusInput(), 100);
     }
+  }
+
+  triggerErrorShake(): void {
+    if (this.disabled) return;
+    if (this.shakeTimer) clearTimeout(this.shakeTimer);
+    if (this.shakeResetTimer) clearTimeout(this.shakeResetTimer);
+
+    if (this.isShakingSignal()) {
+      this.isShakingSignal.set(false);
+      this.shakeResetTimer = setTimeout(() => {
+        this.isShakingSignal.set(true);
+        this.scheduleShakeEnd();
+      }, 0);
+      return;
+    }
+
+    this.isShakingSignal.set(true);
+    this.scheduleShakeEnd();
   }
 
   writeValue(val: string | null | undefined): void {
@@ -171,9 +225,17 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
   getSlotChar(index: number): string {
     const val = this.valueSignal();
     if (index < val.length) {
-      return this.mask ? '●' : val[index];
+      return this.maskSignal() ? '●' : val[index];
     }
     return '';
+  }
+
+  getCharAnimationDelay(index: number): number {
+    return this.pasteDelaysSignal()[index] ?? 0;
+  }
+
+  getWaveAnimationDelay(index: number): number {
+    return this.isCompletedWaveSignal() ? this.waveBaseDelayMs + index * 45 : 0;
   }
 
   hasValueAt(index: number): boolean {
@@ -206,6 +268,23 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
 
   private updateValue(newVal: string): void {
     const prevVal = this.valueSignal();
+    const addedCount = newVal.length - prevVal.length;
+    const isBulkInsert = addedCount > 1;
+
+    if (isBulkInsert) {
+      const delays: Record<number, number> = {};
+      let order = 0;
+      for (let i = 0; i < newVal.length; i++) {
+        if (i >= prevVal.length || newVal[i] !== prevVal[i]) {
+          delays[i] = Math.min(order * 35, 210);
+          order++;
+        }
+      }
+      this.schedulePasteDelays(delays, order);
+    } else {
+      this.clearPasteDelays();
+    }
+
     this.valueSignal.set(newVal);
 
     if (this.hiddenInputRef?.nativeElement) {
@@ -219,9 +298,69 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
       this.valueChange.emit(newVal);
 
       if (newVal.length === this.length) {
+        if (!this._invalid && !this.disabled) {
+          this.triggerSuccessWave(isBulkInsert ? Math.min(addedCount * 30, 160) : 30);
+        }
         this.completed.emit(newVal);
+      } else if (this.isCompletedWaveSignal()) {
+        this.isCompletedWaveSignal.set(false);
+        if (this.waveTimer) clearTimeout(this.waveTimer);
       }
     }
+  }
+
+  private scheduleShakeEnd(): void {
+    this.shakeTimer = setTimeout(() => {
+      this.isShakingSignal.set(false);
+      this.shakeTimer = null;
+    }, 400);
+  }
+
+  private triggerSuccessWave(baseDelayMs: number): void {
+    if (this.waveTimer) clearTimeout(this.waveTimer);
+    this.waveBaseDelayMs = baseDelayMs;
+    this.isCompletedWaveSignal.set(true);
+    const totalDuration = baseDelayMs + this.length * 45 + 460;
+    this.waveTimer = setTimeout(() => {
+      this.isCompletedWaveSignal.set(false);
+      this.waveTimer = null;
+    }, totalDuration);
+  }
+
+  private cancelSuccessWave(): void {
+    if (this.waveTimer) {
+      clearTimeout(this.waveTimer);
+      this.waveTimer = null;
+    }
+    if (this.isCompletedWaveSignal()) {
+      this.isCompletedWaveSignal.set(false);
+    }
+  }
+
+  private schedulePasteDelays(delays: Record<number, number>, count: number): void {
+    if (this.pasteTimer) clearTimeout(this.pasteTimer);
+    this.pasteDelaysSignal.set(delays);
+    this.pasteTimer = setTimeout(() => {
+      this.pasteDelaysSignal.set({});
+      this.pasteTimer = null;
+    }, Math.min(count * 35, 210) + 220);
+  }
+
+  private clearPasteDelays(): void {
+    if (this.pasteTimer) {
+      clearTimeout(this.pasteTimer);
+      this.pasteTimer = null;
+    }
+    if (Object.keys(this.pasteDelaysSignal()).length > 0) {
+      this.pasteDelaysSignal.set({});
+    }
+  }
+
+  private clearTimers(): void {
+    if (this.shakeTimer) clearTimeout(this.shakeTimer);
+    if (this.shakeResetTimer) clearTimeout(this.shakeResetTimer);
+    if (this.waveTimer) clearTimeout(this.waveTimer);
+    if (this.pasteTimer) clearTimeout(this.pasteTimer);
   }
 
   private updateFocusedIndexAfterValueChange(length: number): void {

@@ -32,6 +32,9 @@
   --animate-modal-backdrop-in: modalBackdropFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-scale-up: scaleUp 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   --animate-otp-caret: otp-caret-blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-otp-char-in: otp-char-in 150ms cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+  --animate-otp-shake: otp-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  --animate-otp-success-wave: otp-success-wave 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
   --animate-fade-in: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-wave-1: voiceWave 0.5s ease-in-out infinite;
   --animate-wave-2: voiceWave 0.5s ease-in-out infinite 0.1s;
@@ -216,9 +219,56 @@ html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill):
   0%,
   100% {
     opacity: 1;
+    transform: scaleY(1);
   }
   50% {
     opacity: 0;
+    transform: scaleY(0.85);
+  }
+}
+
+@keyframes otp-char-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.76);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes otp-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  16% {
+    transform: translateX(-6px);
+  }
+  33% {
+    transform: translateX(5px);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+  67% {
+    transform: translateX(3px);
+  }
+  84% {
+    transform: translateX(-1.5px);
+  }
+}
+
+@keyframes otp-success-wave {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-4px) scale(1.06);
   }
 }
 
@@ -412,6 +462,27 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 @utility otp-caret-blink {
   animation: var(--animate-otp-caret);
+}
+@utility otp-char-in {
+  animation: var(--animate-otp-char-in);
+  will-change: transform, opacity;
+}
+@utility otp-shake {
+  animation: var(--animate-otp-shake);
+  will-change: transform;
+}
+@utility otp-success-wave {
+  animation: var(--animate-otp-success-wave);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .otp-char-in,
+  .otp-shake,
+  .otp-success-wave,
+  .otp-caret-blink {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 @utility animate-fadeIn {
   animation: var(--animate-fade-in);

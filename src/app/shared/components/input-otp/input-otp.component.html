@@ -1,4 +1,7 @@
-<div class="relative inline-flex items-center select-none max-w-full overflow-x-auto no-scrollbar py-1" [attr.aria-label]="effectiveAriaLabel">
+<div
+  class="relative inline-flex items-center select-none max-w-full overflow-x-auto no-scrollbar py-3 px-2.5 -my-1"
+  [attr.aria-label]="effectiveAriaLabel"
+>
   <input
     #hiddenInput
     type="text"
@@ -19,6 +22,7 @@
 
   <div
     class="flex items-center shrink-0 max-w-full"
+    [class.otp-shake]="isShakingSignal()"
     [ngClass]="{
       'gap-1 sm:gap-1.5': size === 'sm',
       'gap-1 xs:gap-1.5 sm:gap-2': size === 'md',
@@ -28,27 +32,41 @@
     @for (slotIndex of slotsSignal(); track slotIndex) {
       <div
         (click)="onSlotClick(slotIndex)"
-        class="relative flex items-center justify-center font-mono transition-[transform,scale,background-color,box-shadow] duration-200 cursor-pointer shadow-xs border border-solid shrink-0 aspect-square"
+        class="relative flex items-center justify-center font-mono transform-gpu transition-[transform,scale,background-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shadow-xs border border-solid shrink-0 aspect-square active:scale-[0.95]"
+        [class.otp-success-wave]="isCompletedWaveSignal()"
+        [style.animationDelay.ms]="getWaveAnimationDelay(slotIndex)"
         [ngClass]="{
           'w-7.5 h-7.5 text-xs xs:w-8 xs:h-8 sm:w-9 sm:h-9 sm:text-sm rounded-[7px] xs:rounded-[8px] sm:rounded-[10px]': size === 'sm',
           'w-8.5 h-8.5 text-xs xs:w-9.5 xs:h-9.5 sm:w-11 sm:h-11 md:w-12 md:h-12 sm:text-base rounded-[9px] xs:rounded-[10px] sm:rounded-[12px]': size === 'md',
           'w-9.5 h-9.5 text-sm xs:w-11 xs:h-11 sm:w-13 sm:h-13 md:w-14 md:h-14 sm:text-xl rounded-[10px] xs:rounded-[12px] sm:rounded-[14px]': size === 'lg',
           'bg-slate-100 dark:bg-slate-950/40 text-slate-900 dark:text-slate-100 border-slate-200/40 dark:border-slate-800/40 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)]/5':
             !isSlotFocused(slotIndex) && !invalid && !disabled,
-          'border-[var(--color-primary)] ring-4 ring-[var(--color-primary)]/20 bg-[var(--color-primary)]/10 text-slate-900 dark:text-white z-10 scale-[1.02] shadow-sm shadow-[var(--color-primary)]/10':
+          'border-[var(--color-primary)] ring-4 ring-[var(--color-primary)]/20 bg-[var(--color-primary)]/10 text-slate-900 dark:text-white z-10 scale-[1.05] -translate-y-0.5 shadow-md shadow-[var(--color-primary)]/15':
             isSlotFocused(slotIndex) && !invalid && !disabled,
           'border-rose-500 dark:border-rose-500 text-rose-600 dark:text-rose-400 bg-rose-50/40 dark:bg-rose-950/25 ring-2 ring-rose-500/20 z-10':
             invalid && !disabled,
-          'border-slate-200/60 dark:border-slate-800/60 opacity-50 cursor-not-allowed bg-slate-100 dark:bg-slate-950/20 text-slate-400 dark:text-slate-500 shadow-none':
+          'border-slate-200/60 dark:border-slate-800/60 opacity-50 cursor-not-allowed bg-slate-100 dark:bg-slate-950/20 text-slate-400 dark:text-slate-500 shadow-none active:scale-100':
             disabled
         }"
       >
         @if (hasValueAt(slotIndex)) {
-          <span class="animate-in fade-in zoom-in-75 duration-100">
-            {{ getSlotChar(slotIndex) }}
-          </span>
+          @if (maskSignal()) {
+            <span
+              class="otp-char-in inline-block"
+              [style.animationDelay.ms]="getCharAnimationDelay(slotIndex)"
+            >
+              ●
+            </span>
+          } @else {
+            <span
+              class="otp-char-in inline-block"
+              [style.animationDelay.ms]="getCharAnimationDelay(slotIndex)"
+            >
+              {{ getSlotChar(slotIndex) }}
+            </span>
+          }
         } @else if (placeholder && !isCaretVisible(slotIndex)) {
-          <span class="text-slate-300 dark:text-slate-600 font-normal">
+          <span class="text-slate-300 dark:text-slate-600 font-normal transition-opacity duration-150">
             {{ placeholder }}
           </span>
         }
