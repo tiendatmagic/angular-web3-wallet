@@ -1,0 +1,45 @@
+<div app-card class="space-y-4">
+  @if (title || hasCode) {
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      @if (title) {
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2 min-w-0"
+        >
+          @if (icon) {
+            <app-icon [name]="icon" class="w-3.5 h-3.5 text-primary shrink-0" strokeWidth="2.5" />
+          }
+          <span class="truncate">{{ title }}</span>
+        </h4>
+      } @else {
+        <span></span>
+      }
+
+      @if (hasCode) {
+        <app-tab-group
+          size="sm"
+          [options]="viewTabs()"
+          [activeValue]="activeView()"
+          (valueChange)="onViewChange($event)"
+        />
+      }
+    </div>
+  }
+
+  <div [class.hidden]="activeView() !== 'preview'">
+    <ng-content />
+  </div>
+
+  @if (activeView() === 'code' && hasCode) {
+    <div class="animate-fade-in">
+      <app-code-block
+        [files]="files"
+        [code]="code"
+        [language]="language"
+        [fileName]="fileName"
+        [showCopyButton]="true"
+        [showLineNumbers]="true"
+        [maxHeight]="maxHeight"
+      />
+    </div>
+  }
+</div>

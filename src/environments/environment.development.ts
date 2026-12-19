@@ -1,6 +1,7 @@
 export const environment = {
   production: false,
   enableWeb3: true,
+  enableSourceViewer: true,
   walletConnectProjectId: 'a196657383cc397e36c797a54165e326',
   defaultRpcUrl: 'https://arb1.arbitrum.io/rpc',
   defaultExplorerUrl: 'https://arbiscan.io',

@@ -27,12 +27,82 @@
           </p>
         </div>
 
-        <span class="text-xs font-mono text-slate-400 dark:text-slate-500 shrink-0 select-all">
-          {{ item.route }}
-        </span>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <span class="text-xs font-mono text-slate-400 dark:text-slate-500 select-all">
+            {{ item.route }}
+          </span>
+          @if (sourceViewerEnabled) {
+            <button
+              app-button
+              type="button"
+              variant="outline"
+              size="sm"
+              [attr.aria-expanded]="sourceOpen()"
+              (click)="toggleSource()"
+            >
+              <app-icon name="code" class="w-3.5 h-3.5 shrink-0" strokeWidth="2.5" />
+              <span>{{ (sourceOpen() ? 'catalog.hide_source' : 'catalog.view_source') | translate }}</span>
+            </button>
+          }
+        </div>
       </div>
     }
   </div>
+
+  @if (sourceViewerEnabled && sourceOpen()) {
+    <section
+      class="rounded-[15px] bg-white/80 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 p-4 sm:p-5 space-y-4 animate-fade-in"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <app-tab-group
+          size="sm"
+          [options]="sourceTabs()"
+          [activeValue]="activeSourceTab()"
+          (valueChange)="onSourceTabChange($event)"
+        />
+      </div>
+
+      @if (sourceLoading()) {
+        <div class="flex items-center justify-center gap-2 py-10 text-sm font-semibold text-slate-400 dark:text-slate-500">
+          <app-icon name="spinner" class="w-4 h-4 animate-spin" />
+          <span>{{ 'catalog.source_loading' | translate }}</span>
+        </div>
+      } @else if (sourceError()) {
+        <app-alert
+          type="error"
+          size="sm"
+          [dismissible]="false"
+          [message]="'catalog.source_error' | translate"
+        />
+      } @else if (activeSourceTab() === 'demo') {
+        @if (demoFiles().length > 0) {
+          <app-code-block
+            [files]="demoFiles()"
+            [showCopyButton]="true"
+            [showLineNumbers]="true"
+            maxHeight="480px"
+          />
+        } @else {
+          <p class="text-sm text-slate-400 dark:text-slate-500 py-4 text-center">
+            {{ 'catalog.source_empty' | translate }}
+          </p>
+        }
+      } @else {
+        @if (componentFiles().length > 0) {
+          <app-code-block
+            [files]="componentFiles()"
+            [showCopyButton]="true"
+            [showLineNumbers]="true"
+            maxHeight="480px"
+          />
+        } @else {
+          <p class="text-sm text-slate-400 dark:text-slate-500 py-4 text-center">
+            {{ 'catalog.source_empty' | translate }}
+          </p>
+        }
+      }
+    </section>
+  }
 
   <div class="w-full">
     <ng-content></ng-content>

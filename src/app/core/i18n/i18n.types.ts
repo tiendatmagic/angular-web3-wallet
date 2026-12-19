@@ -862,6 +862,15 @@ export interface TranslationDictionary {
     prev_component: string;
     next_component: string;
     featured_badge: string;
+    view_source: string;
+    hide_source: string;
+    source_tab_demo: string;
+    source_tab_component: string;
+    source_loading: string;
+    source_error: string;
+    source_empty: string;
+    example_preview: string;
+    example_code: string;
     categories: {
       web3: string;
       form: string;
