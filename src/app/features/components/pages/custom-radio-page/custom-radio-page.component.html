@@ -1,0 +1,27 @@
+<app-component-doc-shell slug="custom-radio">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="radio" class="w-3.5 h-3.5 text-primary" />
+          {{ 'showcase.custom_radio' | translate }}
+        </h4>
+        <div class="space-y-3">
+          @for (opt of demoRadioOptions(); track opt.value) {
+            <app-custom-radio
+              name="demoChain"
+              [value]="opt.value"
+              [label]="opt.label"
+              [description]="opt.description"
+              [checked]="demoRadioValue() === opt.value"
+              (select)="demoRadioValue.set($event)"
+            />
+          }
+          <div
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+          >
+            selected={{ demoRadioValue() }}
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

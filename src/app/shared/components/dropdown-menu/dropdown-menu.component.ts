@@ -15,6 +15,8 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
+import { BadgeComponent } from '../badge/badge.component';
+import { KbdComponent } from '../kbd/kbd.component';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 import { DropdownService } from '@core/services/dropdown.service';
 import { TranslationService } from '@core/services/translation.service';
@@ -29,6 +31,15 @@ export interface DropdownMenuItem {
   disabled?: boolean;
   variant?: 'default' | 'danger' | 'success';
   badge?: string;
+  badgeVariant?:
+    | 'primary'
+    | 'secondary'
+    | 'success'
+    | 'warning'
+    | 'danger'
+    | 'info'
+    | 'neutral'
+    | 'ultra';
   badgeColor?: string;
   type?: 'item' | 'checkbox' | 'radio' | 'separator' | 'header' | 'sub';
   checked?: boolean;
@@ -49,7 +60,7 @@ export interface DropdownMenuHeader {
 @Component({
   selector: 'app-dropdown-menu',
   standalone: true,
-  imports: [CommonModule, IconComponent, TranslatePipe],
+  imports: [CommonModule, IconComponent, BadgeComponent, KbdComponent, TranslatePipe],
   templateUrl: './dropdown-menu.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

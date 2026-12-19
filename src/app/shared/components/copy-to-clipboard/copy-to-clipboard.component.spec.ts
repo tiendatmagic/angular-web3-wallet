@@ -94,4 +94,21 @@ describe('CopyToClipboardComponent', () => {
 
     expect(toastSpy).toHaveBeenCalledWith('Custom copied message');
   });
+
+  it('should morph between copy and check icons without animate-bounce', () => {
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.animate-bounce')).toBeNull();
+
+    const copyIcon: HTMLElement = fixture.nativeElement.querySelector('app-icon[name="copy"]');
+    const checkIcon: HTMLElement = fixture.nativeElement.querySelector('app-icon[name="check"]');
+    expect(copyIcon.classList.contains('opacity-100')).toBe(true);
+    expect(checkIcon.classList.contains('opacity-0')).toBe(true);
+
+    component.copiedSignal.set(true);
+    fixture.detectChanges();
+
+    expect(copyIcon.classList.contains('opacity-0')).toBe(true);
+    expect(checkIcon.classList.contains('opacity-100')).toBe(true);
+    expect(fixture.nativeElement.querySelector('.animate-bounce')).toBeNull();
+  });
 });

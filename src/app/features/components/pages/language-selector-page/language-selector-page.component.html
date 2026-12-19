@@ -1,0 +1,86 @@
+<app-component-doc-shell slug="language-selector">
+      <div app-card class="lg:col-span-2">
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+        >
+          <app-icon name="globe" class="w-3.5 h-3.5 text-primary" />
+          {{ 'cards.lang_showcase.title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+          {{ 'cards.lang_showcase.subtitle' | translate }}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div class="form-field">
+              <label>{{ 'cards.lang_showcase.select_placeholder' | translate }}</label>
+              <app-language-selector variant="full" direction="down" />
+            </div>
+
+            <div
+              class="bg-slate-100/60 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40 rounded-xl p-4 space-y-2"
+            >
+              <h5 class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">
+                {{ 'cards.lang_showcase.active_lang' | translate }}
+              </h5>
+              <div class="flex items-baseline gap-2">
+                <span class="text-sm font-extrabold text-primary">
+                  {{ translationService.getCurrentLanguageOption().nativeName }}
+                </span>
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
+                  ({{ translationService.currentLang() | uppercase }})
+                </span>
+              </div>
+              <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-2 space-y-1">
+                <div>nav.home = "{{ 'nav.home' | translate }}"</div>
+                <div>nav.about = "{{ 'nav.about' | translate }}"</div>
+                <div>nav.contact = "{{ 'nav.contact' | translate }}"</div>
+                <div>header.connect_wallet = "{{ 'header.connect_wallet' | translate }}"</div>
+                <div>common.save = "{{ 'common.save' | translate }}"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="form-field">
+              <label>{{ 'showcase.compact_mode_header' | translate }}</label>
+              <div class="flex items-center gap-3">
+                <app-language-selector variant="compact" direction="down" />
+                <span class="text-xs text-slate-400 dark:text-slate-500 font-semibold">
+                  &larr; {{ 'language.select_language' | translate }}
+                </span>
+              </div>
+            </div>
+
+            <div
+              class="bg-gradient-to-br from-primary/5 to-secondary/5 border border-primary/10 rounded-xl p-4 space-y-3"
+            >
+              <h5
+                class="text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-2"
+              >
+                <app-icon name="code" class="w-4 h-4 text-primary" />
+                {{ 'showcase.i18n_architecture' | translate }}
+              </h5>
+              <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 font-semibold">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
+                  {{ 'showcase.signals_state' | translate }}
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  {{ 'showcase.separate_translation_files' | translate }}
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                  TranslatePipe {{ "'key' | translate" }}
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
+                  {{ 'showcase.storage_persistence' | translate }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

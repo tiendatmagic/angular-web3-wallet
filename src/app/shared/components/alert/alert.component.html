@@ -1,7 +1,17 @@
-@if (!isDismissed) {
+@if (!isHiddenSignal()) {
   <div
-    class="relative flex items-start rounded-[15px] transition-[transform,opacity,box-shadow] duration-300 backdrop-blur-sm"
-    [class]="size === 'sm' ? 'p-2.5 sm:p-3 gap-2.5' : 'p-3 sm:p-3.5 gap-3'"
+    class="grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+    [style.grid-template-rows]="isClosingSignal() ? '0fr' : '1fr'"
+    [class.opacity-0]="isClosingSignal()"
+    [class.opacity-100]="!isClosingSignal()"
+    [class.pointer-events-none]="isClosingSignal()"
+  >
+    <div class="overflow-hidden">
+      <div
+        class="relative flex items-start rounded-[15px] transform-gpu transition-[transform,scale,opacity,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] backdrop-blur-sm"
+        [class]="size === 'sm' ? 'p-2.5 sm:p-3 gap-2.5' : 'p-3 sm:p-3.5 gap-3'"
+        [class.scale-[0.98]]="isClosingSignal()"
+        [class.scale-100]="!isClosingSignal()"
     [ngClass]="{
       'alert-info-soft': type === 'info' && variant === 'soft',
       'alert-info-accent': type === 'info' && variant === 'accent',
@@ -69,5 +79,7 @@
         ></app-icon>
       </button>
     }
+      </div>
+    </div>
   </div>
 }

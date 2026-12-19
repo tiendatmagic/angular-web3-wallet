@@ -16,7 +16,6 @@ import { AccordionComponent } from '@shared/components/accordion/accordion.compo
 import { AccordionItemComponent } from '@shared/components/accordion/accordion-item.component';
 import { KbdComponent } from '@shared/components/kbd/kbd.component';
 import { TooltipDirective } from '@shared/components/tooltip/tooltip.directive';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TabGroupComponent, TabOption } from '@shared/components/tab-group/tab-group.component';
 import { CustomSliderComponent } from '@shared/components/custom-slider/custom-slider.component';
 import { CustomDateTimeRangeComponent, DateTimeRangeValue } from '@shared/components/custom-date-time-range/custom-date-time-range.component';
@@ -41,7 +40,6 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
     AccordionItemComponent,
     KbdComponent,
     TooltipDirective,
-    BadgeComponent,
     TabGroupComponent,
     CustomSliderComponent,
     CustomDateTimeRangeComponent,
@@ -113,7 +111,7 @@ export class DemoModalComponent {
     return [
       { type: 'header', label: this.translationService.t('cards.dropdown.header_dapp') },
       { id: 'profile', label: this.translationService.t('cards.dropdown.profile'), icon: 'user' },
-      { id: 'wallet', label: this.translationService.t('cards.dropdown.connected_wallet'), icon: 'wallet', badge: this.translationService.t('showcase.active'), badgeColor: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50' },
+      { id: 'wallet', label: this.translationService.t('cards.dropdown.connected_wallet'), icon: 'wallet', badge: this.translationService.t('showcase.active'), badgeVariant: 'success' },
       { id: 'settings', label: this.translationService.t('cards.dropdown.system_settings'), icon: 'settings' },
       { type: 'separator' },
       { id: 'logout', label: this.translationService.t('cards.dropdown.logout'), icon: 'logout', variant: 'danger' }

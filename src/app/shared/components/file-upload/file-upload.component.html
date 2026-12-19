@@ -72,7 +72,7 @@
       >
       @if (accept !== '*') {
         <span
-          class="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-300 break-all max-w-full"
+          class="font-mono text-slate-400 dark:text-slate-500 break-all max-w-full"
         >
           {{ accept }}
         </span>
@@ -157,9 +157,9 @@
             {{ 'file_upload_ui.selected_files' | translate: { count: files().length } }}
           </span>
           <span
-            class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono"
+            class="text-[11px] text-slate-400 dark:text-slate-500 font-mono"
           >
-            {{ formatFileSize(totalSizeBytes()) }}
+            • {{ formatFileSize(totalSizeBytes()) }}
           </span>
         </div>
 

@@ -1,0 +1,82 @@
+<app-component-doc-shell slug="badge">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="check-badge" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.badges.title' | translate }}
+        </h4>
+
+        <div class="space-y-5">
+          <div class="space-y-2">
+            <label
+              class="form-label"
+              >{{ 'showcase.tooltip_placement' | translate }}</label
+            >
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button
+                app-button
+                variant="cancel"
+                size="sm"
+                [appTooltip]="'showcase.tooltip_top' | translate"
+                tooltipIcon="sparkles"
+                tooltipPlacement="top"
+              >
+                {{ 'showcase.position_top' | translate }}
+              </button>
+              <button
+                app-button
+                variant="cancel"
+                size="sm"
+                [appTooltip]="'showcase.tooltip_bottom' | translate"
+                tooltipIcon="sparkles"
+                tooltipPlacement="bottom"
+              >
+                {{ 'showcase.position_bottom' | translate }}
+              </button>
+              <button
+                app-button
+                variant="cancel"
+                size="sm"
+                [appTooltip]="'showcase.tooltip_left' | translate"
+                tooltipIcon="chevron-left"
+                tooltipPlacement="left"
+              >
+                {{ 'showcase.position_left' | translate }}
+              </button>
+              <button
+                app-button
+                variant="cancel"
+                size="sm"
+                [appTooltip]="'showcase.tooltip_right' | translate"
+                tooltipIcon="chevron-right"
+                tooltipPlacement="right"
+              >
+                {{ 'showcase.position_right' | translate }}
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label
+              class="form-label"
+              >{{ 'showcase.badge_variants' | translate }}</label
+            >
+            <div class="flex flex-wrap gap-2 pt-1">
+              <app-badge variant="primary">{{ 'showcase.primary' | translate }}</app-badge>
+              <app-badge variant="secondary">{{ 'showcase.secondary' | translate }}</app-badge>
+              <app-badge variant="success" [pulse]="true">{{
+                'common.success' | translate
+              }}</app-badge>
+              <app-badge variant="warning">{{ 'showcase.warning' | translate }}</app-badge>
+              <app-badge variant="danger">{{ 'showcase.danger' | translate }}</app-badge>
+              <app-badge variant="info">{{ 'showcase.info' | translate }}</app-badge>
+              <app-badge variant="neutral">{{ 'showcase.neutral' | translate }}</app-badge>
+              <app-badge variant="ultra" [interactive]="true">{{
+                'showcase.ultra' | translate
+              }}</app-badge>
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

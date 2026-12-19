@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ModalComponent } from './modal.component';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 describe('ModalComponent', () => {
   let component: ModalComponent;
@@ -72,5 +72,29 @@ describe('ModalComponent', () => {
     const closeBtn = fixture.nativeElement.querySelector('.btn-close');
     closeBtn?.click();
     expect(closed).toBe(true);
+  });
+
+  it('should play zoom-out exit animation before removing DOM when isOpen turns false', () => {
+    vi.useFakeTimers();
+    try {
+      fixture.componentRef.setInput('isOpen', true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.animate-modal-in')).toBeTruthy();
+
+      fixture.componentRef.setInput('isOpen', false);
+      fixture.detectChanges();
+
+      expect(component.isClosingSignal()).toBe(true);
+      expect(fixture.nativeElement.querySelector('.animate-modal-out')).toBeTruthy();
+      expect(fixture.nativeElement.querySelector('.animate-modal-backdrop-out')).toBeTruthy();
+
+      vi.advanceTimersByTime(150);
+      fixture.detectChanges();
+
+      expect(component.isVisibleSignal()).toBe(false);
+      expect(fixture.nativeElement.querySelector('.glass-dialog')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

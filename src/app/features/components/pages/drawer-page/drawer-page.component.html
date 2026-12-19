@@ -1,0 +1,96 @@
+<app-component-doc-shell slug="drawer">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+        >
+          <app-icon name="sidebar" class="w-3.5 h-3.5 text-primary" />
+          {{ 'cards.drawer.title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+          {{ 'cards.drawer.subtitle' | translate }}
+        </p>
+
+        <div class="space-y-4">
+          <div
+            class="p-4 rounded-xl bg-slate-100/50 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40 space-y-3"
+          >
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">{{
+              'showcase.click_open_drawer' | translate
+            }}</span>
+            <div class="flex flex-wrap gap-2.5">
+              <button app-button variant="primary" size="md" (click)="openDemoDrawer('right')">
+                <app-icon name="chevron-right" class="w-4 h-4" />
+                {{ 'cards.drawer.btn_right' | translate }}
+              </button>
+              <button app-button variant="cancel" size="md" (click)="openDemoDrawer('left')">
+                <app-icon name="chevron-left" class="w-4 h-4" />
+                {{ 'cards.drawer.btn_left' | translate }}
+              </button>
+              <button app-button variant="cancel" size="md" (click)="openDemoDrawer('bottom')">
+                <app-icon name="chevron-down" class="w-4 h-4" />
+                {{ 'cards.drawer.btn_bottom' | translate }}
+              </button>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-400 space-y-1 font-semibold">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              {{ 'showcase.backdrop_overlay' | translate }}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+              {{ 'showcase.escape_or_outside' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+<app-drawer
+  [(isOpen)]="demoDrawerOpen"
+  [position]="demoDrawerPosition()"
+  [title]="'cards.drawer.panel_title' | translate"
+  [subtitle]="'cards.drawer.panel_subtitle' | translate"
+>
+  <div class="space-y-4">
+    <app-alert
+      type="success"
+      [title]="'cards.alert.success_title' | translate"
+      [message]="'cards.alert.success_msg' | translate"
+    />
+
+    <div class="space-y-3 text-xs">
+      <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+        <span class="text-slate-400 font-bold">{{ 'showcase.from' | translate }}</span>
+        <span class="font-mono font-bold text-slate-700 dark:text-slate-200">0x71C7...976F</span>
+      </div>
+      <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+        <span class="text-slate-400 font-bold">{{ 'showcase.to' | translate }}</span>
+        <span class="font-mono font-bold text-slate-700 dark:text-slate-200">0x88F1...11A2</span>
+      </div>
+      <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+        <span class="text-slate-400 font-bold">{{ 'showcase.amount' | translate }}</span>
+        <span class="font-black text-purple-600 dark:text-purple-400 text-sm">1.5 ETH</span>
+      </div>
+      <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+        <span class="text-slate-400 font-bold">{{ 'showcase.gas_fee' | translate }}</span>
+        <span class="font-mono text-slate-600 dark:text-slate-400">0.0012 ETH ($3.45)</span>
+      </div>
+    </div>
+  </div>
+
+  <div drawer-footer class="flex items-center justify-end gap-3">
+    <button app-button variant="cancel" size="md" (click)="demoDrawerOpen.set(false)">
+      {{ 'action.cancel' | translate }}
+    </button>
+    <button
+      app-button
+      variant="primary"
+      size="md"
+      (click)="stateService.showToast(translationService.t('header.view_explorer'), 'success')"
+    >
+      {{ 'header.view_explorer' | translate }}
+    </button>
+  </div>
+</app-drawer>
+</app-component-doc-shell>

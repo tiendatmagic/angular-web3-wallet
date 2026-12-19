@@ -1,0 +1,72 @@
+<app-component-doc-shell slug="custom-date-time-range">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="calendar" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'showcase.custom_date_time_range' | translate }}
+        </h4>
+
+        <div class="space-y-4">
+          <div class="form-field">
+            <label>{{ 'cards.date_picker.default_range' | translate }}</label>
+            <app-custom-date-time-range
+              placeholder="-- {{ 'cards.date_picker.range_date' | translate }} --"
+              [showPresets]="demoDatePickerShowPresets()"
+              [ngModel]="demoRangeValue()"
+              (ngModelChange)="demoRangeValue.set($event)"
+            />
+          </div>
+
+          <div class="form-field">
+            <label>{{ 'cards.date_picker.detail_range' | translate }}</label>
+            <app-custom-date-time-range
+              placeholder="-- {{ 'cards.date_picker.range_time' | translate }} --"
+              [showTime]="true"
+              [showPresets]="demoDatePickerShowPresets()"
+              [ngModel]="demoRangeWithTimeValue()"
+              (ngModelChange)="demoRangeWithTimeValue.set($event)"
+            />
+          </div>
+
+          <div class="form-field">
+            <label
+              >{{ 'cards.date_picker.limited_range' | translate }} (Min: 2026-07-10, Max:
+              2026-07-20)</label
+            >
+            <app-custom-date-time-range
+              [placeholder]="'showcase.limited_range_placeholder' | translate"
+              minDate="2026-07-10"
+              maxDate="2026-07-20"
+              [showPresets]="demoDatePickerShowPresets()"
+              [ngModel]="demoRangeLimitValue()"
+              (ngModelChange)="demoRangeLimitValue.set($event)"
+            />
+          </div>
+
+          <div
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2.5 space-y-1"
+          >
+            <div>
+              range = start: "{{
+                demoRangeValue().startDate || ('showcase.empty_value' | translate)
+              }}" | end: "{{ demoRangeValue().endDate || ('showcase.empty_value' | translate) }}"
+            </div>
+            <div>
+              rangeWithTime = start: "{{
+                demoRangeWithTimeValue().startDate || ('showcase.empty_value' | translate)
+              }}" | end: "{{
+                demoRangeWithTimeValue().endDate || ('showcase.empty_value' | translate)
+              }}"
+            </div>
+            <div>
+              rangeLimit = start: "{{
+                demoRangeLimitValue().startDate || ('showcase.empty_value' | translate)
+              }}" | end: "{{
+                demoRangeLimitValue().endDate || ('showcase.empty_value' | translate)
+              }}"
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

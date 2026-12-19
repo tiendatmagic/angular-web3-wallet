@@ -1,0 +1,34 @@
+<app-component-doc-shell slug="empty-state">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+        >
+          <app-icon name="search" class="w-3.5 h-3.5 text-primary" />
+          {{ 'cards.empty_state.title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+          {{ 'cards.empty_state.subtitle' | translate }}
+        </p>
+
+        <app-empty-state
+          iconName="wallet"
+          [title]="'cards.empty_state.sample_title' | translate"
+          [description]="'cards.empty_state.sample_desc' | translate"
+          [actionText]="'cards.empty_state.action_btn' | translate"
+          [secondaryActionText]="'cards.empty_state.secondary_btn' | translate"
+          size="md"
+          (action)="
+            stateService.showToast(
+              translationService.translate('cards.empty_state.action_btn'),
+              'success'
+            )
+          "
+          (secondaryAction)="
+            stateService.showToast(
+              translationService.translate('cards.empty_state.secondary_btn'),
+              'success'
+            )
+          "
+        />
+      </div>
+</app-component-doc-shell>

@@ -58,4 +58,13 @@ describe('ModalWrapperComponent', () => {
     component.onBackdropClick();
     expect(mockClose).not.toHaveBeenCalled();
   });
+
+  it('should switch to exit animation classes when startClosing is called', () => {
+    fixture.detectChanges();
+    component.startClosing();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.animate-modal-out')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.animate-modal-backdrop-out')).toBeTruthy();
+  });
 });

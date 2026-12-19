@@ -1,4 +1,4 @@
-﻿import {
+import {
   Injectable,
   ApplicationRef,
   ComponentRef,
@@ -33,12 +33,21 @@ export class ModalService {
     config: ModalConfig<D>
   ): ModalRef<R> {
     let componentRef: ComponentRef<ModalWrapperComponent> | null = null;
+    let isDestroying = false;
 
     const modalRef = new ModalRef<R>((result?: R) => {
-      if (componentRef) {
-        this.appRef.detachView(componentRef.hostView);
-        componentRef.destroy();
-      }
+      if (!componentRef || isDestroying) return;
+      isDestroying = true;
+      const refToDestroy = componentRef;
+      refToDestroy.instance.startClosing();
+      refToDestroy.changeDetectorRef.markForCheck();
+
+      setTimeout(() => {
+        if (!refToDestroy.hostView.destroyed) {
+          this.appRef.detachView(refToDestroy.hostView);
+          refToDestroy.destroy();
+        }
+      }, 150);
     });
 
     const childInjector = Injector.create({

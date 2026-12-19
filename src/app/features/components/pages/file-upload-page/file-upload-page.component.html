@@ -1,0 +1,87 @@
+<app-component-doc-shell slug="file-upload">
+      <div app-card class="mt-8">
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="cloud-upload" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.file_upload.card_title' | translate }}
+        </h4>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{
+                'cards.file_upload.demo1_title' | translate
+              }}</span>
+            </div>
+            <app-file-upload
+              variant="horizontal"
+              [title]="'cards.file_upload.demo1_field_title' | translate"
+              [subtitle]="'cards.file_upload.demo1_field_desc' | translate"
+              [buttonText]="'cards.file_upload.select_btn' | translate"
+              icon="upload"
+              accept=".sql"
+              [maxSizeMB]="100"
+              [multiple]="false"
+              (filesChange)="demoFileUploadSingle.set($event)"
+            ></app-file-upload>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{
+                'cards.file_upload.demo2_title' | translate
+              }}</span>
+            </div>
+            <app-file-upload
+              variant="horizontal"
+              [title]="'cards.file_upload.demo2_field_title' | translate"
+              [subtitle]="'cards.file_upload.demo2_field_desc' | translate"
+              [buttonText]="'cards.file_upload.browse_btn' | translate"
+              icon="file-text"
+              accept="image/*, application/pdf, .zip, .json, .ts, .txt"
+              [multiple]="true"
+              [maxSizeMB]="20"
+              [maxFiles]="5"
+              (filesChange)="demoFileUploadMulti.set($event)"
+            ></app-file-upload>
+          </div>
+
+          <div class="col-span-full grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+            <div class="md:col-span-2 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{
+                  'cards.file_upload.demo3_title' | translate
+                }}</span>
+              </div>
+              <app-file-upload
+                variant="dropzone"
+                [title]="'cards.file_upload.demo3_field_title' | translate"
+                [subtitle]="'cards.file_upload.demo3_field_desc' | translate"
+                [buttonText]="'cards.file_upload.select_image' | translate"
+                accept="image/*"
+                [multiple]="true"
+                [maxSizeMB]="5"
+              ></app-file-upload>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{
+                  'cards.file_upload.demo4_title' | translate
+                }}</span>
+              </div>
+              <app-file-upload
+                variant="avatar"
+                [title]="'cards.file_upload.avatar_title' | translate"
+                [subtitle]="'cards.file_upload.avatar_desc' | translate"
+                accept="image/*"
+                [multiple]="false"
+                [maxSizeMB]="3"
+                (filesChange)="demoFileUploadAvatar.set($event)"
+              ></app-file-upload>
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

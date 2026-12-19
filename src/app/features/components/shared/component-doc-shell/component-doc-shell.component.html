@@ -1,0 +1,84 @@
+<main class="max-w-[1530px] mx-auto w-full px-4 sm:px-6 py-6 md:py-10 space-y-6 md:space-y-8">
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <app-breadcrumb [items]="breadcrumbs()" [showHome]="true" />
+      <a
+        routerLink="/home"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-[var(--color-primary)] transition-[transform] duration-150 active:scale-95 select-none"
+      >
+        <app-icon name="arrow-left" class="w-3.5 h-3.5" strokeWidth="2.5" />
+        <span>{{ 'catalog.back_to_catalog' | translate }}</span>
+      </a>
+    </div>
+
+    @if (current(); as item) {
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+              {{ item.title }}
+            </h1>
+            <app-badge variant="primary" rounded="full" size="sm">
+              {{ categoryLabel() }}
+            </app-badge>
+          </div>
+          <p class="text-sm font-medium text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
+            {{ item.descKey | translate }}
+          </p>
+        </div>
+
+        <span class="text-xs font-mono text-slate-400 dark:text-slate-500 shrink-0 select-all">
+          {{ item.route }}
+        </span>
+      </div>
+    }
+  </div>
+
+  <div class="w-full">
+    <ng-content></ng-content>
+  </div>
+
+  @if (prevItem() || nextItem()) {
+    <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+      @if (prevItem(); as prev) {
+        <a
+          [routerLink]="prev.route"
+          class="group flex items-center gap-3 p-4 rounded-[15px] bg-white/80 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 hover:border-[var(--color-primary)]/40 hover:shadow-md transform-gpu transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 select-none"
+        >
+          <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[var(--color-primary)]/10 group-hover:text-[var(--color-primary)] shrink-0">
+            <app-icon name="arrow-left" class="w-4 h-4" strokeWidth="2.5" />
+          </div>
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              {{ 'catalog.prev_component' | translate }}
+            </span>
+            <span class="block text-sm font-extrabold text-slate-800 dark:text-white truncate">
+              {{ prev.title }}
+            </span>
+          </div>
+        </a>
+      } @else {
+        <div class="hidden sm:block"></div>
+      }
+
+      @if (nextItem(); as next) {
+        <a
+          [routerLink]="next.route"
+          class="group flex items-center justify-end text-right gap-3 p-4 rounded-[15px] bg-white/80 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 hover:border-[var(--color-primary)]/40 hover:shadow-md transform-gpu transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 select-none"
+        >
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              {{ 'catalog.next_component' | translate }}
+            </span>
+            <span class="block text-sm font-extrabold text-slate-800 dark:text-white truncate">
+              {{ next.title }}
+            </span>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:bg-[var(--color-primary)]/10 group-hover:text-[var(--color-primary)] shrink-0">
+            <app-icon name="arrow-right" class="w-4 h-4" strokeWidth="2.5" />
+          </div>
+        </a>
+      }
+    </nav>
+  }
+</main>

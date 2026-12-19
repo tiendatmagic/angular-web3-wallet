@@ -1,0 +1,177 @@
+<app-component-doc-shell slug="table">
+    <div app-card class="mt-8">
+      <h4
+        class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-6 flex items-center gap-2 select-none"
+      >
+        <app-icon
+          name="tables"
+          class="w-3.5 h-3.5 text-[var(--color-primary)] animate-pulse"
+          strokeWidth="2.5"
+        />
+        {{ 'cards.table.title' | translate }}
+      </h4>
+
+      <div class="space-y-6">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 max-w-2xl"
+          >
+            <div class="w-full sm:w-80">
+              <app-custom-search-input
+                [placeholder]="'cards.table.search_placeholder' | translate"
+                [debounce]="200"
+                [clearable]="true"
+                [ngModel]="demoTableSearchQuery()"
+                (valueChange)="demoTableSearchQuery.set($event); demoTableCurrentPage.set(1)"
+              />
+            </div>
+            <div class="w-full sm:w-56">
+              <app-custom-select
+                [options]="tableStatusOptions()"
+                valueKey="value"
+                labelKey="label"
+                [(value)]="demoTableStatusFilter"
+                (valueChange)="demoTableCurrentPage.set(1)"
+                [placeholder]="'cards.table.filter_all' | translate"
+              />
+            </div>
+          </div>
+
+          <div
+            class="flex flex-wrap items-center gap-x-4 gap-y-2.5 bg-slate-100 dark:bg-slate-950/20 p-2.5 rounded-xl border border-slate-200/40 dark:border-slate-800/40 max-w-full"
+          >
+            <div class="flex items-center gap-2">
+              <span
+                class="text-xs font-bold text-slate-500 dark:text-slate-400 select-none whitespace-nowrap"
+                >{{ 'cards.table.sim_loading' | translate }}</span
+              >
+              <app-custom-switch
+                [checked]="demoTableLoading()"
+                (checkedChange)="demoTableLoading.set($event)"
+              />
+            </div>
+            <div class="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-800"></div>
+            <div class="flex items-center gap-2">
+              <span
+                class="text-xs font-bold text-slate-500 dark:text-slate-400 select-none whitespace-nowrap"
+                >{{ 'cards.table.sim_empty' | translate }}</span
+              >
+              <app-custom-switch
+                [checked]="demoTableEmpty()"
+                (checkedChange)="demoTableEmpty.set($event)"
+              />
+            </div>
+            @if (
+              demoTableSearchQuery() ||
+              demoTableStatusFilter() !== 'all' ||
+              demoTableEmpty() ||
+              demoTableLoading()
+            ) {
+              <div class="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-800"></div>
+              <button
+                (click)="resetTableFilters()"
+                class="px-2.5 py-1 rounded-lg border border-[var(--color-primary)]/30 hover:border-[var(--color-primary)]/50 bg-[var(--color-primary)]/10 hover:bg-[var(--color-primary)]/15 text-[var(--color-primary)] transition-[background-color,box-shadow] duration-150 text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs"
+              >
+                <app-icon name="close" class="w-3 h-3" />
+                {{ 'showcase.reset' | translate }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <app-table
+          [columns]="demoTableColumns()"
+          [data]="paginatedTransactions()"
+          [loading]="demoTableLoading()"
+          [emptyText]="
+            (demoTableEmpty() ? 'showcase.table_empty_simulated' : 'showcase.table_empty_filtered')
+              | translate
+          "
+          [emptyIcon]="demoTableEmpty() ? 'warning' : 'search'"
+          [hoverable]="true"
+          [localSort]="false"
+          [sortKey]="demoTableSortKey()"
+          [sortDirection]="demoTableSortDirection()"
+          (sortChange)="onSortChange($event)"
+        >
+          <ng-template appTableCell="txHash" let-value>
+            <div class="flex items-center gap-2 font-mono">
+              <app-icon name="link-chain" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-600" />
+              <a
+                [href]="'https://arbiscan.io/tx/' + value"
+                target="_blank"
+                class="text-[var(--color-primary)] hover:underline hover:opacity-90 font-bold transition-[opacity] duration-150 cursor-pointer"
+              >
+                {{ value.substring(0, 6) }}...{{ value.substring(value.length - 4) }}
+              </a>
+            </div>
+          </ng-template>
+
+          <ng-template appTableCell="method" let-value>
+            <span class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+              {{ value }}
+            </span>
+          </ng-template>
+
+          <ng-template appTableCell="block" let-value>
+            <span class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
+              #{{ value }}
+            </span>
+          </ng-template>
+
+          <ng-template appTableCell="from" let-value>
+            <span
+              class="font-mono text-xs text-slate-500 dark:text-slate-500 cursor-help"
+              [title]="value"
+            >
+              {{ value.substring(0, 6) }}...{{ value.substring(value.length - 4) }}
+            </span>
+          </ng-template>
+
+          <ng-template appTableCell="to" let-value>
+            <span
+              class="font-mono text-xs text-slate-500 dark:text-slate-500 cursor-help"
+              [title]="value"
+            >
+              {{ value.substring(0, 6) }}...{{ value.substring(value.length - 4) }}
+            </span>
+          </ng-template>
+
+          <ng-template appTableCell="value" let-value>
+            <span class="font-black text-slate-800 dark:text-white">
+              {{ value }}
+            </span>
+          </ng-template>
+
+          <ng-template appTableCell="status" let-value>
+            @if (value === 'success') {
+              <app-badge variant="success" rounded="full" size="sm">{{
+                'cards.table.status_success' | translate
+              }}</app-badge>
+            } @else if (value === 'pending') {
+              <app-badge variant="warning" rounded="full" size="sm" [pulse]="true">{{
+                'cards.table.status_pending' | translate
+              }}</app-badge>
+            } @else {
+              <app-badge variant="danger" rounded="full" size="sm">{{
+                'cards.table.status_failed' | translate
+              }}</app-badge>
+            }
+          </ng-template>
+        </app-table>
+
+        @if (!demoTableLoading() && filteredTransactions().length > 0) {
+          <div class="mt-2">
+            <app-pagination
+              [currentPage]="demoTableCurrentPage()"
+              [totalPages]="demoTableTotalPages()"
+              [totalItems]="demoTableTotalItems()"
+              [itemsPerPage]="demoTableItemsPerPage"
+              [itemName]="'pagination_ui.records' | translate"
+              (pageChange)="onPageChange($event)"
+            />
+          </div>
+        }
+      </div>
+</div>
+</app-component-doc-shell>

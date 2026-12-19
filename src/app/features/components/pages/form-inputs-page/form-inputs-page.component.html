@@ -1,0 +1,54 @@
+<app-component-doc-shell slug="form-inputs">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="list-bullet" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'showcase.demo_form_components' | translate }}
+        </h4>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="form-field">
+              <label>{{ 'cards.inputs.birthday' | translate }}</label>
+              <app-custom-date-picker
+                placeholder="-- {{ 'cards.inputs.birthday' | translate }} --"
+                [showPresets]="demoDatePickerShowPresets()"
+                [ngModel]="demoProfileBirthday()"
+                (ngModelChange)="demoProfileBirthday.set($event)"
+              />
+            </div>
+
+            <div class="form-field">
+              <label>{{ 'cards.inputs.gender' | translate }}</label>
+              <app-tab-group
+                [options]="genderOptions()"
+                [activeValue]="demoProfileGender()"
+                (valueChange)="demoProfileGender.set($event)"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>{{ 'cards.inputs.wallet_address' | translate }}</label>
+            <app-custom-input
+              placeholder="0x..."
+              [ngModel]="demoProfileWallet()"
+              (ngModelChange)="demoProfileWallet.set($event)"
+            />
+          </div>
+
+          <div
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2.5 space-y-0.5"
+          >
+            <div>
+              birthday = "{{ demoProfileBirthday() || ('cards.inputs.not_selected' | translate) }}"
+            </div>
+            <div>gender = "{{ demoProfileGender() }}"</div>
+            <div>
+              wallet = "{{ demoProfileWallet() || ('cards.inputs.not_entered' | translate) }}"
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

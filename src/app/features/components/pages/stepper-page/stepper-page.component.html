@@ -1,0 +1,56 @@
+<app-component-doc-shell slug="stepper">
+      <div app-card class="lg:col-span-2 overflow-hidden">
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+        >
+          <app-icon name="layers" class="w-3.5 h-3.5 text-primary" />
+          {{ 'cards.stepper.title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+          {{ 'cards.stepper.subtitle' | translate }}
+        </p>
+
+        <div class="space-y-6">
+          <app-stepper
+            [steps]="demoStepperSteps()"
+            [activeIndex]="demoStepperActive()"
+            [clickable]="true"
+            (activeIndexChange)="demoStepperActive.set($event)"
+          />
+
+          <div
+            class="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-2 pt-4 border-t border-slate-200/50 dark:border-slate-800/50"
+          >
+            <button
+              app-button
+              variant="cancel"
+              size="sm"
+              class="!px-2.5 sm:!px-3 text-xs w-full sm:w-auto"
+              [disabled]="demoStepperActive() <= 0"
+              (click)="demoStepperActive.update((v) => Math.max(0, v - 1))"
+            >
+              &larr; {{ 'cards.stepper.prev_btn' | translate }}
+            </button>
+
+            <span class="col-span-2 order-first text-center sm:order-none sm:text-left text-[11px] sm:text-xs font-mono text-slate-400 shrink-0">
+              {{ 'showcase.active' | translate }}: {{ demoStepperActive() + 1 }}/{{
+                demoStepperSteps().length
+              }}
+            </span>
+
+            <button
+              app-button
+              variant="primary"
+              size="sm"
+              class="!px-2.5 sm:!px-3 text-xs w-full sm:w-auto"
+              [disabled]="demoStepperActive() >= demoStepperSteps().length - 1"
+              (click)="
+                demoStepperActive.update((v) => Math.min(demoStepperSteps().length - 1, v + 1))
+              "
+            >
+              {{ 'cards.stepper.next_btn' | translate }} &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

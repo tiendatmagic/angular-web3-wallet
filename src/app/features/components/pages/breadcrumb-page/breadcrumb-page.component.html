@@ -1,0 +1,22 @@
+<app-component-doc-shell slug="breadcrumb">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+        >
+          <app-icon name="route" class="w-3.5 h-3.5 text-primary" />
+          {{ 'cards.breadcrumb.title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mb-4">
+          {{ 'cards.breadcrumb.subtitle' | translate }}
+        </p>
+
+        <div class="space-y-4 pt-1">
+          <app-breadcrumb [items]="demoBreadcrumbItems()" separatorIcon="chevron-right" />
+          <app-breadcrumb
+            [items]="demoBreadcrumbItems()"
+            separatorIcon="slash"
+            [showHome]="false"
+          />
+        </div>
+      </div>
+</app-component-doc-shell>

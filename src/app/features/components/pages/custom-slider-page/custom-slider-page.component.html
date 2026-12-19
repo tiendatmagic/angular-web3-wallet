@@ -1,0 +1,52 @@
+<app-component-doc-shell slug="custom-slider">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon
+            name="sliders-horizontal"
+            class="w-3.5 h-3.5 text-emerald-500"
+            strokeWidth="2.5"
+          />
+          {{ 'showcase.custom_slider' | translate }}
+        </h4>
+
+        <div class="space-y-4">
+          <div class="form-field">
+            <label>{{ 'cards.slider.gas_priority' | translate }}</label>
+            <app-custom-slider
+              [min]="0"
+              [max]="10"
+              [step]="1"
+              [marks]="true"
+              color="primary"
+              [ngModel]="demoSliderVal1()"
+              (ngModelChange)="demoSliderVal1.set($event)"
+            ></app-custom-slider>
+          </div>
+          <div
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+          >
+            priorityVal = {{ demoSliderVal1() }} (min: 0, max: 10, step: 1)
+          </div>
+
+          <div class="form-field">
+            <label>{{ 'cards.slider.token_amount' | translate }}</label>
+            <app-custom-slider
+              [min]="0"
+              [max]="100"
+              [step]="5"
+              [marks]="false"
+              color="neutral"
+              [ngModel]="demoSliderVal2()"
+              (ngModelChange)="demoSliderVal2.set($event)"
+            ></app-custom-slider>
+          </div>
+          <div
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+          >
+            tokenVal = {{ demoSliderVal2() }}% (min: 0, max: 100, step: 5)
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

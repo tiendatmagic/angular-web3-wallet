@@ -1,0 +1,338 @@
+export type ComponentCategory =
+  | 'web3'
+  | 'form'
+  | 'data'
+  | 'feedback'
+  | 'navigation'
+  | 'utility';
+
+export interface ComponentCatalogItem {
+  readonly slug: string;
+  readonly route: string;
+  readonly title: string;
+  readonly descKey: string;
+  readonly category: ComponentCategory;
+  readonly icon: string;
+  readonly keywords: readonly string[];
+  readonly isFeatured?: boolean;
+}
+
+export const COMPONENT_CATEGORIES: readonly { id: 'all' | ComponentCategory; labelKey: string }[] = [
+  { id: 'all', labelKey: 'catalog.all_categories' },
+  { id: 'web3', labelKey: 'catalog.categories.web3' },
+  { id: 'form', labelKey: 'catalog.categories.form' },
+  { id: 'data', labelKey: 'catalog.categories.data' },
+  { id: 'feedback', labelKey: 'catalog.categories.feedback' },
+  { id: 'navigation', labelKey: 'catalog.categories.navigation' },
+  { id: 'utility', labelKey: 'catalog.categories.utility' }
+];
+
+export const COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
+  {
+    slug: 'web3-demo',
+    route: '/web3-demo',
+    title: 'Web3 Wallet Demo',
+    descKey: 'catalog.items.web3_demo',
+    category: 'web3',
+    icon: 'wallet',
+    keywords: ['wallet', 'web3', 'metamask', 'send', 'sign', 'network', 'balance', 'vi'],
+    isFeatured: true
+  },
+  {
+    slug: 'input-otp',
+    route: '/components/input-otp',
+    title: 'Input OTP',
+    descKey: 'catalog.items.input_otp',
+    category: 'form',
+    icon: 'lock',
+    keywords: ['otp', 'pin', 'code', '2fa', 'verify', 'ma pin']
+  },
+  {
+    slug: 'form-inputs',
+    route: '/components/form-inputs',
+    title: 'Form Inputs & Buttons',
+    descKey: 'catalog.items.form_inputs',
+    category: 'form',
+    icon: 'edit',
+    keywords: ['input', 'textarea', 'button', 'form', 'field', 'nhap lieu', 'nut']
+  },
+  {
+    slug: 'custom-select',
+    route: '/components/custom-select',
+    title: 'Select',
+    descKey: 'catalog.items.custom_select',
+    category: 'form',
+    icon: 'chevron-down',
+    keywords: ['select', 'dropdown', 'multi', 'combobox', 'chon']
+  },
+  {
+    slug: 'custom-search',
+    route: '/components/custom-search',
+    title: 'Search Input',
+    descKey: 'catalog.items.custom_search',
+    category: 'form',
+    icon: 'search',
+    keywords: ['search', 'filter', 'find', 'tim kiem']
+  },
+  {
+    slug: 'custom-switch',
+    route: '/components/custom-switch',
+    title: 'Switch',
+    descKey: 'catalog.items.custom_switch',
+    category: 'form',
+    icon: 'toggle',
+    keywords: ['switch', 'toggle', 'boolean', 'cong tac']
+  },
+  {
+    slug: 'custom-radio',
+    route: '/components/custom-radio',
+    title: 'Radio Group',
+    descKey: 'catalog.items.custom_radio',
+    category: 'form',
+    icon: 'dot',
+    keywords: ['radio', 'option', 'choice', 'lua chon']
+  },
+  {
+    slug: 'custom-checkbox',
+    route: '/components/custom-checkbox',
+    title: 'Checkbox',
+    descKey: 'catalog.items.custom_checkbox',
+    category: 'form',
+    icon: 'check',
+    keywords: ['checkbox', 'check', 'tick', 'agree']
+  },
+  {
+    slug: 'custom-slider',
+    route: '/components/custom-slider',
+    title: 'Slider',
+    descKey: 'catalog.items.custom_slider',
+    category: 'form',
+    icon: 'sliders-horizontal',
+    keywords: ['slider', 'range', 'value', 'thanh keo']
+  },
+  {
+    slug: 'custom-date-picker',
+    route: '/components/custom-date-picker',
+    title: 'Date Picker',
+    descKey: 'catalog.items.custom_date_picker',
+    category: 'form',
+    icon: 'calendar',
+    keywords: ['date', 'calendar', 'picker', 'ngay']
+  },
+  {
+    slug: 'custom-date-time-range',
+    route: '/components/custom-date-time-range',
+    title: 'Date Time Range',
+    descKey: 'catalog.items.custom_date_time_range',
+    category: 'form',
+    icon: 'clock',
+    keywords: ['datetime', 'range', 'time', 'khoang ngay', 'thoi gian']
+  },
+  {
+    slug: 'file-upload',
+    route: '/components/file-upload',
+    title: 'File Upload',
+    descKey: 'catalog.items.file_upload',
+    category: 'form',
+    icon: 'upload',
+    keywords: ['upload', 'file', 'image', 'dropzone', 'tai len']
+  },
+  {
+    slug: 'badge',
+    route: '/components/badge',
+    title: 'Badge',
+    descKey: 'catalog.items.badge',
+    category: 'data',
+    icon: 'sparkles',
+    keywords: ['badge', 'tag', 'chip', 'status', 'nhan']
+  },
+  {
+    slug: 'avatar',
+    route: '/components/avatar',
+    title: 'Avatar',
+    descKey: 'catalog.items.avatar',
+    category: 'data',
+    icon: 'user',
+    keywords: ['avatar', 'profile', 'group', 'stack', 'anh dai dien']
+  },
+  {
+    slug: 'stat-card',
+    route: '/components/stat-card',
+    title: 'Stat Card',
+    descKey: 'catalog.items.stat_card',
+    category: 'data',
+    icon: 'bolt',
+    keywords: ['stat', 'metric', 'kpi', 'card', 'thong ke']
+  },
+  {
+    slug: 'table',
+    route: '/components/table',
+    title: 'Data Table',
+    descKey: 'catalog.items.table',
+    category: 'data',
+    icon: 'tables',
+    keywords: ['table', 'grid', 'pagination', 'sort', 'bang']
+  },
+  {
+    slug: 'code-block',
+    route: '/components/code-block',
+    title: 'Code Block',
+    descKey: 'catalog.items.code_block',
+    category: 'data',
+    icon: 'code',
+    keywords: ['code', 'snippet', 'highlight', 'syntax', 'ma nguon']
+  },
+  {
+    slug: 'empty-state',
+    route: '/components/empty-state',
+    title: 'Empty State',
+    descKey: 'catalog.items.empty_state',
+    category: 'data',
+    icon: 'layers',
+    keywords: ['empty', 'placeholder', 'no data', 'trong']
+  },
+  {
+    slug: 'alert',
+    route: '/components/alert',
+    title: 'Alert',
+    descKey: 'catalog.items.alert',
+    category: 'feedback',
+    icon: 'info',
+    keywords: ['alert', 'banner', 'notice', 'warning', 'error', 'thong bao']
+  },
+  {
+    slug: 'progress',
+    route: '/components/progress',
+    title: 'Progress',
+    descKey: 'catalog.items.progress',
+    category: 'feedback',
+    icon: 'progress-circle',
+    keywords: ['progress', 'bar', 'loading', 'percent', 'tien do']
+  },
+  {
+    slug: 'modal',
+    route: '/components/modal',
+    title: 'Modal & Confirm',
+    descKey: 'catalog.items.modal',
+    category: 'feedback',
+    icon: 'layers',
+    keywords: ['modal', 'dialog', 'confirm', 'delete', 'popup', 'hop thoai']
+  },
+  {
+    slug: 'drawer',
+    route: '/components/drawer',
+    title: 'Drawer',
+    descKey: 'catalog.items.drawer',
+    category: 'feedback',
+    icon: 'sidebar',
+    keywords: ['drawer', 'sheet', 'panel', 'ngan keo']
+  },
+  {
+    slug: 'dropdown',
+    route: '/components/dropdown',
+    title: 'Dropdown & Voice Chat',
+    descKey: 'catalog.items.dropdown',
+    category: 'feedback',
+    icon: 'menu',
+    keywords: ['dropdown', 'menu', 'submenu', 'context', 'voice']
+  },
+  {
+    slug: 'tab-group',
+    route: '/components/tab-group',
+    title: 'Tab Group',
+    descKey: 'catalog.items.tab_group',
+    category: 'navigation',
+    icon: 'layers',
+    keywords: ['tab', 'segment', 'pill', 'switch']
+  },
+  {
+    slug: 'stepper',
+    route: '/components/stepper',
+    title: 'Stepper',
+    descKey: 'catalog.items.stepper',
+    category: 'navigation',
+    icon: 'arrow-right',
+    keywords: ['stepper', 'steps', 'wizard', 'buoc']
+  },
+  {
+    slug: 'breadcrumb',
+    route: '/components/breadcrumb',
+    title: 'Breadcrumb',
+    descKey: 'catalog.items.breadcrumb',
+    category: 'navigation',
+    icon: 'chevron-right',
+    keywords: ['breadcrumb', 'path', 'navigation', 'duong dan']
+  },
+  {
+    slug: 'copy-to-clipboard',
+    route: '/components/copy-to-clipboard',
+    title: 'Copy to Clipboard',
+    descKey: 'catalog.items.copy_to_clipboard',
+    category: 'navigation',
+    icon: 'copy',
+    keywords: ['copy', 'clipboard', 'toast', 'sao chep']
+  },
+  {
+    slug: 'accordion',
+    route: '/components/accordion',
+    title: 'Accordion',
+    descKey: 'catalog.items.accordion',
+    category: 'utility',
+    icon: 'chevron-down',
+    keywords: ['accordion', 'collapse', 'faq', 'expand']
+  },
+  {
+    slug: 'divider',
+    route: '/components/divider',
+    title: 'Divider',
+    descKey: 'catalog.items.divider',
+    category: 'utility',
+    icon: 'minus',
+    keywords: ['divider', 'separator', 'line', 'phan cach']
+  },
+  {
+    slug: 'ripple',
+    route: '/components/ripple',
+    title: 'Ripple Effect',
+    descKey: 'catalog.items.ripple',
+    category: 'utility',
+    icon: 'sparkles',
+    keywords: ['ripple', 'wave', 'touch', 'effect', 'gon song']
+  },
+  {
+    slug: 'aura',
+    route: '/components/aura',
+    title: 'Aura Glow',
+    descKey: 'catalog.items.aura',
+    category: 'web3',
+    icon: 'sparkles',
+    keywords: ['aura', 'glow', 'gradient', 'border', 'neon', 'phat sang']
+  },
+  {
+    slug: 'language-selector',
+    route: '/components/language-selector',
+    title: 'Language Selector',
+    descKey: 'catalog.items.language_selector',
+    category: 'utility',
+    icon: 'globe',
+    keywords: ['language', 'i18n', 'vi', 'en', 'ngon ngu']
+  }
+];
+
+export function getCatalogItem(slug: string): ComponentCatalogItem | undefined {
+  return COMPONENT_CATALOG.find(item => item.slug === slug);
+}
+
+export function getCatalogNeighbors(slug: string): {
+  current?: ComponentCatalogItem;
+  prev?: ComponentCatalogItem;
+  next?: ComponentCatalogItem;
+} {
+  const index = COMPONENT_CATALOG.findIndex(item => item.slug === slug);
+  if (index === -1) return {};
+  return {
+    current: COMPONENT_CATALOG[index],
+    prev: index > 0 ? COMPONENT_CATALOG[index - 1] : undefined,
+    next: index < COMPONENT_CATALOG.length - 1 ? COMPONENT_CATALOG[index + 1] : undefined
+  };
+}

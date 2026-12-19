@@ -1,0 +1,237 @@
+<app-component-doc-shell slug="ripple">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="sparkles" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'showcase.custom_ripple' | translate }}
+        </h4>
+
+        <div class="space-y-4">
+          <div
+            appRipple
+            [appRippleCentered]="demoRippleCentered()"
+            [appRippleDisabled]="demoRippleDisabled()"
+            [appRippleUnbounded]="demoRippleUnbounded()"
+            [appRippleColor]="demoRippleCustomColor() || demoRippleColor()"
+            [appRippleDuration]="demoRippleDuration()"
+            [appRippleOpacity]="demoRippleOpacity()"
+            class="h-32 rounded-[15px] border-2 border-dashed border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center cursor-pointer select-none bg-slate-100/50 dark:bg-slate-950/20 hover:bg-slate-100/50 dark:hover:bg-slate-900/10 transition-[background-color] duration-200"
+          >
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{
+              'cards.ripple.click_touch_here' | translate
+            }}</span>
+            <span class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">{{
+              'cards.ripple.experience_ripple' | translate
+            }}</span>
+          </div>
+
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 border-t border-slate-100 dark:border-slate-800/40 pt-4"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{
+                'cards.ripple.center_ripple' | translate
+              }}</span>
+              <app-custom-switch
+                [checked]="demoRippleCentered()"
+                (checkedChange)="demoRippleCentered.set($event)"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{
+                'cards.ripple.disabled' | translate
+              }}</span>
+              <app-custom-switch
+                [checked]="demoRippleDisabled()"
+                (checkedChange)="demoRippleDisabled.set($event)"
+              />
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{
+                'cards.ripple.unbounded' | translate
+              }}</span>
+              <app-custom-switch
+                [checked]="demoRippleUnbounded()"
+                (checkedChange)="demoRippleUnbounded.set($event)"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>{{ 'cards.ripple.preset_colors' | translate }}</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4 gap-2">
+              <button
+                app-button
+                variant="cancel"
+                size="sm"
+                [class.ring-2]="demoRippleColor() === '' && !demoRippleCustomColor()"
+                [class.ring-slate-400]="demoRippleColor() === '' && !demoRippleCustomColor()"
+                [class.dark:ring-slate-600]="demoRippleColor() === '' && !demoRippleCustomColor()"
+                (click)="demoRippleColor.set(''); demoRippleCustomColor.set('')"
+                class="!px-2 !py-2 text-xs font-bold justify-center"
+              >
+                {{ 'tx_speed.default' | translate }}
+              </button>
+              <button
+                app-button
+                variant="cancel"
+                size="sm"
+                [class.ring-2]="
+                  demoRippleColor() === 'rgba(255, 0, 221, 0.2)' && !demoRippleCustomColor()
+                "
+                [class.ring-primary]="
+                  demoRippleColor() === 'rgba(255, 0, 221, 0.2)' && !demoRippleCustomColor()
+                "
+                (click)="
+                  demoRippleColor.set('rgba(255, 0, 221, 0.2)'); demoRippleCustomColor.set('')
+                "
+                class="!px-2 !py-2 text-xs font-bold text-primary justify-center"
+              >
+                {{ 'showcase.primary' | translate }}
+              </button>
+              <button
+                app-button
+                variant="cancel"
+                size="sm"
+                [class.ring-2]="
+                  demoRippleColor() === 'rgba(128, 0, 255, 0.2)' && !demoRippleCustomColor()
+                "
+                [class.ring-secondary]="
+                  demoRippleColor() === 'rgba(128, 0, 255, 0.2)' && !demoRippleCustomColor()
+                "
+                (click)="
+                  demoRippleColor.set('rgba(128, 0, 255, 0.2)'); demoRippleCustomColor.set('')
+                "
+                class="!px-2 !py-2 text-xs font-bold text-secondary justify-center"
+              >
+                {{ 'showcase.secondary' | translate }}
+              </button>
+              <button
+                app-button
+                variant="cancel"
+                size="sm"
+                [class.ring-2]="
+                  demoRippleColor() === 'rgba(239, 68, 68, 0.2)' && !demoRippleCustomColor()
+                "
+                [class.ring-red-500]="
+                  demoRippleColor() === 'rgba(239, 68, 68, 0.2)' && !demoRippleCustomColor()
+                "
+                (click)="
+                  demoRippleColor.set('rgba(239, 68, 68, 0.2)'); demoRippleCustomColor.set('')
+                "
+                class="!px-2 !py-2 text-xs font-bold text-red-500 justify-center"
+              >
+                {{ 'showcase.danger' | translate }}
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-slate-100 dark:border-slate-800/40 pt-4"
+          >
+            <div class="form-field justify-start">
+              <label>{{ 'cards.ripple.custom_color' | translate }}</label>
+              <div class="flex gap-2">
+                <app-custom-input
+                  [placeholder]="'showcase.color_example' | translate"
+                  [ngModel]="demoRippleCustomColor()"
+                  (ngModelChange)="demoRippleCustomColor.set($event)"
+                  class="flex-1"
+                />
+                <input
+                  type="color"
+                  [value]="
+                    demoRippleCustomColor().startsWith('#') ? demoRippleCustomColor() : '#8000ff'
+                  "
+                  (input)="demoRippleCustomColor.set($any($event.target).value)"
+                  class="w-10 h-[42px] p-1 rounded-xl border border-slate-200/40 dark:border-slate-800/40 cursor-pointer bg-slate-100 dark:bg-slate-950/40"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="form-field">
+                <div class="flex justify-between items-center">
+                  <label class="form-label !mb-0">{{ 'cards.ripple.duration' | translate }}</label>
+                  <span class="text-xs font-mono font-bold text-primary"
+                    >{{ demoRippleDuration() }}ms</span
+                  >
+                </div>
+                <app-custom-slider
+                  [min]="200"
+                  [max]="2000"
+                  [step]="50"
+                  [ngModel]="demoRippleDuration()"
+                  (ngModelChange)="demoRippleDuration.set($event)"
+                />
+              </div>
+
+              <div class="form-field">
+                <div class="flex justify-between items-center">
+                  <label class="form-label !mb-0">{{ 'cards.ripple.opacity' | translate }}</label>
+                  <span class="text-xs font-mono font-bold text-primary">{{
+                    demoRippleOpacity()
+                  }}</span>
+                </div>
+                <app-custom-slider
+                  [min]="0.1"
+                  [max]="1"
+                  [step]="0.05"
+                  [ngModel]="demoRippleOpacity()"
+                  (ngModelChange)="demoRippleOpacity.set($event)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field border-t border-slate-100 dark:border-slate-800/40 pt-4">
+            <label>{{ 'cards.ripple.apply_button_icon' | translate }}</label>
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                app-button
+                variant="primary"
+                appRipple
+                [appRippleCentered]="demoRippleCentered()"
+                [appRippleDisabled]="demoRippleDisabled()"
+                [appRippleUnbounded]="demoRippleUnbounded()"
+                [appRippleColor]="demoRippleCustomColor() || demoRippleColor()"
+                [appRippleDuration]="demoRippleDuration()"
+                [appRippleOpacity]="demoRippleOpacity()"
+                class="relative"
+              >
+                {{ 'showcase.primary_button' | translate }}
+              </button>
+              <button
+                app-button
+                variant="secondary"
+                appRipple
+                [appRippleCentered]="demoRippleCentered()"
+                [appRippleDisabled]="demoRippleDisabled()"
+                [appRippleUnbounded]="demoRippleUnbounded()"
+                [appRippleColor]="demoRippleCustomColor() || '#ffffff'"
+                [appRippleDuration]="demoRippleDuration()"
+                [appRippleOpacity]="demoRippleOpacity()"
+                class="relative"
+              >
+                {{ 'showcase.secondary_white_ripple' | translate }}
+              </button>
+              <button
+                appRipple
+                [appRippleCentered]="true"
+                [appRippleDisabled]="demoRippleDisabled()"
+                [appRippleUnbounded]="false"
+                [appRippleColor]="demoRippleCustomColor() || demoRippleColor()"
+                [appRippleDuration]="demoRippleDuration()"
+                [appRippleOpacity]="demoRippleOpacity()"
+                class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/50 dark:border-slate-700/50 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-primary cursor-pointer relative"
+              >
+                <app-icon name="bolt" class="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

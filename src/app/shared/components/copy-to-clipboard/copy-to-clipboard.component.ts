@@ -1,4 +1,4 @@
-import { Component, Input, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, inject, signal, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { ToastService } from '../../../core/services/toast.service';
@@ -16,6 +16,16 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
 export class CopyToClipboardComponent {
   private toastService = inject(ToastService);
   private translationService = inject(TranslationService);
+  private readonly destroyRef = inject(DestroyRef);
+  private resetTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.resetTimer) {
+        clearTimeout(this.resetTimer);
+      }
+    });
+  }
 
   @Input() textToCopy: string = '';
   @Input() label?: string;
@@ -44,8 +54,12 @@ export class CopyToClipboardComponent {
         this.toastService.success(msg);
       }
 
-      setTimeout(() => {
+      if (this.resetTimer) {
+        clearTimeout(this.resetTimer);
+      }
+      this.resetTimer = setTimeout(() => {
         this.copiedSignal.set(false);
+        this.resetTimer = null;
       }, 2000);
     } catch (err) {
       console.error('Failed to copy text: ', err);

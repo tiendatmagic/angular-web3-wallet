@@ -1,0 +1,23 @@
+<app-component-doc-shell slug="custom-checkbox">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="checkbox" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'showcase.custom_checkbox' | translate }}
+        </h4>
+        <div class="space-y-4">
+          <app-custom-checkbox
+            [ngModel]="demoCheckboxValue()"
+            (ngModelChange)="demoCheckboxValue.set($event)"
+            [label]="'cards.controls.checkbox_agree' | translate"
+            [description]="'showcase.checkbox_description' | translate"
+          />
+          <div
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+          >
+            checked={{ demoCheckboxValue() }}
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

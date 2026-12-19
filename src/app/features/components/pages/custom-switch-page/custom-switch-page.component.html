@@ -1,0 +1,37 @@
+<app-component-doc-shell slug="custom-switch">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="toggle" class="w-3.5 h-3.5 text-primary" />
+          {{ 'showcase.custom_switch' | translate }}
+        </h4>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">{{
+              'showcase.compact_toggle' | translate
+            }}</span>
+            <app-custom-switch
+              [checked]="demoSwitchChecked()"
+              (checkedChange)="demoSwitchChecked.set($event)"
+              [label]="'showcase.enable_notifications' | translate"
+            />
+          </div>
+          <app-custom-switch
+            type="full"
+            [label]="'showcase.confirm_transaction' | translate"
+            [description]="
+              'showcase.confirm_transaction_description'
+                | translate: { symbol: stateService.chainSymbol() }
+            "
+            [checked]="demoSwitchFull()"
+            (checkedChange)="demoSwitchFull.set($event)"
+          />
+          <div
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+          >
+            compact={{ demoSwitchChecked() }} &nbsp;|&nbsp; full={{ demoSwitchFull() }}
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

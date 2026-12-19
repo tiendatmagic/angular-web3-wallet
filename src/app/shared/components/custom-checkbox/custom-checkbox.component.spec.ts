@@ -72,4 +72,17 @@ describe('CustomCheckboxComponent', () => {
     component.setDisabledState(true);
     expect(component.disabled).toBe(true);
   });
+
+  it('should render stroke-draw checkmark svg when checked and active press scale on box', () => {
+    fixture.detectChanges();
+    const boxEl: HTMLElement = fixture.nativeElement.querySelector('label > div');
+    expect(boxEl.classList.contains('group-active:scale-90')).toBe(true);
+    expect(fixture.nativeElement.querySelector('path.animate-check-draw')).toBeNull();
+
+    component.toggleChecked();
+    fixture.detectChanges();
+
+    const pathEl: SVGPathElement = fixture.nativeElement.querySelector('path.animate-check-draw');
+    expect(pathEl).toBeTruthy();
+  });
 });

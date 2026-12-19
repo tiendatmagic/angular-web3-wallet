@@ -1,0 +1,298 @@
+<app-component-doc-shell slug="web3-demo">
+  @if (stateService.isWeb3Enabled && !stateService.isConnected()) {
+    <div app-card class="text-center max-w-2xl mx-auto">
+      <div
+        class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-primary border border-primary/20"
+      >
+        <app-icon name="link-chain" class="w-8 h-8" strokeWidth="1.5" />
+      </div>
+      <h2 class="text-2xl md:text-3xl font-black text-slate-800 dark:text-white mb-4">
+        {{ 'wallet.connect_prompt_title' | translate }}
+      </h2>
+      <p
+        class="text-slate-500 dark:text-slate-400 text-sm sm:text-base mb-8 max-w-md mx-auto leading-relaxed"
+      >
+        {{ 'wallet.connect_prompt_desc' | translate }}
+      </p>
+      <button app-button variant="primary" size="md" (click)="stateService.connectWallet()">
+        <app-icon name="wallet" class="w-5 h-5" strokeWidth="2" />
+        {{ 'header.connect_wallet' | translate }}
+      </button>
+    </div>
+  }
+
+  @if (stateService.isWeb3Enabled && stateService.isConnected()) {
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
+      <div class="lg:col-span-5 space-y-5 md:space-y-6">
+        <div app-card>
+          <h3
+            class="form-label mb-4"
+          >
+            {{ 'wallet.dashboard_title' | translate }}
+          </h3>
+
+          <div class="space-y-4">
+            <div class="flex flex-col py-1">
+              <span class="form-label">{{
+                'wallet.balance' | translate
+              }}</span>
+              <span
+                class="text-3xl sm:text-4xl font-black text-transparent bg-gradient-to-r from-secondary to-primary bg-clip-text mt-0.5"
+              >
+                {{ stateService.balance() }} {{ stateService.chainSymbol() }}
+              </span>
+            </div>
+
+            <div>
+              <span class="form-label mb-1.5">{{ 'wallet.account_address' | translate }}</span>
+              <div
+                class="flex items-center justify-between p-3.5 rounded-[15px] bg-slate-100/60 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40"
+              >
+                <span
+                  class="text-xs font-mono text-slate-600 dark:text-slate-300 truncate pr-2"
+                >
+                  {{ stateService.address() }}
+                </span>
+                <app-copy-to-clipboard
+                  [textToCopy]="stateService.address() || ''"
+                  [label]="'cards.copy_to_clipboard.copy_btn' | translate"
+                  size="sm"
+                />
+              </div>
+            </div>
+
+            <div
+              class="grid grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800/40 pt-4"
+            >
+              <div>
+                <span
+                  class="form-label mb-1"
+                >
+                  {{ 'showcase.balance' | translate }}
+                </span>
+                <span class="text-lg font-black text-slate-800 dark:text-slate-100">
+                  {{ stateService.balance() || '0.00' }} {{ stateService.chainSymbol() }}
+                </span>
+              </div>
+              <div>
+                <span
+                  class="form-label mb-1"
+                >
+                  {{ 'showcase.network' | translate }}
+                </span>
+                <app-badge variant="success" rounded="full" size="md">
+                  {{ stateService.networkName() }}
+                </app-badge>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-tight">
+            {{ 'showcase.switch_network' | translate }}
+          </h3>
+          <div class="grid grid-cols-2 gap-3">
+            @for (chain of stateService.POPULAR_CHAINS; track chain.chainId) {
+              <button
+                [class.!border-primary]="
+                  (stateService.isConnected()
+                    ? stateService.chainId()
+                    : +stateService.configuredChainId()) === +chain.chainId
+                "
+                [class.!bg-primary\/5]="
+                  (stateService.isConnected()
+                    ? stateService.chainId()
+                    : +stateService.configuredChainId()) === +chain.chainId
+                "
+                [class.!text-primary]="
+                  (stateService.isConnected()
+                    ? stateService.chainId()
+                    : +stateService.configuredChainId()) === +chain.chainId
+                "
+                (click)="stateService.switchNetwork(+chain.chainId)"
+                class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200/60 dark:border-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-900/80 transition-[transform,scale,background-color,box-shadow] duration-200 cursor-pointer shadow-xs"
+              >
+                <span
+                  [style.backgroundColor]="chain.color || '#94a3b8'"
+                  class="w-2 h-2 rounded-full flex-shrink-0"
+                ></span>
+                {{ chain.name.replace(' Mainnet', '') }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6">
+        <div app-card>
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/10 shrink-0 aspect-square"
+            >
+              <app-icon name="send" class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="text-base font-black text-slate-800 dark:text-white">
+                {{ 'showcase.send_transaction_title' | translate }}
+              </h3>
+              <p class="text-xs text-slate-400 dark:text-slate-500">
+                {{
+                  'showcase.send_transaction_description'
+                    | translate: { symbol: stateService.chainSymbol() }
+                }}
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="form-field">
+              <label>{{ 'home.tx_recipient_address' | translate }}</label>
+              <app-custom-input
+                type="text"
+                placeholder="0x..."
+                [(ngModel)]="toAddress"
+                customClass="font-mono"
+              />
+            </div>
+
+            <div class="form-field">
+              <label>{{
+                'home.tx_amount_label' | translate: { symbol: stateService.chainSymbol() }
+              }}</label>
+              <app-custom-input
+                type="text"
+                inputmode="decimal"
+                placeholder="0.01"
+                [ngModel]="amount()"
+                (ngModelChange)="onAmountChange($event)"
+              />
+            </div>
+
+            <button
+              app-button
+              variant="primary"
+              class="w-full py-3.5 text-sm font-bold shadow-md cursor-pointer mt-2"
+              [disabled]="txLoading()"
+              (click)="sendTransaction()"
+            >
+              @if (txLoading()) {
+                <app-icon name="loading" class="w-4 h-4 animate-spin" />
+                {{ 'common.loading' | translate }}
+              } @else {
+                <app-icon name="send" class="w-4 h-4" />
+                {{ 'showcase.send_transaction_title' | translate }}
+              }
+            </button>
+
+            @if (txHash()) {
+              <div
+                class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-4 space-y-2 mt-4"
+              >
+                <div class="flex items-center gap-2 text-emerald-500 text-xs font-bold">
+                  <app-icon name="check-circle" class="w-4 h-4" />
+                  <span>{{ 'home.tx_success_title' | translate }}</span>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span
+                    class="form-label !mb-0"
+                    >{{ 'showcase.transaction_hash' | translate }}</span
+                  >
+                  <a
+                    [href]="currentTxExplorerUrl()" rel="noopener noreferrer"
+                    target="_blank"
+                    class="text-xs font-mono text-primary hover:text-primary/80 truncate underline cursor-pointer"
+                  >
+                    {{ txHash() }}
+                  </a>
+                </div>
+              </div>
+            }
+
+            @if (txError()) {
+              <app-alert type="error" [dismissible]="false">
+                <span class="break-words min-w-0"
+                  >{{ 'home.error_prefix' | translate }}: {{ txError() }}</span
+                >
+              </app-alert>
+            }
+          </div>
+        </div>
+
+        <div app-card>
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/10 shrink-0 aspect-square"
+            >
+              <app-icon name="pen" class="w-5 h-5" />
+            </div>
+            <div>
+              <h3 class="text-base font-black text-slate-800 dark:text-white">
+                {{ 'home.sign_demo_title' | translate }}
+              </h3>
+              <p class="text-xs text-slate-400 dark:text-slate-500">
+                {{ 'showcase.sign_message_description' | translate }}
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="form-field">
+              <label>{{ 'home.sign_message_content' | translate }}</label>
+              <app-custom-input type="textarea" [rows]="2" [(ngModel)]="messageToSign" [placeholder]="'home.sign_message_content' | translate" />
+            </div>
+
+            <button
+              app-button
+              variant="primary"
+              class="w-full py-3.5 text-sm font-bold shadow-md cursor-pointer mt-2"
+              [disabled]="signLoading()"
+              (click)="signMessage()"
+            >
+              @if (signLoading()) {
+                <app-icon name="loading" class="w-4 h-4 animate-spin" />
+                {{ 'common.loading' | translate }}
+              } @else {
+                <app-icon name="pen" class="w-4 h-4" />
+                {{ 'home.sign_demo_title' | translate }}
+              }
+            </button>
+
+            @if (signature()) {
+              <div class="bg-primary/10 border border-primary/20 rounded-xl p-4 space-y-2 mt-4">
+                <div class="flex items-center justify-between text-primary text-xs font-bold">
+                  <div class="flex items-center gap-2">
+                    <app-icon name="pen" class="w-4 h-4" />
+                    <span>{{ 'home.sign_success_title' | translate }}</span>
+                  </div>
+                </div>
+                <div
+                  class="flex gap-2 items-start bg-white/50 dark:bg-slate-950/40 p-2.5 rounded-xl border border-slate-200/20 dark:border-slate-800/40"
+                >
+                  <span
+                    class="text-xs font-mono break-all text-slate-600 dark:text-slate-300 min-w-0 flex-1 leading-relaxed"
+                  >
+                    {{ signature() }}
+                  </span>
+                  <app-copy-to-clipboard
+                    [textToCopy]="signature() || ''"
+                    size="sm"
+                    class="shrink-0 mt-0.5"
+                  />
+                </div>
+              </div>
+            }
+
+            @if (signError()) {
+              <app-alert type="error" [dismissible]="false">
+                <span class="break-words min-w-0"
+                  >{{ 'home.error_prefix' | translate }}: {{ signError() }}</span
+                >
+              </app-alert>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</app-component-doc-shell>

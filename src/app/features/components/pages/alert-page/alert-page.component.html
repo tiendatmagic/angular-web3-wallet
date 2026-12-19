@@ -1,0 +1,44 @@
+<app-component-doc-shell slug="alert">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+        >
+          <app-icon name="alert" class="w-3.5 h-3.5 text-primary" />
+          {{ 'cards.alert.title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+          {{ 'cards.alert.subtitle' | translate }}
+        </p>
+
+        <div class="space-y-3">
+          <app-alert
+            type="info"
+            variant="soft"
+            [title]="'cards.alert.info_title' | translate"
+            [message]="'cards.alert.info_msg' | translate"
+            [dismissible]="true"
+          />
+          <app-alert
+            type="success"
+            variant="soft"
+            [title]="'cards.alert.success_title' | translate"
+            [message]="'cards.alert.success_msg' | translate"
+            [dismissible]="true"
+          />
+          <app-alert
+            type="warning"
+            variant="bordered"
+            [title]="'cards.alert.warning_title' | translate"
+            [message]="'cards.alert.warning_msg' | translate"
+            [dismissible]="true"
+          />
+          <app-alert
+            type="error"
+            variant="soft"
+            [title]="'cards.alert.error_title' | translate"
+            [message]="'cards.alert.error_msg' | translate"
+            [dismissible]="true"
+          />
+        </div>
+      </div>
+</app-component-doc-shell>

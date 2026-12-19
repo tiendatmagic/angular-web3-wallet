@@ -1,0 +1,40 @@
+<app-component-doc-shell slug="copy-to-clipboard">
+      <div app-card class="lg:col-span-2">
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+        >
+          <app-icon name="copy" class="w-3.5 h-3.5 text-primary" />
+          {{ 'cards.copy_to_clipboard.title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mb-4">
+          {{ 'cards.copy_to_clipboard.subtitle' | translate }}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div
+            class="flex items-center justify-between p-3.5 rounded-xl bg-slate-100/60 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40"
+          >
+            <span class="text-xs font-mono text-slate-600 dark:text-slate-300 truncate pr-2"
+              >0x71C7656EC7ab88b098defB751B7401B5f6d8976F</span
+            >
+            <app-copy-to-clipboard
+              textToCopy="0x71C7656EC7ab88b098defB751B7401B5f6d8976F"
+              [label]="'cards.copy_to_clipboard.copy_btn' | translate"
+              size="sm"
+            />
+          </div>
+
+          <div
+            class="flex items-center justify-between p-3.5 rounded-xl bg-slate-100/60 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40"
+          >
+            <span class="text-xs font-mono text-slate-600 dark:text-slate-300 truncate pr-2"
+              >TX #0x9a8f1234567890abcdef1234567890abcdef4e1b</span
+            >
+            <app-copy-to-clipboard
+              textToCopy="0x9a8f1234567890abcdef1234567890abcdef4e1b"
+              size="sm"
+            />
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

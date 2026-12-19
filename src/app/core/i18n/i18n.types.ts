@@ -10,6 +10,7 @@ export interface LanguageOption {
 export interface TranslationDictionary {
   nav: {
     home: string;
+    web3_demo: string;
     about: string;
     contact: string;
     tagline: string;
@@ -834,6 +835,62 @@ export interface TranslationDictionary {
     referral_code_label: string;
     select_placeholder: string;
     otp_code: string;
+  };
+  catalog: {
+    title: string;
+    subtitle: string;
+    count_label: string;
+    search_placeholder: string;
+    all_categories: string;
+    empty_title: string;
+    empty_desc: string;
+    reset_filter: string;
+    back_to_catalog: string;
+    prev_component: string;
+    next_component: string;
+    featured_badge: string;
+    categories: {
+      web3: string;
+      form: string;
+      data: string;
+      feedback: string;
+      navigation: string;
+      utility: string;
+    };
+    items: {
+      web3_demo: string;
+      input_otp: string;
+      form_inputs: string;
+      custom_select: string;
+      custom_search: string;
+      custom_switch: string;
+      custom_radio: string;
+      custom_checkbox: string;
+      custom_slider: string;
+      custom_date_picker: string;
+      custom_date_time_range: string;
+      file_upload: string;
+      badge: string;
+      avatar: string;
+      stat_card: string;
+      table: string;
+      code_block: string;
+      empty_state: string;
+      alert: string;
+      progress: string;
+      modal: string;
+      drawer: string;
+      dropdown: string;
+      tab_group: string;
+      stepper: string;
+      breadcrumb: string;
+      copy_to_clipboard: string;
+      accordion: string;
+      divider: string;
+      ripple: string;
+      aura: string;
+      language_selector: string;
+    };
   };
   common: {
     search: string;

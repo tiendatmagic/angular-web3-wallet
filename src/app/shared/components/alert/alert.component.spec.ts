@@ -91,4 +91,29 @@ describe('AlertComponent', () => {
     const closeBtn = fixture.nativeElement.querySelector('button');
     expect(closeBtn).toBeNull();
   });
+
+  it('should collapse smoothly before hiding DOM after dismiss', () => {
+    vi.useFakeTimers();
+    try {
+      fixture.detectChanges();
+      component.handleClose();
+      fixture.detectChanges();
+
+      expect(component.isDismissed).toBe(true);
+      expect(component.isClosingSignal()).toBe(true);
+      expect(component.isHiddenSignal()).toBe(false);
+
+      const gridEl: HTMLElement = fixture.nativeElement.querySelector('.grid');
+      expect(gridEl).toBeTruthy();
+      expect(gridEl.style.gridTemplateRows).toBe('0fr');
+
+      vi.advanceTimersByTime(220);
+      fixture.detectChanges();
+
+      expect(component.isHiddenSignal()).toBe(true);
+      expect(fixture.nativeElement.querySelector('.grid')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

@@ -1,11 +1,17 @@
 <div class="text-center pt-2 pb-1 space-y-4">
-  <div
-    class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-500 border-2 border-emerald-500/30 flex items-center justify-center mx-auto mb-2 shadow-[0_0_35px_rgba(16,185,129,0.25)] ring-4 ring-emerald-500/10 animate-scale-up"
-  >
-    <app-icon name="check-circle" class="w-8 h-8" strokeWidth="2.5" />
+  <div class="relative w-16 h-16 mx-auto mb-2">
+    <span
+      class="absolute inset-0 rounded-full border-2 border-emerald-500/60 animate-ring-burst pointer-events-none"
+      aria-hidden="true"
+    ></span>
+    <div
+      class="relative w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-500 border-2 border-emerald-500/30 flex items-center justify-center shadow-[0_0_35px_rgba(16,185,129,0.25)] ring-4 ring-emerald-500/10 animate-scale-up"
+    >
+      <app-icon name="check-circle" class="w-8 h-8" strokeWidth="2.5" />
+    </div>
   </div>
 
-  <div class="space-y-1">
+  <div class="space-y-1 animate-fade-up-in" style="animation-delay: 45ms">
     <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">
       @if (customTitle()) {
         {{ customTitle() }}
@@ -24,7 +30,8 @@
 
   @if (amount() || toAddress()) {
     <div
-      class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/60 space-y-2 text-xs text-left"
+      class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/60 space-y-2 text-xs text-left animate-fade-up-in"
+      style="animation-delay: 90ms"
     >
       @if (amount()) {
         <div class="flex items-center justify-between gap-2">
@@ -53,7 +60,7 @@
           {{ 'showcase.tx_modal_network' | translate }}
         </span>
         <div class="flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <app-badge variant="secondary">{{ networkName() }}</app-badge>
         </div>
       </div>
@@ -61,7 +68,8 @@
   }
 
   <div
-    class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-950/80 border border-slate-200/60 dark:border-slate-800/80 text-left space-y-2.5 shadow-xs dark:shadow-inner"
+    class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-950/80 border border-slate-200/60 dark:border-slate-800/80 text-left space-y-2.5 shadow-xs dark:shadow-inner animate-fade-up-in"
+    style="animation-delay: 135ms"
   >
     <div class="flex items-center justify-between gap-2">
       <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 select-none">
@@ -99,7 +107,7 @@
     }
   </div>
 
-  <div class="pt-2">
+  <div class="pt-2 animate-fade-up-in" style="animation-delay: 180ms">
     <button
       app-button
       variant="primary"

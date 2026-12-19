@@ -1,4 +1,4 @@
-import { Component, Type, Injector, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Type, Injector, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ModalRef } from '@core/services/modal-ref';
 import { IconComponent } from '@shared/components/icon/icon.component';
@@ -17,10 +17,16 @@ export class ModalWrapperComponent {
   showHeader = true;
   childComponent!: Type<any>;
   childInjector!: Injector;
+  readonly isClosingSignal = signal<boolean>(false);
 
   constructor(public modalRef: ModalRef) {}
 
+  startClosing(): void {
+    this.isClosingSignal.set(true);
+  }
+
   onClose(): void {
+    if (this.isClosingSignal()) return;
     this.modalRef.close();
   }
 

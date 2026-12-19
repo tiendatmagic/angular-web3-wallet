@@ -1,0 +1,54 @@
+<app-component-doc-shell slug="avatar">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+        >
+          <app-icon name="user" class="w-3.5 h-3.5 text-primary" />
+          {{ 'cards.avatar.title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+          {{ 'cards.avatar.subtitle' | translate }}
+        </p>
+
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <label class="form-label">{{
+              'cards.avatar.single_label' | translate
+            }}</label>
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
+              <app-avatar size="xs" name="Satoshi Nakamoto" status="online" />
+              <app-avatar size="sm" name="Vitalik Buterin" status="busy" />
+              <app-avatar
+                size="md"
+                name="Elena Rostova"
+                status="away"
+                src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80"
+              />
+              <app-avatar
+                size="lg"
+                [name]="'cards.dropdown.demo_user_name' | translate"
+                status="online"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+              />
+              <app-avatar
+                size="xl"
+                name="Marcus Vance"
+                shape="square"
+                status="online"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="form-label">{{
+              'cards.avatar.group_label' | translate
+            }}</label>
+            <div class="flex flex-col gap-3 pt-1">
+              <app-avatar [avatars]="demoAvatarList()" [max]="4" size="md" />
+              <app-avatar [avatars]="demoAvatarList()" [max]="3" size="lg" shape="square" />
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

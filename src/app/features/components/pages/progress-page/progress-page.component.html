@@ -1,0 +1,320 @@
+<app-component-doc-shell slug="progress">
+      <div app-card class="mt-8">
+        <div class="space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800/80"
+          >
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+                {{ 'cards.progress.card_title' | translate }}
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                {{ 'cards.progress.card_desc' | translate }}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button app-button variant="secondary" size="sm" (click)="adjustProgress(-10)">
+                <app-icon name="minus" class="w-3.5 h-3.5 mr-1" />
+                -10%
+              </button>
+              <button app-button variant="primary" size="sm" (click)="adjustProgress(10)">
+                <app-icon name="plus" class="w-3.5 h-3.5 mr-1" />
+                +10%
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.progress.demo1_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.progress.demo1_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="space-y-3 pt-1">
+                <app-progress
+                  [label]="'showcase.size_xs' | translate"
+                  [value]="25"
+                  size="xs"
+                  [showValue]="true"
+                />
+                <app-progress
+                  [label]="'showcase.size_sm' | translate"
+                  [value]="45"
+                  size="sm"
+                  [showValue]="true"
+                />
+                <app-progress
+                  [label]="'showcase.size_md' | translate"
+                  [value]="65"
+                  size="md"
+                  [showValue]="true"
+                />
+                <app-progress
+                  [label]="'showcase.size_lg' | translate"
+                  [value]="80"
+                  size="lg"
+                  [showValue]="true"
+                  valuePosition="inside"
+                />
+                <app-progress
+                  [label]="'showcase.size_xl' | translate"
+                  [value]="95"
+                  size="xl"
+                  [showValue]="true"
+                  valuePosition="inside"
+                />
+              </div>
+            </div>
+
+            <div
+              class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.progress.demo2_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.progress.demo2_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="space-y-3.5 pt-1">
+                <app-progress
+                  [label]="'showcase.progress_primary' | translate"
+                  [value]="75"
+                  variant="primary"
+                  size="sm"
+                  [showValue]="true"
+                />
+                <app-progress
+                  [label]="'showcase.progress_success' | translate"
+                  [value]="100"
+                  variant="success"
+                  size="sm"
+                  [showValue]="true"
+                />
+                <app-progress
+                  [label]="'showcase.progress_warning' | translate"
+                  [value]="55"
+                  variant="warning"
+                  size="sm"
+                  [showValue]="true"
+                />
+                <app-progress
+                  [label]="'showcase.progress_danger' | translate"
+                  [value]="30"
+                  variant="danger"
+                  size="sm"
+                  [showValue]="true"
+                />
+                <app-progress
+                  [label]="'showcase.progress_info' | translate"
+                  [value]="85"
+                  variant="info"
+                  size="sm"
+                  [showValue]="true"
+                />
+                <app-progress
+                  [label]="'showcase.progress_gradient' | translate"
+                  [value]="90"
+                  variant="gradient"
+                  size="md"
+                  [showValue]="true"
+                />
+              </div>
+            </div>
+
+            <div
+              class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.progress.demo3_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.progress.demo3_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <app-progress
+                  [label]="'showcase.striped_static' | translate"
+                  [value]="60"
+                  variant="primary"
+                  size="md"
+                  [striped]="true"
+                  [showValue]="true"
+                />
+
+                <app-progress
+                  [label]="'cards.progress.striped_animated' | translate"
+                  [value]="78"
+                  variant="info"
+                  size="lg"
+                  [striped]="true"
+                  [animated]="true"
+                  [showValue]="true"
+                  valuePosition="inside"
+                />
+
+                <app-progress
+                  [label]="'cards.progress.indeterminate' | translate"
+                  [indeterminate]="true"
+                  variant="gradient"
+                  size="md"
+                />
+              </div>
+            </div>
+
+            <div
+              class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.progress.demo4_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.progress.demo4_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <app-progress
+                  [label]="'cards.progress.step_workflow' | translate"
+                  [value]="75"
+                  [steps]="4"
+                  variant="primary"
+                  size="md"
+                  [showValue]="true"
+                />
+
+                <div class="space-y-2">
+                  <app-progress
+                    [label]="'cards.progress.storage_allocation' | translate"
+                    [segments]="demoProgressSegments()"
+                    size="lg"
+                  />
+                  <div
+                    class="flex items-center justify-between flex-wrap gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-1"
+                  >
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span>
+                      <span>{{ 'showcase.dapps_segment' | translate }}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                      <span>{{ 'showcase.tokens_segment' | translate }}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                      <span>{{ 'showcase.nfts_segment' | translate }}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700 inline-block"
+                      ></span>
+                      <span>{{ 'cards.progress.empty_label' | translate }} (20%)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 col-span-1"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.progress.demo5_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.progress.demo5_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <app-progress
+                  [label]="'cards.progress.loading_state' | translate"
+                  [value]="demoProgressValue()"
+                  variant="primary"
+                  size="lg"
+                  [striped]="true"
+                  [animated]="demoProgressValue() < 100"
+                  [showValue]="true"
+                  valuePosition="right"
+                />
+
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-xs text-slate-500">
+                    <span>{{ 'cards.progress.adjust_value' | translate }}:</span>
+                    <strong class="font-mono text-purple-600 dark:text-purple-400"
+                      >{{ demoProgressValue() }}%</strong
+                    >
+                  </div>
+                  <app-custom-slider
+                    [min]="0"
+                    [max]="100"
+                    [step]="1"
+                    [ngModel]="demoProgressValue()"
+                    (ngModelChange)="demoProgressValue.set($event)"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 col-span-1"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.progress.demo6_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.progress.demo6_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 items-center justify-items-center pt-2">
+                <app-progress
+                  type="circle"
+                  [value]="demoProgressValue()"
+                  variant="primary"
+                  size="md"
+                  [label]="'cards.progress.circle_label' | translate"
+                  [showValue]="true"
+                />
+
+                <app-progress
+                  type="semicircle"
+                  [value]="demoProgressValue()"
+                  variant="success"
+                  size="md"
+                  [label]="'cards.progress.semicircle_label' | translate"
+                  [showValue]="true"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

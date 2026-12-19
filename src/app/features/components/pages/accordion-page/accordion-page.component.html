@@ -1,0 +1,44 @@
+<app-component-doc-shell slug="accordion">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="chevron-down" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'showcase.custom_accordion' | translate }}
+        </h4>
+        <div class="space-y-4">
+          <div
+            class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800/40"
+          >
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">{{
+              'cards.accordion.option_multiple' | translate
+            }}</span>
+            <app-custom-switch
+              [checked]="demoAccordionMultiple()"
+              (checkedChange)="demoAccordionMultiple.set($event)"
+            />
+          </div>
+
+          <app-accordion [multiple]="demoAccordionMultiple()">
+            <app-accordion-item
+              [title]="'showcase.accordion_connect_title' | translate"
+              [subtitle]="'showcase.accordion_connect_subtitle' | translate"
+            >
+              {{ 'showcase.accordion_connect_content' | translate }}
+            </app-accordion-item>
+            <app-accordion-item
+              [title]="'showcase.accordion_network_title' | translate"
+              [subtitle]="'showcase.accordion_network_subtitle' | translate"
+            >
+              {{ 'showcase.accordion_network_content' | translate }}
+            </app-accordion-item>
+            <app-accordion-item
+              [title]="'showcase.accordion_sign_title' | translate"
+              [subtitle]="'showcase.accordion_sign_subtitle' | translate"
+            >
+              {{ 'showcase.accordion_sign_content' | translate }}
+            </app-accordion-item>
+          </app-accordion>
+        </div>
+      </div>
+</app-component-doc-shell>

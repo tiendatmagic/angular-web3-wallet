@@ -1,0 +1,191 @@
+<app-component-doc-shell slug="dropdown">
+      <div app-card class="mt-8">
+        <div class="space-y-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800/80"
+          >
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+                {{ 'cards.dropdown.card_title' | translate }}
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                {{ 'cards.dropdown.card_desc' | translate }}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">
+              <app-icon name="info" class="w-3.5 h-3.5 text-primary shrink-0"></app-icon>
+              <span>{{ demoDropdownLastAction() }}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              class="space-y-3 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.dropdown.demo1_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.dropdown.demo1_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <app-dropdown-menu
+                  [header]="demoProfileHeader()"
+                  [items]="demoProfileMenuItems()"
+                  [triggerText]="demoProfileHeader().title"
+                  triggerVariant="outline"
+                  triggerSize="md"
+                  width="w-64"
+                  placement="bottom-left"
+                  (itemClick)="onDropdownSelect($event)"
+                ></app-dropdown-menu>
+
+                <app-dropdown-menu
+                  [header]="demoProfileHeader()"
+                  [items]="demoProfileMenuItems()"
+                  triggerVariant="avatar"
+                  avatarUrl="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
+                  width="w-64"
+                  placement="bottom-left"
+                  (itemClick)="onDropdownSelect($event)"
+                ></app-dropdown-menu>
+              </div>
+            </div>
+
+            <div
+              class="space-y-3 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.dropdown.demo2_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.dropdown.demo2_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <app-dropdown-menu
+                  [items]="demoDisplayMenuItems()"
+                  [triggerText]="'cards.dropdown.customize_ui' | translate"
+                  leadingIcon="filter"
+                  triggerVariant="secondary"
+                  triggerSize="md"
+                  width="w-64"
+                  activeRadioValue="grid"
+                  [closeOnSelect]="false"
+                  placement="bottom-left"
+                ></app-dropdown-menu>
+              </div>
+            </div>
+
+            <div
+              class="space-y-3 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.dropdown.demo3_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.dropdown.demo3_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <app-dropdown-menu
+                  [items]="demoWeb3ActionItems()"
+                  [triggerText]="'cards.dropdown.web3_actions' | translate"
+                  leadingIcon="bolt"
+                  triggerVariant="primary"
+                  triggerSize="md"
+                  width="w-60"
+                  placement="bottom-left"
+                  (itemClick)="onDropdownSelect($event)"
+                ></app-dropdown-menu>
+              </div>
+            </div>
+
+            <div
+              class="space-y-3 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                    'cards.dropdown.demo4_title' | translate
+                  }}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                    'cards.dropdown.demo4_desc' | translate
+                  }}</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <app-dropdown-menu
+                  [items]="demoWeb3ActionItems()"
+                  triggerIcon="dots-vertical"
+                  triggerVariant="icon"
+                  triggerSize="md"
+                  width="w-56"
+                  placement="bottom-right"
+                  (itemClick)="onDropdownSelect($event)"
+                ></app-dropdown-menu>
+
+                <app-dropdown-menu
+                  [items]="demoProfileMenuItems()"
+                  [triggerText]="'cards.dropdown.ghost_btn' | translate"
+                  triggerIcon="chevron-down"
+                  triggerVariant="ghost"
+                  triggerSize="md"
+                  width="w-56"
+                  placement="bottom-left"
+                  (itemClick)="onDropdownSelect($event)"
+                ></app-dropdown-menu>
+
+                <app-dropdown-menu
+                  [items]="demoWeb3ActionItems()"
+                  [customTrigger]="true"
+                  width="w-60"
+                  placement="bottom-right"
+                  (itemClick)="onDropdownSelect($event)"
+                >
+                  <div
+                    dropdown-trigger
+                    class="px-3 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md hover:opacity-90"
+                  >
+                    <app-icon name="sparkles" class="w-3.5 h-3.5"></app-icon>
+                    <span>{{ 'showcase.custom_trigger' | translate }}</span>
+                  </div>
+                </app-dropdown-menu>
+              </div>
+            </div>
+
+            <div
+              class="space-y-3 p-2.5 sm:p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60 col-span-1 lg:col-span-2"
+            >
+              <div class="space-y-1 min-w-0">
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                  'showcase.voice_demo_title' | translate
+                }}</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 block leading-snug">{{
+                  'cards.voice_chat.morphing_desc' | translate
+                }}</span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center py-6">
+                <app-voice-chat></app-voice-chat>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

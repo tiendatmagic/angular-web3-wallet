@@ -17,9 +17,13 @@
   --radius-4xl: 15px;
 
   --animate-toast-in: toastSlideIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-toast-out: toastSlideOut 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-toast-progress-success: toastProgress 3000ms linear forwards;
   --animate-toast-progress-error: toastProgress 4000ms linear forwards;
-  --animate-popover-in: popoverIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-icon-pop-in: iconPopIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  --animate-step-pulse: stepPulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-popover-in: popoverIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-popover-submenu-in: popoverSubmenuIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-drawer-backdrop-in: drawerFadeIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-drawer-backdrop-out: drawerFadeOut 250ms ease-in forwards;
   --animate-drawer-right-in: drawerSlideRight 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -29,7 +33,11 @@
   --animate-drawer-bottom-in: drawerSlideUp 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-drawer-bottom-out: drawerSlideDown 300ms ease-in forwards;
   --animate-modal-in: modalZoomIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-modal-out: modalZoomOut 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-modal-backdrop-in: modalBackdropFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-modal-backdrop-out: modalBackdropFadeOut 150ms ease-in forwards;
+  --animate-fade-up-in: fadeUpIn 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-ring-burst: ringBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-scale-up: scaleUp 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   --animate-otp-caret: otp-caret-blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-otp-char-in: otp-char-in 150ms cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
@@ -47,6 +55,9 @@
 :root {
   --dynamic-primary: #ff00dd;
   --dynamic-secondary: #8000ff;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring-snappy: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.25, 0.64, 1);
 }
 
 @layer base {
@@ -107,10 +118,10 @@ html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill):
 
 @keyframes toastProgress {
   from {
-    width: 100%;
+    transform: scaleX(1);
   }
   to {
-    width: 0%;
+    transform: scaleX(0);
   }
 }
 
@@ -125,12 +136,68 @@ html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill):
   }
 }
 
-@keyframes popoverIn {
+@keyframes toastSlideOut {
   from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(10px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes iconPopIn {
+  from {
+    transform: scale(0.6);
     opacity: 0;
   }
   to {
+    transform: scale(1);
     opacity: 1;
+  }
+}
+
+@keyframes checkStrokeDraw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes stepPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes popoverSubmenuIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -283,12 +350,54 @@ html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill):
   }
 }
 
+@keyframes modalZoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
 @keyframes modalBackdropFadeIn {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes modalBackdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ringBurst {
+  from {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.65);
+    opacity: 0;
   }
 }
 
@@ -413,6 +522,24 @@ body.dark ::-webkit-scrollbar-thumb {
 
 @utility toast-animate {
   animation: var(--animate-toast-in);
+  will-change: transform, opacity;
+}
+@utility toast-animate-out {
+  animation: var(--animate-toast-out);
+  will-change: transform, opacity;
+}
+@utility animate-icon-pop-in {
+  animation: var(--animate-icon-pop-in);
+  will-change: transform, opacity;
+}
+@utility animate-step-pulse {
+  animation: var(--animate-step-pulse);
+  will-change: transform, opacity;
+}
+@utility animate-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: checkStrokeDraw 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @utility toast-progress-success {
   animation: var(--animate-toast-progress-success);
@@ -450,8 +577,25 @@ body.dark ::-webkit-scrollbar-thumb {
   animation: var(--animate-modal-in);
   transform-origin: center center;
 }
+@utility animate-modal-out {
+  animation: var(--animate-modal-out);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
 @utility animate-modal-backdrop-in {
   animation: var(--animate-modal-backdrop-in);
+}
+@utility animate-modal-backdrop-out {
+  animation: var(--animate-modal-backdrop-out);
+  will-change: opacity;
+}
+@utility animate-fade-up-in {
+  animation: var(--animate-fade-up-in);
+  will-change: transform, opacity;
+}
+@utility animate-ring-burst {
+  animation: var(--animate-ring-burst);
+  will-change: transform, opacity;
 }
 @utility modal-zoom-in {
   animation: var(--animate-modal-in);
@@ -476,12 +620,18 @@ body.dark ::-webkit-scrollbar-thumb {
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) {
-  .otp-char-in,
-  .otp-shake,
-  .otp-success-wave,
-  .otp-caret-blink {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-spin {
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 @utility animate-fadeIn {
@@ -499,15 +649,27 @@ body.dark ::-webkit-scrollbar-thumb {
 
 @utility dropdown-menu-popover {
   animation: var(--animate-popover-in);
+  transform-origin: top center;
   user-select: none;
+  will-change: transform, opacity;
+}
+@utility dropdown-submenu-popover {
+  animation: var(--animate-popover-submenu-in);
+  transform-origin: left top;
+  user-select: none;
+  will-change: transform, opacity;
 }
 @utility date-picker-popover {
   animation: var(--animate-popover-in);
+  transform-origin: top center;
   user-select: none;
+  will-change: transform, opacity;
 }
 @utility date-time-range-popover {
   animation: var(--animate-popover-in);
+  transform-origin: top center;
   user-select: none;
+  will-change: transform, opacity;
 }
 
 @utility progress-striped {

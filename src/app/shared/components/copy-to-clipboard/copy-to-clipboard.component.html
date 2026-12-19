@@ -16,11 +16,21 @@
   }"
   [title]="copiedSignal() ? ('cards.copy_to_clipboard.copied_btn' | translate) : ('common.copy' | translate)"
 >
-  <app-icon
-    [name]="copiedSignal() ? 'check' : 'copy'"
+  <span
+    class="relative inline-flex items-center justify-center shrink-0"
     [class]="size === 'sm' ? 'w-3 h-3' : size === 'md' ? 'w-3.5 h-3.5' : 'w-4 h-4'"
-    [ngClass]="{'animate-bounce': copiedSignal()}"
-  ></app-icon>
+  >
+    <app-icon
+      name="copy"
+      class="absolute inset-0 w-full h-full flex items-center justify-center transform-gpu transition-[transform,scale,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      [ngClass]="copiedSignal() ? 'scale-50 -rotate-45 opacity-0' : 'scale-100 rotate-0 opacity-100'"
+    ></app-icon>
+    <app-icon
+      name="check"
+      class="absolute inset-0 w-full h-full flex items-center justify-center transform-gpu transition-[transform,scale,opacity] duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+      [ngClass]="copiedSignal() ? 'scale-100 rotate-0 opacity-100' : 'scale-50 rotate-45 opacity-0'"
+    ></app-icon>
+  </span>
 
   @if (label) {
     <span class="whitespace-nowrap font-bold text-[10px] sm:text-[10px]">{{ copiedSignal() ? ('cards.copy_to_clipboard.copied_btn' | translate) : label }}</span>

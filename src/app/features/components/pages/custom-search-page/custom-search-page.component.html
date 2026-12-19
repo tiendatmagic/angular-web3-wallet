@@ -1,0 +1,24 @@
+<app-component-doc-shell slug="custom-search">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="search" class="w-3.5 h-3.5 text-blue-500" strokeWidth="2.5" />
+          {{ 'showcase.custom_search' | translate }}
+        </h4>
+        <div class="space-y-3">
+          <app-custom-search-input
+            [placeholder]="'showcase.search_wallet_placeholder' | translate"
+            [debounce]="300"
+            [clearable]="true"
+            [ngModel]="demoSearchQuery()"
+            (valueChange)="demoSearchQuery.set($event)"
+          />
+          <div
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+          >
+            query="{{ demoSearchQuery() || ('showcase.empty_value' | translate) }}"
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

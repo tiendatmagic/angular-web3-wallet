@@ -1,0 +1,191 @@
+<app-component-doc-shell slug="input-otp">
+      <div app-card class="mt-8">
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="lock" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.input_otp.card_title' | translate }}
+        </h4>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div
+            class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                  'cards.input_otp.demo1_title' | translate
+                }}</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                  'cards.input_otp.demo1_desc' | translate
+                }}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-start gap-3 pt-1">
+              <app-input-otp
+                [ngModel]="demoOtpStandard()"
+                (ngModelChange)="demoOtpStandard.set($event)"
+                [length]="6"
+                [groupSize]="3"
+                type="numeric"
+                size="md"
+                placeholder="•"
+              ></app-input-otp>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 w-full pt-1">
+                <span class="text-xs font-mono text-slate-500">
+                  {{ 'cards.input_otp.input_val' | translate }}:
+                  <strong class="text-[var(--color-primary)] font-bold">{{
+                    demoOtpStandard() || ('cards.input_otp.empty_val' | translate)
+                  }}</strong>
+                </span>
+
+                <button
+                  app-button
+                  variant="secondary"
+                  size="sm"
+                  (click)="resendOtpDemo()"
+                  class="text-xs"
+                >
+                  <app-icon name="refresh" class="w-3 h-3 mr-1" />
+                  {{ 'cards.input_otp.resend_code' | translate }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                  'cards.input_otp.demo2_title' | translate
+                }}</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                  'cards.input_otp.demo2_desc' | translate
+                }}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-start gap-3 pt-1">
+              <app-input-otp
+                [ngModel]="demoOtpPin()"
+                (ngModelChange)="demoOtpPin.set($event)"
+                [length]="4"
+                [groupSize]="0"
+                [mask]="!demoOtpMaskToggle()"
+                type="numeric"
+                size="lg"
+              ></app-input-otp>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 w-full pt-1">
+                <span class="text-xs font-mono text-slate-500">
+                  {{ 'showcase.pin_label' | translate }}
+                  <strong class="text-emerald-600 dark:text-emerald-400 font-bold">{{
+                    demoOtpMaskToggle() ? demoOtpPin() : '••••'
+                  }}</strong>
+                </span>
+
+                <button
+                  app-button
+                  variant="secondary"
+                  size="sm"
+                  (click)="demoOtpMaskToggle.set(!demoOtpMaskToggle())"
+                >
+                  {{
+                    demoOtpMaskToggle()
+                      ? ('cards.input_otp.hide_pin' | translate)
+                      : ('cards.input_otp.show_pin' | translate)
+                  }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                  'cards.input_otp.demo3_title' | translate
+                }}</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                  'cards.input_otp.demo3_desc' | translate
+                }}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-start gap-3 pt-1">
+              <app-input-otp
+                [ngModel]="demoOtpAlpha()"
+                (ngModelChange)="demoOtpAlpha.set($event)"
+                [length]="6"
+                [groupSize]="3"
+                type="alphanumeric"
+                size="md"
+              ></app-input-otp>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 w-full pt-1">
+                <span class="text-xs font-mono text-slate-500">
+                  {{ 'showcase.referral_code_label' | translate }}
+                  <strong class="text-sky-600 dark:text-sky-400 font-bold">{{
+                    demoOtpAlpha() || ('cards.input_otp.empty_val' | translate)
+                  }}</strong>
+                </span>
+
+                <span class="text-[11px] text-slate-400">{{
+                  'cards.input_otp.paste_support' | translate
+                }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="space-y-4 p-4 rounded-xl bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/60"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 block">{{
+                  'cards.input_otp.invalid_title' | translate
+                }}</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">{{
+                  'cards.input_otp.invalid_desc' | translate
+                }}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-start gap-x-8 gap-y-4 pt-1">
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-semibold text-rose-500 block">{{
+                  'cards.input_otp.incorrect_code' | translate
+                }}</span>
+                <app-input-otp
+                  [ngModel]="demoOtpError()"
+                  (ngModelChange)="demoOtpError.set($event)"
+                  [length]="4"
+                  [groupSize]="0"
+                  [invalid]="true"
+                  size="sm"
+                ></app-input-otp>
+              </div>
+
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-semibold text-slate-400 block">{{
+                  'cards.input_otp.disabled_label' | translate
+                }}</span>
+                <app-input-otp
+                  [ngModel]="demoOtpDisabled()"
+                  [length]="6"
+                  [groupSize]="3"
+                  [disabled]="true"
+                  size="sm"
+                ></app-input-otp>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>

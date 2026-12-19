@@ -94,11 +94,9 @@
                   header.title
                 }}</span>
                 @if (header.statusBadge) {
-                  <span
-                    class="px-2 py-0.5 text-[11px] font-extrabold rounded-md bg-primary/10 text-primary dark:text-secondary border border-primary/20"
-                  >
+                  <app-badge variant="primary" size="sm" rounded="md">
                     {{ header.statusBadge }}
-                  </span>
+                  </app-badge>
                 }
               </div>
               @if (header.subtitle) {
@@ -186,11 +184,9 @@
                 <span class="truncate">{{ item.label }}</span>
               </div>
               @if (item.shortcut) {
-                <span
-                  class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700/60 select-none"
-                >
+                <kbd app-kbd class="!text-[10px] !min-h-[18px] !min-w-[18px] !px-1.5 !py-0.5">
                   {{ item.shortcut }}
-                </span>
+                </kbd>
               }
             </button>
           } @else if (item.type === 'radio') {
@@ -267,21 +263,19 @@
 
               <div class="flex items-center gap-1.5 shrink-0 ml-2">
                 @if (item.badge) {
-                  <span
-                    class="px-2 py-0.5 text-[10px] font-extrabold rounded-md select-none {{
-                      item.badgeColor ||
-                        'bg-primary/10 text-primary dark:text-secondary border border-primary/20'
-                    }}"
+                  <app-badge
+                    [variant]="item.badgeVariant || 'primary'"
+                    size="sm"
+                    rounded="md"
+                    [class]="item.badgeColor || ''"
                   >
                     {{ item.badge }}
-                  </span>
+                  </app-badge>
                 }
                 @if (item.shortcut) {
-                  <span
-                    class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700/60 select-none"
-                  >
+                  <kbd app-kbd class="!text-[10px] !min-h-[18px] !min-w-[18px] !px-1.5 !py-0.5">
                     {{ item.shortcut }}
-                  </span>
+                  </kbd>
                 }
               </div>
             </button>
@@ -296,7 +290,7 @@
         (mouseenter)="onSubmenuMouseEnter()"
         class="fixed z-[10000] {{
           width
-        }} min-w-[200px] dropdown-menu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2 space-y-0.5 text-slate-800 dark:text-slate-100 overflow-y-auto select-none"
+        }} min-w-[200px] dropdown-submenu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2 space-y-0.5 text-slate-800 dark:text-slate-100 overflow-y-auto select-none"
         [ngStyle]="submenuStyle"
       >
         @for (subItem of submenu.children; track subItem.id || subItem.label || $index) {
@@ -323,11 +317,9 @@
               <span class="truncate">{{ subItem.label }}</span>
             </div>
             @if (subItem.shortcut) {
-              <span
-                class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700/60 select-none"
-              >
+              <kbd app-kbd class="!text-[10px] !min-h-[18px] !min-w-[18px] !px-1.5 !py-0.5">
                 {{ subItem.shortcut }}
-              </span>
+              </kbd>
             }
           </button>
         }

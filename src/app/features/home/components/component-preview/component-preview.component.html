@@ -1,0 +1,357 @@
+<div
+  class="relative w-full h-36 rounded-t-[15px] bg-slate-200/70 dark:bg-slate-800/70 flex items-center justify-center overflow-hidden p-4 select-none pointer-events-none"
+>
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-white/30 to-transparent dark:from-white/5 dark:to-transparent"
+  ></div>
+
+  @switch (slug) {
+    @case ('web3-demo') {
+      <div class="relative w-44 rounded-xl bg-white dark:bg-slate-900 shadow-sm border border-slate-200/70 dark:border-slate-700/70 p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="w-12 h-2 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        </div>
+        <div class="h-4 w-28 rounded-md bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] opacity-90"></div>
+        <div class="flex gap-1.5 pt-0.5">
+          <span class="flex-1 h-4 rounded-md bg-slate-100 dark:bg-slate-800"></span>
+          <span class="w-10 h-4 rounded-md bg-[var(--color-primary)]/20"></span>
+        </div>
+      </div>
+    }
+    @case ('input-otp') {
+      <div class="relative flex items-center gap-1.5">
+        @for (d of [5, 8, 2]; track d) {
+          <span class="w-7 h-8 rounded-lg bg-white dark:bg-slate-900 shadow-xs border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-xs font-black text-slate-700 dark:text-slate-200">{{ d }}</span>
+        }
+        <span class="w-2 h-0.5 rounded-full bg-slate-400"></span>
+        @for (d of [9, 1]; track d) {
+          <span class="w-7 h-8 rounded-lg bg-white dark:bg-slate-900 shadow-xs border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-xs font-black text-slate-700 dark:text-slate-200">{{ d }}</span>
+        }
+        <span class="w-7 h-8 rounded-lg bg-[var(--color-primary)]/10 border border-[var(--color-primary)] ring-2 ring-[var(--color-primary)]/25 flex items-center justify-center">
+          <span class="w-0.5 h-4 rounded-full bg-[var(--color-primary)]"></span>
+        </span>
+      </div>
+    }
+    @case ('form-inputs') {
+      <div class="relative w-40 space-y-2">
+        <div class="h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 px-2.5 flex items-center">
+          <span class="w-16 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+        </div>
+        <div class="h-7 rounded-lg bg-white dark:bg-slate-900 border border-[var(--color-primary)] ring-2 ring-[var(--color-primary)]/20 px-2.5 flex items-center">
+          <span class="w-20 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+        </div>
+        <div class="flex gap-1.5">
+          <span class="flex-1 h-6 rounded-lg bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)]"></span>
+          <span class="w-12 h-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700"></span>
+        </div>
+      </div>
+    }
+    @case ('custom-select') {
+      <div class="relative w-36 space-y-1.5">
+        <div class="h-7 rounded-lg bg-white dark:bg-slate-900 border border-[var(--color-primary)] px-2.5 flex items-center justify-between shadow-xs">
+          <span class="w-16 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+          <span class="w-2 h-2 border-r-2 border-b-2 border-slate-400 rotate-45 -mt-1"></span>
+        </div>
+        <div class="rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 p-1.5 space-y-1 shadow-sm">
+          <div class="h-3.5 rounded bg-[var(--color-primary)]/15 px-1.5 flex items-center"><span class="w-14 h-1.5 rounded-full bg-[var(--color-primary)]/70"></span></div>
+          <div class="h-3.5 rounded px-1.5 flex items-center"><span class="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span></div>
+          <div class="h-3.5 rounded px-1.5 flex items-center"><span class="w-12 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span></div>
+        </div>
+      </div>
+    }
+    @case ('custom-search') {
+      <div class="relative w-40 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm px-3 flex items-center gap-2">
+        <span class="w-3.5 h-3.5 rounded-full border-2 border-[var(--color-primary)] shrink-0"></span>
+        <span class="flex-1 h-2 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+        <span class="w-4 h-4 rounded-full bg-slate-100 dark:bg-slate-800"></span>
+      </div>
+    }
+    @case ('custom-switch') {
+      <div class="relative flex items-center gap-3">
+        <div class="w-12 h-6.5 rounded-full bg-slate-300 dark:bg-slate-700 p-1 flex items-center">
+          <span class="w-4.5 h-4.5 rounded-full bg-white shadow-xs"></span>
+        </div>
+        <div class="w-12 h-6.5 rounded-full bg-[var(--color-primary)] p-1 flex items-center justify-end shadow-sm">
+          <span class="w-4.5 h-4.5 rounded-full bg-white shadow-xs"></span>
+        </div>
+      </div>
+    }
+    @case ('custom-radio') {
+      <div class="relative w-32 space-y-2">
+        <div class="flex items-center gap-2">
+          <span class="w-4.5 h-4.5 rounded-full border-2 border-[var(--color-primary)] flex items-center justify-center bg-white dark:bg-slate-900">
+            <span class="w-2 h-2 rounded-full bg-[var(--color-primary)]"></span>
+          </span>
+          <span class="flex-1 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-4.5 h-4.5 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"></span>
+          <span class="w-16 h-2 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-4.5 h-4.5 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"></span>
+          <span class="w-20 h-2 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+        </div>
+      </div>
+    }
+    @case ('custom-checkbox') {
+      <div class="relative w-32 space-y-2">
+        <div class="flex items-center gap-2">
+          <span class="w-4.5 h-4.5 rounded-md bg-[var(--color-primary)] flex items-center justify-center shadow-xs">
+            <svg viewBox="0 0 16 16" class="w-3 h-3 text-white" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="flex-1 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-4.5 h-4.5 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"></span>
+          <span class="w-16 h-2 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+        </div>
+      </div>
+    }
+    @case ('custom-slider') {
+      <div class="relative w-40 space-y-3">
+        <div class="relative h-2 rounded-full bg-white dark:bg-slate-900 shadow-inner">
+          <div class="absolute inset-y-0 left-0 w-2/3 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)]"></div>
+          <span class="absolute top-1/2 left-2/3 -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white border-2 border-[var(--color-primary)] shadow-md"></span>
+        </div>
+        <div class="relative h-2 rounded-full bg-white dark:bg-slate-900 shadow-inner">
+          <div class="absolute inset-y-0 left-0 w-2/5 rounded-full bg-[var(--color-secondary)]/80"></div>
+          <span class="absolute top-1/2 left-2/5 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-2 border-[var(--color-secondary)] shadow-sm"></span>
+        </div>
+      </div>
+    }
+    @case ('custom-date-picker') {
+      <div class="relative w-32 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm p-2.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="w-12 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+          <span class="w-3 h-3 rounded bg-[var(--color-primary)]/20"></span>
+        </div>
+        <div class="grid grid-cols-5 gap-1">
+          @for (n of [1,2,3,4,5,6,7,8,9,10]; track n) {
+            <span class="h-3 rounded-sm" [ngClass]="n === 7 ? 'bg-[var(--color-primary)]' : 'bg-slate-100 dark:bg-slate-800'"></span>
+          }
+        </div>
+      </div>
+    }
+    @case ('custom-date-time-range') {
+      <div class="relative w-40 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm p-2.5 space-y-2">
+        <div class="flex items-center gap-1.5">
+          <span class="flex-1 h-4 rounded bg-slate-100 dark:bg-slate-800"></span>
+          <span class="w-2 h-0.5 bg-slate-400"></span>
+          <span class="flex-1 h-4 rounded bg-slate-100 dark:bg-slate-800"></span>
+        </div>
+        <div class="grid grid-cols-6 gap-0.5">
+          @for (n of [1,2,3,4,5,6]; track n) {
+            <span class="h-3.5 rounded-sm" [ngClass]="n >= 2 && n <= 5 ? (n === 2 || n === 5 ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-primary)]/25') : 'bg-slate-100 dark:bg-slate-800'"></span>
+          }
+        </div>
+      </div>
+    }
+    @case ('file-upload') {
+      <div class="relative w-40 h-20 rounded-xl bg-white/90 dark:bg-slate-900/90 border-2 border-dashed border-[var(--color-primary)]/45 flex flex-col items-center justify-center gap-1.5">
+        <span class="w-7 h-7 rounded-full bg-[var(--color-primary)]/15 flex items-center justify-center text-[var(--color-primary)] text-xs font-black">↑</span>
+        <span class="w-16 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+      </div>
+    }
+    @case ('badge') {
+      <div class="relative flex flex-wrap items-center justify-center gap-2 max-w-[160px]">
+        <span class="px-3 py-1 rounded-full bg-[var(--color-primary)] text-white text-[10px] font-bold shadow-xs">Active</span>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-[10px] font-bold">Live</span>
+        <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold">Tag</span>
+      </div>
+    }
+    @case ('avatar') {
+      <div class="relative flex items-center -space-x-2.5">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] ring-2 ring-white dark:ring-slate-900"></span>
+        <span class="w-10 h-10 rounded-full bg-sky-400 ring-2 ring-white dark:ring-slate-900"></span>
+        <span class="w-10 h-10 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-slate-900"></span>
+        <span class="w-10 h-10 rounded-full bg-white dark:bg-slate-900 ring-2 ring-white dark:ring-slate-900 flex items-center justify-center text-[10px] font-black text-slate-600 dark:text-slate-200 shadow-xs">+3</span>
+      </div>
+    }
+    @case ('stat-card') {
+      <div class="relative w-40 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="w-14 h-2 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+          <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)]"></span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span class="text-base font-black text-slate-800 dark:text-white">$24.8K</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold">+12%</span>
+        </div>
+      </div>
+    }
+    @case ('table') {
+      <div class="relative w-44 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm p-2 space-y-1.5">
+        <div class="grid grid-cols-3 gap-1.5 pb-1 border-b border-slate-100 dark:border-slate-800">
+          <span class="h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+          <span class="h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+          <span class="h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+        </div>
+        @for (r of [1,2,3]; track r) {
+          <div class="grid grid-cols-3 gap-1.5">
+            <span class="h-2 rounded-full bg-slate-100 dark:bg-slate-800"></span>
+            <span class="h-2 rounded-full" [ngClass]="r === 2 ? 'bg-[var(--color-primary)]/40' : 'bg-slate-100 dark:bg-slate-800'"></span>
+            <span class="h-2 rounded-full bg-emerald-500/35"></span>
+          </div>
+        }
+      </div>
+    }
+    @case ('code-block') {
+      <div class="relative w-44 rounded-xl bg-slate-900 border border-slate-700 shadow-sm p-3 space-y-1.5 font-mono">
+        <div class="flex gap-1 mb-1">
+          <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        </div>
+        <span class="block w-24 h-1.5 rounded-full bg-[var(--color-primary)]/70"></span>
+        <span class="block w-32 h-1.5 rounded-full bg-slate-600"></span>
+        <span class="block w-20 h-1.5 rounded-full bg-sky-400/70"></span>
+      </div>
+    }
+    @case ('empty-state') {
+      <div class="relative w-36 flex flex-col items-center gap-2">
+        <span class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm flex items-center justify-center">
+          <span class="w-4 h-3 rounded-sm border-2 border-slate-300 dark:border-slate-600"></span>
+        </span>
+        <span class="w-20 h-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+        <span class="w-14 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+      </div>
+    }
+    @case ('alert') {
+      <div class="relative w-44 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 border-l-4 border-l-[var(--color-primary)] shadow-sm p-3 flex items-center gap-2.5">
+        <span class="w-5 h-5 rounded-full bg-[var(--color-primary)]/15 shrink-0"></span>
+        <div class="flex-1 space-y-1.5">
+          <span class="block w-20 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+          <span class="block w-28 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+        </div>
+      </div>
+    }
+    @case ('progress') {
+      <div class="relative w-40 space-y-2.5">
+        <div class="h-2.5 rounded-full bg-white dark:bg-slate-900 overflow-hidden shadow-inner">
+          <div class="w-3/4 h-full rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)]"></div>
+        </div>
+        <div class="h-2.5 rounded-full bg-white dark:bg-slate-900 overflow-hidden shadow-inner flex">
+          <div class="w-2/5 h-full bg-purple-500"></div>
+          <div class="w-1/4 h-full bg-emerald-500"></div>
+          <div class="w-1/6 h-full bg-amber-500"></div>
+        </div>
+      </div>
+    }
+    @case ('modal') {
+      <div class="relative w-40 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-lg p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="w-16 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+          <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800"></span>
+        </div>
+        <span class="block w-28 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+        <div class="flex justify-end gap-1.5 pt-1">
+          <span class="w-9 h-4 rounded bg-slate-100 dark:bg-slate-800"></span>
+          <span class="w-11 h-4 rounded bg-[var(--color-primary)]"></span>
+        </div>
+      </div>
+    }
+    @case ('drawer') {
+      <div class="relative w-40 h-20 rounded-xl bg-slate-300/60 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-700 overflow-hidden flex justify-end shadow-xs">
+        <div class="w-18 h-full bg-white dark:bg-slate-900 shadow-md p-2 space-y-1.5">
+          <span class="block w-10 h-2 rounded-full bg-[var(--color-primary)]/70"></span>
+          <span class="block w-12 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+          <span class="block w-9 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+        </div>
+      </div>
+    }
+    @case ('dropdown') {
+      <div class="relative w-32 space-y-1">
+        <div class="w-20 h-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-xs flex items-center px-2">
+          <span class="w-10 h-1.5 rounded-full bg-slate-400"></span>
+        </div>
+        <div class="rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-md p-1.5 space-y-1">
+          <span class="block w-16 h-1.5 rounded-full bg-[var(--color-primary)]/70"></span>
+          <span class="block w-20 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+          <span class="block w-14 h-1.5 rounded-full bg-rose-400/70"></span>
+        </div>
+      </div>
+    }
+    @case ('tab-group') {
+      <div class="relative flex items-center gap-1 p-1 rounded-xl bg-white/90 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-xs">
+        <span class="px-3 py-1.5 rounded-lg bg-[var(--color-primary)]/15 border border-[var(--color-primary)]/30">
+          <span class="block w-8 h-1.5 rounded-full bg-[var(--color-primary)]"></span>
+        </span>
+        <span class="px-3 py-1.5"><span class="block w-8 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></span></span>
+        <span class="px-3 py-1.5"><span class="block w-8 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></span></span>
+      </div>
+    }
+    @case ('stepper') {
+      <div class="relative flex items-center w-40">
+        <span class="w-6 h-6 rounded-full bg-[var(--color-primary)] flex items-center justify-center text-white text-[10px] font-black shrink-0">✓</span>
+        <span class="flex-1 h-0.5 bg-[var(--color-primary)]"></span>
+        <span class="w-7 h-7 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] ring-4 ring-[var(--color-primary)]/20 flex items-center justify-center text-white text-[10px] font-black shrink-0">2</span>
+        <span class="flex-1 h-0.5 bg-slate-300 dark:bg-slate-700"></span>
+        <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-400 text-[10px] font-black shrink-0">3</span>
+      </div>
+    }
+    @case ('breadcrumb') {
+      <div class="relative flex items-center gap-2">
+        <span class="w-10 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+        <span class="text-xs text-slate-400">›</span>
+        <span class="w-12 h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+        <span class="text-xs text-slate-400">›</span>
+        <span class="w-12 h-2 rounded-full bg-[var(--color-primary)]"></span>
+      </div>
+    }
+    @case ('copy-to-clipboard') {
+      <div class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm">
+        <span class="w-16 h-2 rounded-full bg-slate-300 dark:bg-slate-600 font-mono"></span>
+        <span class="px-2 py-1 rounded-lg bg-[var(--color-primary)]/15 text-[var(--color-primary)] text-[10px] font-bold">Copy</span>
+      </div>
+    }
+    @case ('accordion') {
+      <div class="relative w-40 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+        <div class="p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="w-16 h-2 rounded-full bg-[var(--color-primary)]/80"></span>
+            <span class="w-2 h-2 border-r-2 border-b-2 border-[var(--color-primary)] -rotate-135 mt-1"></span>
+          </div>
+          <span class="block w-28 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+        </div>
+        <div class="p-2 flex items-center justify-between">
+          <span class="w-20 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+          <span class="w-1.5 h-1.5 border-r-2 border-b-2 border-slate-400 rotate-45"></span>
+        </div>
+      </div>
+    }
+    @case ('divider') {
+      <div class="relative w-40 flex items-center gap-2">
+        <span class="flex-1 h-px bg-slate-400/70 dark:bg-slate-600"></span>
+        <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-[9px] font-bold text-slate-400">OR</span>
+        <span class="flex-1 h-px bg-slate-400/70 dark:bg-slate-600"></span>
+      </div>
+    }
+    @case ('ripple') {
+      <div class="relative w-32 h-14 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm overflow-hidden flex items-center justify-center">
+        <span class="w-20 h-20 rounded-full bg-[var(--color-primary)]/15 flex items-center justify-center">
+          <span class="w-10 h-10 rounded-full bg-[var(--color-primary)]/25"></span>
+        </span>
+      </div>
+    }
+    @case ('aura') {
+      <div class="relative p-[2px] rounded-xl bg-gradient-to-r from-[var(--color-primary)] via-sky-400 to-[var(--color-secondary)] shadow-lg shadow-[var(--color-primary)]/25">
+        <div class="w-32 h-14 rounded-[10px] bg-white dark:bg-slate-900 flex items-center justify-center">
+          <span class="w-14 h-2 rounded-full bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)]"></span>
+        </div>
+      </div>
+    }
+    @case ('language-selector') {
+      <div class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm">
+        <span class="w-5 h-3.5 rounded-sm bg-rose-500 flex items-center justify-center text-[7px] text-amber-300 font-black">★</span>
+        <span class="text-[11px] font-extrabold text-slate-700 dark:text-slate-200">VI</span>
+        <span class="text-slate-300 dark:text-slate-600">/</span>
+        <span class="text-[11px] font-bold text-slate-400">EN</span>
+      </div>
+    }
+    @default {
+      <div class="w-20 h-12 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-sm"></div>
+    }
+  }
+</div>

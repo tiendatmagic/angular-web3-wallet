@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, DestroyRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { TranslatePipe } from '../../pipes/translate.pipe';
@@ -23,6 +23,18 @@ export class AlertComponent {
   @Output() close = new EventEmitter<void>();
 
   isDismissed: boolean = false;
+  readonly isClosingSignal = signal<boolean>(false);
+  readonly isHiddenSignal = signal<boolean>(false);
+  private readonly destroyRef = inject(DestroyRef);
+  private closeTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.closeTimer) {
+        clearTimeout(this.closeTimer);
+      }
+    });
+  }
 
   get defaultIcon(): string {
     if (this.iconName) return this.iconName;
@@ -40,8 +52,16 @@ export class AlertComponent {
   }
 
   handleClose(): void {
+    if (this.isDismissed) return;
     this.isDismissed = true;
+    this.isClosingSignal.set(true);
     this.close.emit();
+
+    if (this.closeTimer) clearTimeout(this.closeTimer);
+    this.closeTimer = setTimeout(() => {
+      this.isHiddenSignal.set(true);
+      this.closeTimer = null;
+    }, 220);
   }
 }
 

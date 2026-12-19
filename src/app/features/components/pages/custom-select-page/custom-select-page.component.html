@@ -1,0 +1,71 @@
+<app-component-doc-shell slug="custom-select">
+      <div app-card>
+        <h4
+          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+        >
+          <app-icon name="chevron-down" class="w-3.5 h-3.5 text-emerald-500" strokeWidth="2.5" />
+          {{ 'showcase.custom_select' | translate }}
+        </h4>
+        <div class="space-y-4">
+          <div class="form-field">
+            <label>{{ 'cards.selects.label_single' | translate }}</label>
+            <app-custom-select
+              placeholder="-- {{ 'cards.selects.title' | translate }} --"
+              [options]="demoChainOptions"
+              valueKey="value"
+              labelKey="label"
+              [showSearch]="true"
+              placement="auto"
+              [value]="demoSelectValue()"
+              (valueChange)="demoSelectValue.set($event)"
+            />
+            <div
+              class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+            >
+              selected = {{ demoSelectValue() ?? ('cards.inputs.not_selected' | translate) }}
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>{{ 'cards.selects.label_ten' | translate }}</label>
+            <app-custom-select
+              placeholder="-- {{ 'cards.selects.title' | translate }} --"
+              [options]="demoTenChainOptions"
+              valueKey="value"
+              labelKey="label"
+              [showSearch]="true"
+              placement="auto"
+              [value]="demoSelectTenChainsValue()"
+              (valueChange)="demoSelectTenChainsValue.set($event)"
+            />
+            <div
+              class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+            >
+              selected =
+              {{ demoSelectTenChainsValue() ?? ('cards.inputs.not_selected' | translate) }}
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>{{ 'cards.selects.label_multi' | translate }}</label>
+            <app-custom-select
+              placeholder="-- {{ 'cards.selects.title' | translate }} --"
+              [options]="demoMultiSelectOptions()"
+              valueKey="id"
+              labelKey="name"
+              [multiple]="true"
+              [showSearch]="false"
+              placement="auto"
+              [value]="demoMultiSelectValue()"
+              (valueChange)="demoMultiSelectValue.set($event)"
+            />
+            <div
+              class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+            >
+              selected = [
+              {{ demoMultiSelectValue().join(', ') || ('cards.input_otp.empty_val' | translate) }} ]
+            </div>
+          </div>
+        </div>
+      </div>
+</app-component-doc-shell>
