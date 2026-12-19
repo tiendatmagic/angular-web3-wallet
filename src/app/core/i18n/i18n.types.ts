@@ -208,6 +208,19 @@ export interface TranslationDictionary {
       other_gender: string;
       not_selected: string;
       not_entered: string;
+      login_demo_title: string;
+      email_label: string;
+      email_placeholder: string;
+      email_hint: string;
+      email_required_error: string;
+      email_invalid_error: string;
+      password_label: string;
+      password_placeholder: string;
+      password_min_error: string;
+      forgot_password: string;
+      remember_me: string;
+      sign_in_btn: string;
+      sign_in_success: string;
     };
     selects: {
       title: string;
@@ -909,5 +922,7 @@ export interface TranslationDictionary {
     clear_date_range: string;
     apply: string;
     menu: string;
+    show_password: string;
+    hide_password: string;
   };
 }

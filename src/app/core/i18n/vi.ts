@@ -200,7 +200,20 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
       female: 'Nữ',
       other_gender: 'Khác',
       not_selected: '(chưa chọn)',
-      not_entered: '(chưa nhập)'
+      not_entered: '(chưa nhập)',
+      login_demo_title: 'Demo Form Đăng Nhập (app-form-field)',
+      email_label: 'Email',
+      email_placeholder: 'you@example.com',
+      email_hint: 'Dùng email đã đăng ký tài khoản.',
+      email_required_error: 'Vui lòng nhập email.',
+      email_invalid_error: 'Email không đúng định dạng.',
+      password_label: 'Mật khẩu',
+      password_placeholder: 'Nhập mật khẩu của bạn',
+      password_min_error: 'Mật khẩu cần tối thiểu 6 ký tự.',
+      forgot_password: 'Quên mật khẩu?',
+      remember_me: 'Ghi nhớ đăng nhập',
+      sign_in_btn: 'Đăng nhập',
+      sign_in_success: 'Dữ liệu hợp lệ! Sẵn sàng gửi yêu cầu đăng nhập.'
     },
     selects: {
       title: 'Bộ Chọn Tùy Biến (Custom Select & Multi-Select)',
@@ -901,6 +914,8 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
     all: 'Tất cả',
     clear_date_range: 'Xóa khoảng thời gian',
     apply: 'Áp dụng',
-    menu: 'Menu'
+    menu: 'Menu',
+    show_password: 'Hiện mật khẩu',
+    hide_password: 'Ẩn mật khẩu'
   }
 };

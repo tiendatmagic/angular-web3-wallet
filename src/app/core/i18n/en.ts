@@ -200,7 +200,20 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
       female: 'Female',
       other_gender: 'Other',
       not_selected: '(not selected)',
-      not_entered: '(not entered)'
+      not_entered: '(not entered)',
+      login_demo_title: 'Login Form Demo (app-form-field)',
+      email_label: 'Email',
+      email_placeholder: 'you@example.com',
+      email_hint: 'Use the email associated with your account.',
+      email_required_error: 'Please enter your email.',
+      email_invalid_error: 'Please enter a valid email address.',
+      password_label: 'Password',
+      password_placeholder: 'Enter your password',
+      password_min_error: 'Password must be at least 6 characters.',
+      forgot_password: 'Forgot password?',
+      remember_me: 'Remember me',
+      sign_in_btn: 'Sign in',
+      sign_in_success: 'Form is valid! Ready to submit login.'
     },
     selects: {
       title: 'Custom Select & Multi-Select',
@@ -901,6 +914,8 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     all: 'All',
     clear_date_range: 'Clear date range',
     apply: 'Apply',
-    menu: 'Menu'
+    menu: 'Menu',
+    show_password: 'Show password',
+    hide_password: 'Hide password'
   }
 };

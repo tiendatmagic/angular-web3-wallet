@@ -1,54 +1,124 @@
 <app-component-doc-shell slug="form-inputs">
-      <div app-card>
-        <h4
-          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+  <div class="space-y-6">
+    <div app-card>
+      <h4
+        class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+      >
+        <app-icon name="lock" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+        {{ 'cards.inputs.login_demo_title' | translate }}
+      </h4>
+
+      <form class="space-y-4 max-w-md" (ngSubmit)="onLoginSubmit()" novalidate>
+        <app-form-field
+          [label]="'cards.inputs.email_label' | translate"
+          [required]="true"
+          [hint]="'cards.inputs.email_hint' | translate"
+          [error]="emailError()"
         >
-          <app-icon name="list-bullet" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
-          {{ 'showcase.demo_form_components' | translate }}
-        </h4>
+          <app-custom-input
+            type="email"
+            name="email"
+            prefixIcon="mail"
+            autocomplete="email"
+            [placeholder]="'cards.inputs.email_placeholder' | translate"
+            [ngModel]="loginEmail()"
+            (ngModelChange)="loginEmail.set($event); onLoginFieldChange()"
+          />
+        </app-form-field>
 
-        <div class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="form-field">
-              <label>{{ 'cards.inputs.birthday' | translate }}</label>
-              <app-custom-date-picker
-                placeholder="-- {{ 'cards.inputs.birthday' | translate }} --"
-                [showPresets]="demoDatePickerShowPresets()"
-                [ngModel]="demoProfileBirthday()"
-                (ngModelChange)="demoProfileBirthday.set($event)"
-              />
-            </div>
-
-            <div class="form-field">
-              <label>{{ 'cards.inputs.gender' | translate }}</label>
-              <app-tab-group
-                [options]="genderOptions()"
-                [activeValue]="demoProfileGender()"
-                (valueChange)="demoProfileGender.set($event)"
-              />
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label>{{ 'cards.inputs.wallet_address' | translate }}</label>
-            <app-custom-input
-              placeholder="0x..."
-              [ngModel]="demoProfileWallet()"
-              (ngModelChange)="demoProfileWallet.set($event)"
-            />
-          </div>
-
-          <div
-            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2.5 space-y-0.5"
+        <app-form-field
+          [label]="'cards.inputs.password_label' | translate"
+          [required]="true"
+          [error]="passwordError()"
+        >
+          <button
+            labelAction
+            type="button"
+            class="text-xs font-bold text-primary hover:opacity-80 cursor-pointer select-none transition-opacity duration-150"
           >
-            <div>
-              birthday = "{{ demoProfileBirthday() || ('cards.inputs.not_selected' | translate) }}"
-            </div>
-            <div>gender = "{{ demoProfileGender() }}"</div>
-            <div>
-              wallet = "{{ demoProfileWallet() || ('cards.inputs.not_entered' | translate) }}"
-            </div>
+            {{ 'cards.inputs.forgot_password' | translate }}
+          </button>
+          <app-custom-input
+            type="password"
+            name="password"
+            prefixIcon="lock"
+            autocomplete="current-password"
+            [placeholder]="'cards.inputs.password_placeholder' | translate"
+            [ngModel]="loginPassword()"
+            (ngModelChange)="loginPassword.set($event); onLoginFieldChange()"
+          />
+        </app-form-field>
+
+        <app-custom-checkbox
+          [label]="'cards.inputs.remember_me' | translate"
+          [ngModel]="loginRememberMe()"
+          (ngModelChange)="loginRememberMe.set($event)"
+          name="rememberMe"
+        />
+
+        <button app-button type="submit" variant="primary" class="w-full justify-center">
+          {{ 'cards.inputs.sign_in_btn' | translate }}
+        </button>
+
+        @if (loginSuccess()) {
+          <app-alert
+            type="success"
+            size="sm"
+            [dismissible]="false"
+            [message]="'cards.inputs.sign_in_success' | translate"
+          />
+        }
+      </form>
+    </div>
+
+    <div app-card>
+      <h4
+        class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+      >
+        <app-icon name="list-bullet" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+        {{ 'showcase.demo_form_components' | translate }}
+      </h4>
+
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <app-form-field [label]="'cards.inputs.birthday' | translate">
+            <app-custom-date-picker
+              placeholder="-- {{ 'cards.inputs.birthday' | translate }} --"
+              [showPresets]="demoDatePickerShowPresets()"
+              [ngModel]="demoProfileBirthday()"
+              (ngModelChange)="demoProfileBirthday.set($event)"
+            />
+          </app-form-field>
+
+          <app-form-field [label]="'cards.inputs.gender' | translate">
+            <app-tab-group
+              [options]="genderOptions()"
+              [activeValue]="demoProfileGender()"
+              (valueChange)="demoProfileGender.set($event)"
+            />
+          </app-form-field>
+        </div>
+
+        <app-form-field [label]="'cards.inputs.wallet_address' | translate">
+          <app-custom-input
+            placeholder="0x..."
+            [ngModel]="demoProfileWallet()"
+            (ngModelChange)="demoProfileWallet.set($event)"
+          />
+        </app-form-field>
+
+        <div
+          class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2.5 space-y-0.5"
+        >
+          <div>
+            birthday = "{{ demoProfileBirthday() || ('cards.inputs.not_selected' | translate) }}"
+          </div>
+          <div>gender = "{{ demoProfileGender() }}"</div>
+          <div>
+            wallet = "{{ demoProfileWallet() || ('cards.inputs.not_entered' | translate) }}"
           </div>
         </div>
       </div>
+    </div>
+  </div>
 </app-component-doc-shell>

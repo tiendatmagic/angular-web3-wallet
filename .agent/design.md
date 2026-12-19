@@ -110,7 +110,8 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
     }
     ```
   - **Quy định sử dụng Label**:
-    - Trường form tiêu chuẩn: Bọc thẻ `<label>` và ô nhập liệu bên trong `.form-field`.
+    - Form mới: Ưu tiên dùng `<app-form-field>` (`src/app/shared/components/form-field/`) — bọc mọi control (`<app-custom-input>`, `<app-custom-select>`, `<app-custom-date-picker>`, `<app-tab-group>`...), tự động tái sử dụng `.form-field` và `.form-label`, hỗ trợ `required`, `hint`, `error`, slot `[labelAction]`, và tự động liên kết `label[for]` ↔ `input[id]` cùng trạng thái lỗi qua `FORM_FIELD_CONTEXT`.
+    - Trường form tiêu chuẩn (tương thích ngược): Bọc thẻ `<label>` và ô nhập liệu bên trong `.form-field`.
     - Khi label nằm trong header flexbox mở rộng (có badge hoặc icon), bộ selector của `.form-field` tự động nhận diện.
     - Khi label nằm ngoài `.form-field` (như trong Modal xác nhận xóa, nhãn tiêu đề trong Custom DateTime Range, Speed Selector, Card options), **bắt buộc** gán class `form-label` hoặc `<span class="form-label">` để đồng bộ 100% typography.
 - **Form Controls Utilities**:

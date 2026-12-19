@@ -1,31 +1,86 @@
-﻿<div class="relative w-full">
+<div class="relative w-full">
+  @if (prefixIcon) {
+    <span
+      class="pointer-events-none absolute left-3.5 text-slate-400 dark:text-slate-500 flex items-center"
+      [ngClass]="type === 'textarea' ? 'top-3.5' : 'top-1/2 -translate-y-1/2'"
+      aria-hidden="true"
+    >
+      <app-icon [name]="prefixIcon" class="w-4 h-4 shrink-0" />
+    </span>
+  }
+
   @if (type === 'textarea') {
     <textarea
+      [attr.id]="effectiveId"
       [name]="name"
       [placeholder]="placeholder"
       [disabled]="disabled"
+      [readOnly]="readonly"
+      [required]="isRequired"
       [rows]="rows"
+      [attr.autocomplete]="autocomplete || null"
+      [attr.aria-invalid]="isInvalid ? 'true' : null"
+      [attr.aria-describedby]="describedBy"
       [value]="val()"
       [autofocus]="autofocus"
       (input)="onInput($event)"
+      (blur)="onBlur()"
       (keydown.enter)="enter.emit()"
-      class="form-textarea placeholder:text-sm placeholder:font-normal placeholder:font-sans {{ customClass }}"
+      class="form-textarea placeholder:text-sm placeholder:font-normal placeholder:font-sans disabled:opacity-60 disabled:cursor-not-allowed {{ customClass }}"
+      [class.pl-10]="prefixIcon"
+      [class.!border-rose-500]="isInvalid"
+      [class.dark:!border-rose-500]="isInvalid"
+      [class.focus:!border-rose-500]="isInvalid"
+      [class.focus:!ring-rose-500/20]="isInvalid"
     ></textarea>
   } @else {
     <input
-      [type]="type"
+      [attr.id]="effectiveId"
+      [type]="effectiveType"
       [name]="name"
       [placeholder]="placeholder"
       [disabled]="disabled"
-      [min]="min"
-      [max]="max"
-      [step]="step"
+      [readOnly]="readonly"
+      [required]="isRequired"
+      [attr.min]="min !== '' ? min : null"
+      [attr.max]="max !== '' ? max : null"
+      [attr.step]="step !== '' ? step : null"
+      [attr.autocomplete]="autocomplete || null"
       [attr.inputmode]="inputmode || null"
+      [attr.aria-invalid]="isInvalid ? 'true' : null"
+      [attr.aria-describedby]="describedBy"
       [value]="val()"
       [autofocus]="autofocus"
       (input)="onInput($event)"
+      (blur)="onBlur()"
       (keydown.enter)="enter.emit()"
-      class="form-input placeholder:text-sm placeholder:font-normal placeholder:font-sans {{ customClass }}"
+      class="form-input placeholder:text-sm placeholder:font-normal placeholder:font-sans disabled:opacity-60 disabled:cursor-not-allowed {{ customClass }}"
+      [class.pl-10]="prefixIcon"
+      [class.form-input-password]="hasRightSlot"
+      [class.!border-rose-500]="isInvalid"
+      [class.dark:!border-rose-500]="isInvalid"
+      [class.focus:!border-rose-500]="isInvalid"
+      [class.focus:!ring-rose-500/20]="isInvalid"
     />
+
+    @if (hasPasswordToggle) {
+      <button
+        type="button"
+        [disabled]="disabled"
+        [attr.aria-label]="passwordToggleLabel"
+        [attr.aria-pressed]="showPassword()"
+        (click)="togglePasswordVisibility()"
+        class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-[opacity,transform,background-color] duration-150 active:scale-90"
+      >
+        <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" class="w-4 h-4 shrink-0" />
+      </button>
+    } @else if (suffixIcon) {
+      <span
+        class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 flex items-center"
+        aria-hidden="true"
+      >
+        <app-icon [name]="suffixIcon" class="w-4 h-4 shrink-0" />
+      </span>
+    }
   }
 </div>

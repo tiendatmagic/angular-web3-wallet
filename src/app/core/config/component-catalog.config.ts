@@ -19,15 +19,15 @@ export interface ComponentCatalogItem {
 
 export const COMPONENT_CATEGORIES: readonly { id: 'all' | ComponentCategory; labelKey: string }[] = [
   { id: 'all', labelKey: 'catalog.all_categories' },
-  { id: 'web3', labelKey: 'catalog.categories.web3' },
-  { id: 'form', labelKey: 'catalog.categories.form' },
   { id: 'data', labelKey: 'catalog.categories.data' },
   { id: 'feedback', labelKey: 'catalog.categories.feedback' },
+  { id: 'form', labelKey: 'catalog.categories.form' },
   { id: 'navigation', labelKey: 'catalog.categories.navigation' },
-  { id: 'utility', labelKey: 'catalog.categories.utility' }
+  { id: 'utility', labelKey: 'catalog.categories.utility' },
+  { id: 'web3', labelKey: 'catalog.categories.web3' }
 ];
 
-export const COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
+const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
   {
     slug: 'web3-demo',
     route: '/web3-demo',
@@ -318,6 +318,10 @@ export const COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     keywords: ['language', 'i18n', 'vi', 'en', 'ngon ngu']
   }
 ];
+
+export const COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [...RAW_COMPONENT_CATALOG].sort(
+  (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })
+);
 
 export function getCatalogItem(slug: string): ComponentCatalogItem | undefined {
   return COMPONENT_CATALOG.find(item => item.slug === slug);
