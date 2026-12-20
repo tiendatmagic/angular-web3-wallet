@@ -25,7 +25,7 @@
     </div>
   }
 
-  <div [class.hidden]="activeView() !== 'preview'">
+  <div [class.hidden]="activeView() !== 'preview'" [class.animate-fade-in]="activeView() === 'preview'">
     <ng-content />
   </div>
 

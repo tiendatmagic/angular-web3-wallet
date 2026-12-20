@@ -1,12 +1,14 @@
 <label
-  class="group flex items-center gap-3 cursor-pointer select-none"
+  class="group flex items-center cursor-pointer select-none"
+  [class.gap-3]="!compact"
+  [class.gap-0]="compact"
   [class.opacity-50]="disabled"
   [class.pointer-events-none]="disabled"
 >
   <div
     class="relative shrink-0 h-5 w-5 rounded-[6px] border-2 transform-gpu transition-[background-color,box-shadow,transform,scale] duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-active:scale-90 flex items-center justify-center"
     [ngClass]="
-      checked()
+      checked() || indeterminate
         ? 'border-[var(--color-primary)] bg-[var(--color-primary)] shadow-sm shadow-[var(--color-primary)]/15'
         : 'bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 group-hover:border-slate-400 dark:group-hover:border-slate-600'
     "
@@ -27,32 +29,48 @@
           class="animate-check-draw"
         />
       </svg>
+    } @else if (indeterminate) {
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        class="w-3.5 h-3.5 text-white pointer-events-none"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.5 8H12.5"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+      </svg>
     }
   </div>
 
   <input
     type="checkbox"
     [checked]="checked()"
+    [indeterminate]="indeterminate && !checked()"
     (change)="toggleChecked()"
     [disabled]="disabled"
     class="sr-only"
   />
 
-  @if (label || description) {
-    <div class="text-xs sm:text-sm min-w-0 flex-1">
-      @if (label) {
-        <p class="font-semibold text-slate-700 dark:text-slate-300 leading-tight">
-          {{ label }}
-        </p>
-      }
-      @if (description) {
-        <p class="text-[10px] text-slate-400 mt-0.5 leading-normal">{{ description }}</p>
-      }
-    </div>
-  } @else {
-    <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">
-      <ng-content></ng-content>
-    </span>
+  @if (!compact) {
+    @if (label || description) {
+      <div class="text-xs sm:text-sm min-w-0 flex-1">
+        @if (label) {
+          <p class="font-semibold text-slate-700 dark:text-slate-300 leading-tight">
+            {{ label }}
+          </p>
+        }
+        @if (description) {
+          <p class="text-[10px] text-slate-400 mt-0.5 leading-normal">{{ description }}</p>
+        }
+      </div>
+    } @else {
+      <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <ng-content></ng-content>
+      </span>
+    }
   }
 </label>
-

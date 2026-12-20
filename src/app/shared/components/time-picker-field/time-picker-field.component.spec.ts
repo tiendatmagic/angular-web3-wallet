@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TimePickerFieldComponent } from './time-picker-field.component';
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('TimePickerFieldComponent', () => {
   let component: TimePickerFieldComponent;
@@ -42,25 +42,33 @@ describe('TimePickerFieldComponent', () => {
   });
 
   it('should emit hourChange and minuteChange without closing panel immediately', () => {
-    fixture.detectChanges();
-    let emittedHour = '';
-    let emittedMinute = '';
-    component.hourChange.subscribe(h => (emittedHour = h));
-    component.minuteChange.subscribe(m => (emittedMinute = m));
+    vi.useFakeTimers();
+    try {
+      fixture.detectChanges();
+      let emittedHour = '';
+      let emittedMinute = '';
+      component.hourChange.subscribe(h => (emittedHour = h));
+      component.minuteChange.subscribe(m => (emittedMinute = m));
 
-    component.open();
-    const clickEvent = new MouseEvent('click');
+      component.open();
+      const clickEvent = new MouseEvent('click');
 
-    component.selectHour('14', clickEvent);
-    component.selectMinute('35', clickEvent);
+      component.selectHour('14', clickEvent);
+      component.selectMinute('35', clickEvent);
 
-    expect(emittedHour).toBe('14');
-    expect(emittedMinute).toBe('35');
-    expect(component.isOpen()).toBe(true);
+      expect(emittedHour).toBe('14');
+      expect(emittedMinute).toBe('35');
+      expect(component.isOpen()).toBe(true);
 
-    component.onConfirm(clickEvent);
-    expect(component.isOpen()).toBe(false);
-    expect(document.body.querySelector('.time-picker-popover')).toBeNull();
+      component.onConfirm(clickEvent);
+      expect(component.isOpen()).toBe(false);
+      expect(document.body.querySelector('.time-picker-popover')?.classList.contains('animate-popover-out')).toBe(true);
+
+      vi.advanceTimersByTime(120);
+      expect(document.body.querySelector('.time-picker-popover')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('should close first instance when a second instance opens', () => {

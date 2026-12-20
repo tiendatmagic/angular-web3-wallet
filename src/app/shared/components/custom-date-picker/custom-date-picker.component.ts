@@ -90,6 +90,8 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
 
   public readonly currentYear = signal<number>(new Date().getFullYear());
   public readonly currentMonth = signal<number>(new Date().getMonth());
+  public readonly monthAnimKey = signal<number>(0);
+  public readonly monthAnimDir = signal<'prev' | 'next' | null>(null);
   public readonly selectedHour = signal<number>(0);
   public readonly selectedMinute = signal<number>(0);
 
@@ -231,6 +233,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
       const baseDate = dateVal || new Date();
       this.currentYear.set(baseDate.getFullYear());
       this.currentMonth.set(baseDate.getMonth());
+      this.monthAnimDir.set(null);
       if (this.enableTime) {
         if (dateVal) {
           this.selectedHour.set(dateVal.getHours());
@@ -348,6 +351,8 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
     } else {
       this.currentMonth.set(current - 1);
     }
+    this.monthAnimDir.set('prev');
+    this.monthAnimKey.update(k => k + 1);
     this.timePicker?.close();
     this.cdr.markForCheck();
   }
@@ -361,6 +366,8 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
     } else {
       this.currentMonth.set(current + 1);
     }
+    this.monthAnimDir.set('next');
+    this.monthAnimKey.update(k => k + 1);
     this.timePicker?.close();
     this.cdr.markForCheck();
   }

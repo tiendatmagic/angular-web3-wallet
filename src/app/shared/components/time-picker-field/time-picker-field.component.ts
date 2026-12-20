@@ -109,6 +109,7 @@ export class TimePickerFieldComponent implements OnDestroy {
   public readonly minuteDraft = signal<string>('00');
   public readonly isFocused = signal<boolean>(false);
   public readonly isOpen = signal<boolean>(false);
+  public readonly isClosing = signal<boolean>(false);
   public readonly resolvedPlacement = signal<'top' | 'bottom'>('bottom');
   public readonly panelStyle = signal<{ [key: string]: string }>({
     top: '-9999px',
@@ -120,6 +121,7 @@ export class TimePickerFieldComponent implements OnDestroy {
 
   private portalRef: EmbeddedViewRef<unknown> | null = null;
   private portalEl: HTMLElement | null = null;
+  private exitCloseTimer: ReturnType<typeof setTimeout> | null = null;
   private scrollListener: ((e: Event) => void) | null = null;
   private resizeListener: (() => void) | null = null;
   private rafId: number | null = null;
@@ -140,6 +142,7 @@ export class TimePickerFieldComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.clearExitTimer();
     this.teardownListeners();
     this.destroyPortal();
     if (TimePickerFieldComponent.activeInstanceId() === this.instanceId) {
@@ -160,7 +163,10 @@ export class TimePickerFieldComponent implements OnDestroy {
   }
 
   public open(): void {
-    if (this.disabled || this.isOpen()) return;
+    if (this.disabled) return;
+    if (this.isOpen() && !this.isClosing()) return;
+    this.clearExitTimer();
+    this.isClosing.set(false);
     TimePickerFieldComponent.activeInstanceId.set(this.instanceId);
     this.isOpen.set(true);
     this.createPortal();
@@ -178,13 +184,32 @@ export class TimePickerFieldComponent implements OnDestroy {
   public close(clearActive = true): void {
     this.commitPendingDraft();
     if (!this.isOpen() && !this.portalRef) return;
+    if (this.isClosing()) return;
     this.isOpen.set(false);
     this.teardownListeners();
-    this.destroyPortal();
     if (clearActive && TimePickerFieldComponent.activeInstanceId() === this.instanceId) {
       TimePickerFieldComponent.activeInstanceId.set(null);
     }
+    if (this.portalRef) {
+      this.isClosing.set(true);
+      this.portalRef.detectChanges();
+      this.exitCloseTimer = setTimeout(() => {
+        this.exitCloseTimer = null;
+        this.isClosing.set(false);
+        this.destroyPortal();
+        this.cdr.markForCheck();
+      }, 120);
+    } else {
+      this.destroyPortal();
+    }
     this.cdr.markForCheck();
+  }
+
+  private clearExitTimer(): void {
+    if (this.exitCloseTimer !== null) {
+      clearTimeout(this.exitCloseTimer);
+      this.exitCloseTimer = null;
+    }
   }
 
   public onFieldClick(event: Event): void {

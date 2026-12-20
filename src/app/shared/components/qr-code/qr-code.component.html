@@ -47,14 +47,14 @@
     }
 
     @if (status === 'loading') {
-      <div class="absolute inset-0 bg-white/85 dark:bg-slate-900/85 flex flex-col items-center justify-center gap-2">
+      <div class="absolute inset-0 bg-white/85 dark:bg-slate-900/85 flex flex-col items-center justify-center gap-2 animate-fade-in">
         <app-icon name="spinner" class="w-6 h-6 animate-spin text-[var(--color-primary)]" />
         <span class="text-xs font-bold text-slate-600 dark:text-slate-300">
           {{ uiLabels().loading }}
         </span>
       </div>
     } @else if (status === 'expired') {
-      <div class="absolute inset-0 bg-white/90 dark:bg-slate-950/90 flex flex-col items-center justify-center gap-2.5 p-3 text-center">
+      <div class="absolute inset-0 bg-white/90 dark:bg-slate-950/90 flex flex-col items-center justify-center gap-2.5 p-3 text-center animate-fade-in">
         <span class="text-xs font-extrabold text-slate-800 dark:text-white">
           {{ uiLabels().expired }}
         </span>
@@ -72,7 +72,7 @@
     } @else if (encodeError()) {
       <div
         role="alert"
-        class="absolute inset-0 bg-white/92 dark:bg-slate-950/92 flex flex-col items-center justify-center gap-2 p-3 text-center"
+        class="absolute inset-0 bg-white/92 dark:bg-slate-950/92 flex flex-col items-center justify-center gap-2 p-3 text-center animate-fade-in"
         [attr.title]="encodeError()"
       >
         <app-icon name="warning" class="w-6 h-6 text-amber-500" />

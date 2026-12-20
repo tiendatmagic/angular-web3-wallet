@@ -10,9 +10,13 @@ export class TooltipDirective implements OnDestroy {
   @Input() tooltipPlacement: 'top' | 'bottom' | 'left' | 'right' = 'top';
   @Input() tooltipIcon: string = '';
 
+  private static readonly HOVER_OPEN_DELAY_MS = 250;
+  private static readonly EXIT_DURATION_MS = 100;
+
   private tooltipEl: HTMLElement | null = null;
   private iconRef: ComponentRef<IconComponent> | null = null;
   private removeListeners: (() => void)[] = [];
+  private openTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     private el: ElementRef,
@@ -21,20 +25,39 @@ export class TooltipDirective implements OnDestroy {
   ) {}
 
   @HostListener('mouseenter')
-  @HostListener('focusin')
   onMouseEnter(): void {
     if (!this.text) return;
+    this.clearOpenTimer();
+    this.openTimer = setTimeout(() => {
+      this.openTimer = null;
+      this.createTooltip();
+    }, TooltipDirective.HOVER_OPEN_DELAY_MS);
+  }
+
+  @HostListener('focusin')
+  onFocusIn(): void {
+    if (!this.text) return;
+    this.clearOpenTimer();
     this.createTooltip();
   }
 
   @HostListener('mouseleave')
   @HostListener('focusout')
   onMouseLeave(): void {
+    this.clearOpenTimer();
     this.destroyTooltip();
   }
 
   ngOnDestroy(): void {
-    this.destroyTooltip();
+    this.clearOpenTimer();
+    this.destroyTooltip(true);
+  }
+
+  private clearOpenTimer(): void {
+    if (this.openTimer !== null) {
+      clearTimeout(this.openTimer);
+      this.openTimer = null;
+    }
   }
 
   private createTooltip(): void {
@@ -83,7 +106,7 @@ export class TooltipDirective implements OnDestroy {
       'backdrop-blur-sm',
       'opacity-0',
       'transition-[opacity,transform]',
-      'duration-150',
+      'duration-100',
       'ease-out',
       'flex',
       'items-center',
@@ -113,57 +136,75 @@ export class TooltipDirective implements OnDestroy {
     const hostRect = this.el.nativeElement.getBoundingClientRect();
     let top = 0;
     let left = 0;
-    let transform = '';
 
     switch (this.tooltipPlacement) {
       case 'top':
         top = hostRect.top;
         left = hostRect.left + hostRect.width / 2;
-        transform = `translate(-50%, -100%) translateY(-6px) ${active ? 'scale(1)' : 'scale(0.95)'}`;
         break;
       case 'bottom':
         top = hostRect.bottom;
         left = hostRect.left + hostRect.width / 2;
-        transform = `translate(-50%, 0) translateY(6px) ${active ? 'scale(1)' : 'scale(0.95)'}`;
         break;
       case 'left':
         top = hostRect.top + hostRect.height / 2;
         left = hostRect.left;
-        transform = `translate(-100%, -50%) translateX(-6px) ${active ? 'scale(1)' : 'scale(0.95)'}`;
         break;
       case 'right':
         top = hostRect.top + hostRect.height / 2;
         left = hostRect.right;
-        transform = `translate(0, -50%) translateX(6px) ${active ? 'scale(1)' : 'scale(0.95)'}`;
         break;
     }
 
     this.renderer.setStyle(this.tooltipEl, 'top', `${top}px`);
     this.renderer.setStyle(this.tooltipEl, 'left', `${left}px`);
-    this.renderer.setStyle(this.tooltipEl, 'transform', transform);
+    this.renderer.setStyle(this.tooltipEl, 'transform', this.getBaseTransform(active));
   }
 
-  private destroyTooltip(): void {
-    if (this.iconRef) {
-      this.iconRef.destroy();
-      this.iconRef = null;
-    }
-
-    if (!this.tooltipEl) return;
-
+  private destroyTooltip(immediate = false): void {
     this.removeListeners.forEach(fn => fn());
     this.removeListeners = [];
 
     const el = this.tooltipEl;
+    const iconRef = this.iconRef;
     this.tooltipEl = null;
+    this.iconRef = null;
 
-    this.renderer.addClass(el, 'opacity-0');
-    this.renderer.setStyle(el, 'transform', el.style.transform + ' scale(0.95)');
+    if (!el) {
+      iconRef?.destroy();
+      return;
+    }
 
-    setTimeout(() => {
+    if (immediate) {
+      iconRef?.destroy();
       if (el.parentNode) {
         this.renderer.removeChild(document.body, el);
       }
-    }, 150);
+      return;
+    }
+
+    this.renderer.addClass(el, 'opacity-0');
+    this.renderer.setStyle(el, 'transform', this.getBaseTransform(false));
+
+    setTimeout(() => {
+      iconRef?.destroy();
+      if (el.parentNode) {
+        this.renderer.removeChild(document.body, el);
+      }
+    }, TooltipDirective.EXIT_DURATION_MS);
+  }
+
+  private getBaseTransform(active: boolean): string {
+    const scale = active ? 'scale(1)' : 'scale(0.95)';
+    switch (this.tooltipPlacement) {
+      case 'top':
+        return `translate(-50%, -100%) translateY(-6px) ${scale}`;
+      case 'bottom':
+        return `translate(-50%, 0) translateY(6px) ${scale}`;
+      case 'left':
+        return `translate(-100%, -50%) translateX(-6px) ${scale}`;
+      case 'right':
+        return `translate(0, -50%) translateX(6px) ${scale}`;
+    }
   }
 }

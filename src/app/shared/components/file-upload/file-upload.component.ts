@@ -6,6 +6,7 @@ import {
   signal,
   computed,
   inject,
+  DestroyRef,
   ElementRef,
   ViewChild,
   forwardRef,
@@ -19,6 +20,7 @@ import { ButtonComponent } from '@shared/components/button/button.component';
 import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { ProgressComponent } from '@shared/components/progress/progress.component';
 import { AlertComponent } from '@shared/components/alert/alert.component';
+import { ImageLightboxComponent, LightboxImage } from '@shared/components/image-lightbox/image-lightbox.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { TranslationService } from '@core/services/translation.service';
 
@@ -45,6 +47,7 @@ export interface UploadFileItem {
     BadgeComponent,
     ProgressComponent,
     AlertComponent,
+    ImageLightboxComponent,
     TooltipDirective,
     TranslatePipe,
   ],
@@ -84,11 +87,44 @@ export class FileUploadComponent implements ControlValueAccessor {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   private translationService = inject(TranslationService);
+  private readonly destroyRef = inject(DestroyRef);
+  private previewCloseTimer: ReturnType<typeof setTimeout> | null = null;
 
   readonly files = signal<UploadFileItem[]>([]);
   readonly isDragging = signal<boolean>(false);
   readonly globalError = signal<string | null>(null);
   readonly previewModalFile = signal<UploadFileItem | null>(null);
+
+  readonly previewImages = computed<readonly LightboxImage[]>(() =>
+    this.files()
+      .filter((f) => Boolean(f.previewUrl))
+      .map((f) => ({
+        src: f.previewUrl!,
+        alt: f.name,
+        title: f.name,
+        subtitle: this.formatFileSize(f.size),
+        downloadName: f.name,
+      }))
+  );
+
+  readonly previewActiveIndex = computed<number>(() => {
+    const active = this.previewModalFile();
+    if (!active) return 0;
+    const idx = this.files()
+      .filter((f) => Boolean(f.previewUrl))
+      .findIndex((f) => f.id === active.id);
+    return idx >= 0 ? idx : 0;
+  });
+  readonly previewClosing = signal<boolean>(false);
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.previewCloseTimer) {
+        clearTimeout(this.previewCloseTimer);
+        this.previewCloseTimer = null;
+      }
+    });
+  }
 
   readonly effectiveVariant = computed(() => {
     if (this.avatarMode) return 'avatar';
@@ -362,13 +398,23 @@ export class FileUploadComponent implements ControlValueAccessor {
 
   public openPreview(item: UploadFileItem, event?: Event): void {
     if (event) event.stopPropagation();
-    if (item.previewUrl) {
-      this.previewModalFile.set(item);
+    if (!item.previewUrl) return;
+    if (this.previewCloseTimer) {
+      clearTimeout(this.previewCloseTimer);
+      this.previewCloseTimer = null;
     }
+    this.previewClosing.set(false);
+    this.previewModalFile.set(item);
   }
 
   public closePreview(): void {
-    this.previewModalFile.set(null);
+    if (!this.previewModalFile() || this.previewClosing()) return;
+    this.previewClosing.set(true);
+    this.previewCloseTimer = setTimeout(() => {
+      this.previewModalFile.set(null);
+      this.previewClosing.set(false);
+      this.previewCloseTimer = null;
+    }, 150);
   }
 
   public formatFileSize(bytes: number): string {

@@ -1,0 +1,69 @@
+<app-component-doc-shell slug="image-lightbox">
+  <div class="space-y-6">
+    <div app-card class="space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+            {{ 'cards.image_lightbox.gallery_title' | translate }}
+          </h3>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+            {{ 'cards.image_lightbox.gallery_desc' | translate }}
+          </p>
+        </div>
+
+        <button app-button variant="primary" size="sm" type="button" (click)="openAt(0)">
+          <app-icon name="photo" class="w-4 h-4" />
+          {{ 'cards.image_lightbox.open_btn' | translate }}
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        @for (item of gallery; track item.title) {
+          <button
+            type="button"
+            (click)="openAt($index)"
+            class="group relative rounded-[15px] overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-slate-100 dark:bg-slate-900 shadow-xs text-left cursor-pointer select-none transition-[transform,scale,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98]"
+          >
+            <div class="aspect-[16/10] w-full overflow-hidden">
+              <img
+                [src]="item.src"
+                [alt]="item.title || ('cards.image_lightbox.gallery_alt' | translate)"
+                class="w-full h-full object-cover transition-[transform,scale] duration-300 group-hover:scale-105"
+              />
+            </div>
+            <div class="p-3">
+              <div class="text-xs font-extrabold text-slate-800 dark:text-white truncate">
+                {{ item.title }}
+              </div>
+              <div class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 truncate mt-0.5">
+                {{ item.subtitle }}
+              </div>
+            </div>
+          </button>
+        }
+      </div>
+
+      <p class="text-xs font-semibold text-slate-400 dark:text-slate-500">
+        {{ 'cards.image_lightbox.hint_text' | translate }}
+      </p>
+    </div>
+
+    <div app-card>
+      <app-alert
+        type="success"
+        variant="soft"
+        [dismissible]="false"
+        [title]="'cards.image_lightbox.file_upload_note_title' | translate"
+        [message]="'cards.image_lightbox.file_upload_note_desc' | translate"
+      />
+    </div>
+  </div>
+
+  <app-image-lightbox
+    [isOpen]="isOpen()"
+    [images]="gallery"
+    [activeIndex]="activeIndex()"
+    (activeIndexChange)="activeIndex.set($event)"
+    (isOpenChange)="isOpen.set($event)"
+  />
+</app-component-doc-shell>

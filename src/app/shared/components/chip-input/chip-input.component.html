@@ -51,7 +51,9 @@
 <ng-template #suggestionsTemplate>
   <div
     role="listbox"
-    class="fixed z-[75] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-1.5 max-h-[240px] overflow-y-auto animate-popover-in"
+    class="fixed z-[75] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-1.5 max-h-[240px] overflow-y-auto"
+    [class.animate-popover-in]="!isSuggestionsClosing()"
+    [class.animate-popover-out]="isSuggestionsClosing()"
     [style.top]="panelStyle().top"
     [style.left]="panelStyle().left"
     [style.width]="panelStyle().width"

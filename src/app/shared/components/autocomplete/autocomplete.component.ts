@@ -78,6 +78,7 @@ export class AutocompleteComponent implements ControlValueAccessor, OnInit, OnDe
 
   public readonly query = signal<string>('');
   public readonly isOpen = signal<boolean>(false);
+  public readonly isClosing = signal<boolean>(false);
   public readonly activeIndex = signal<number>(-1);
   public readonly panelStyle = signal<{ top: string; left: string; width: string }>({
     top: '-9999px',
@@ -212,6 +213,7 @@ export class AutocompleteComponent implements ControlValueAccessor, OnInit, OnDe
 
   private portalRef: EmbeddedViewRef<unknown> | null = null;
   private portalEl: HTMLElement | null = null;
+  private exitCloseTimer: ReturnType<typeof setTimeout> | null = null;
   private debounceTimer: ReturnType<typeof setTimeout> | null = null;
   private scrollListener: ((e: Event) => void) | null = null;
   private resizeListener: (() => void) | null = null;
@@ -235,6 +237,7 @@ export class AutocompleteComponent implements ControlValueAccessor, OnInit, OnDe
   ngOnDestroy(): void {
     this.formFieldContext?.unregisterControlId(this.resolvedId());
     this.clearDebounce();
+    this.clearExitTimer();
     this.teardownListeners();
     this.destroyPortal();
     this.dropdownService.close(this.instanceId);
@@ -354,11 +357,13 @@ export class AutocompleteComponent implements ControlValueAccessor, OnInit, OnDe
 
   public openDropdown(): void {
     if (this.disabledSignal() || this.readonlySignal()) return;
-    if (this.isOpen()) {
+    if (this.isOpen() && !this.isClosing()) {
       this.schedulePositionUpdate();
       this.portalRef?.detectChanges();
       return;
     }
+    this.clearExitTimer();
+    this.isClosing.set(false);
     this.dropdownService.open(this.instanceId);
     this.isOpen.set(true);
     this.activeIndex.set(this.filteredOptions().length > 0 ? 0 : -1);
@@ -370,12 +375,31 @@ export class AutocompleteComponent implements ControlValueAccessor, OnInit, OnDe
 
   public closeDropdown(): void {
     if (!this.isOpen() && !this.portalRef) return;
+    if (this.isClosing()) return;
     this.isOpen.set(false);
     this.activeIndex.set(-1);
     this.teardownListeners();
-    this.destroyPortal();
     this.dropdownService.close(this.instanceId);
+    if (this.portalRef && this.isBrowser) {
+      this.isClosing.set(true);
+      this.portalRef.detectChanges();
+      this.exitCloseTimer = setTimeout(() => {
+        this.exitCloseTimer = null;
+        this.isClosing.set(false);
+        this.destroyPortal();
+        this.cdr.markForCheck();
+      }, 120);
+    } else {
+      this.destroyPortal();
+    }
     this.cdr.markForCheck();
+  }
+
+  private clearExitTimer(): void {
+    if (this.exitCloseTimer !== null) {
+      clearTimeout(this.exitCloseTimer);
+      this.exitCloseTimer = null;
+    }
   }
 
   public setActiveIndex(index: number): void {

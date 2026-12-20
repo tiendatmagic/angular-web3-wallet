@@ -25,6 +25,8 @@ export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type PopoverTrigger = 'click' | 'hover';
 export type PopoverWidth = 'auto' | 'sm' | 'md' | 'lg';
 
+const POPOVER_EXIT_DURATION_MS = 120;
+
 @Component({
   selector: 'app-popover',
   standalone: true,
@@ -80,6 +82,7 @@ export class PopoverComponent implements OnDestroy {
   @Output() openChange = new EventEmitter<boolean>();
 
   public readonly isOpen = signal<boolean>(false);
+  public readonly isClosing = signal<boolean>(false);
   public readonly resolvedPlacement = signal<PopoverPlacement>('bottom');
   public readonly positionStyle = signal<{ top: string; left: string }>({
     top: '-9999px',
@@ -91,6 +94,7 @@ export class PopoverComponent implements OnDestroy {
   private portalRef: EmbeddedViewRef<unknown> | null = null;
   private portalEl: HTMLElement | null = null;
   private hoverCloseTimer: ReturnType<typeof setTimeout> | null = null;
+  private exitCloseTimer: ReturnType<typeof setTimeout> | null = null;
   private scrollListener: ((e: Event) => void) | null = null;
   private resizeListener: (() => void) | null = null;
   private rafId: number | null = null;
@@ -106,9 +110,27 @@ export class PopoverComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.clearHoverTimer();
+    this.clearExitTimer();
     this.teardownListeners();
     this.destroyPortal();
     this.dropdownService.close(this.instanceId);
+  }
+
+  public get motionClass(): string {
+    if (this.isClosing()) {
+      return 'animate-popover-out pointer-events-none';
+    }
+    switch (this.resolvedPlacement()) {
+      case 'top':
+        return 'animate-popover-in-top';
+      case 'left':
+        return 'animate-popover-in-left';
+      case 'right':
+        return 'animate-popover-in-right';
+      case 'bottom':
+      default:
+        return 'animate-popover-in-bottom';
+    }
   }
 
   public get widthClass(): string {
@@ -175,8 +197,12 @@ export class PopoverComponent implements OnDestroy {
   }
 
   public openPopover(emit = true): void {
-    if (this.disabled || this.isOpen()) return;
+    if (this.disabled) return;
+    if (this.isOpen() && !this.isClosing()) return;
+    this.clearHoverTimer();
+    this.clearExitTimer();
     this._open = true;
+    this.isClosing.set(false);
     this.resolvedPlacement.set(this.placement);
     this.dropdownService.open(this.instanceId);
     this.isOpen.set(true);
@@ -192,13 +218,26 @@ export class PopoverComponent implements OnDestroy {
   public closePopover(emit = true): void {
     this.clearHoverTimer();
     if (!this.isOpen() && !this.portalRef) return;
+    if (this.isClosing()) return;
     this._open = false;
     this.isOpen.set(false);
     this.teardownListeners();
-    this.destroyPortal();
     this.dropdownService.close(this.instanceId);
     if (emit) {
       this.openChange.emit(false);
+    }
+
+    if (this.portalRef && this.isBrowser) {
+      this.isClosing.set(true);
+      this.portalRef.detectChanges();
+      this.exitCloseTimer = setTimeout(() => {
+        this.exitCloseTimer = null;
+        this.isClosing.set(false);
+        this.destroyPortal();
+        this.cdr.markForCheck();
+      }, POPOVER_EXIT_DURATION_MS);
+    } else {
+      this.destroyPortal();
     }
     this.cdr.markForCheck();
   }
@@ -240,6 +279,13 @@ export class PopoverComponent implements OnDestroy {
     if (this.hoverCloseTimer !== null) {
       clearTimeout(this.hoverCloseTimer);
       this.hoverCloseTimer = null;
+    }
+  }
+
+  private clearExitTimer(): void {
+    if (this.exitCloseTimer !== null) {
+      clearTimeout(this.exitCloseTimer);
+      this.exitCloseTimer = null;
     }
   }
 

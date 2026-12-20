@@ -20,6 +20,7 @@ export class SkeletonLoaderComponent {
   @Input() cols = 5;
   @Input() cards = 8;
   @Input() showHeader = true;
+  @Input() animation: 'pulse' | 'shimmer' = 'shimmer';
   getArray(count: number): number[] {
     return Array.from({ length: count }, (_, i) => i + 1);
   }

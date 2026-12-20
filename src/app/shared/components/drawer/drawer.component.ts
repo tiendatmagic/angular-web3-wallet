@@ -110,7 +110,7 @@ export class DrawerComponent implements OnChanges, OnDestroy {
       this.isClosing = false;
       this.closeTimer = undefined;
       this.cdr.markForCheck();
-    }, 300);
+    }, 220);
   }
 
   private cancelPendingClose(): void {

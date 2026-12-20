@@ -30,6 +30,8 @@ export class CustomCheckboxComponent implements ControlValueAccessor {
   @Input() label: string = '';
   @Input() description: string = '';
   @Input() disabled: boolean = false;
+  @Input() indeterminate: boolean = false;
+  @Input() compact: boolean = false;
 
   @Input('checked') set setChecked(value: boolean) {
     this.checked.set(!!value);

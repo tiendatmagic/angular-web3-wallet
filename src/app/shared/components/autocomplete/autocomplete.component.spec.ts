@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { AutocompleteComponent, AutocompleteOption } from './autocomplete.component';
 import { DropdownService } from '@core/services/dropdown.service';
 
@@ -48,20 +49,28 @@ describe('AutocompleteComponent', () => {
   });
 
   it('navigates with ArrowDown and selects option on Enter', () => {
-    let selected: AutocompleteOption | undefined;
-    component.optionSelect.subscribe((opt) => (selected = opt));
+    vi.useFakeTimers();
+    try {
+      let selected: AutocompleteOption | undefined;
+      component.optionSelect.subscribe((opt) => (selected = opt));
 
-    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
-    input.dispatchEvent(new Event('focus'));
-    fixture.detectChanges();
+      const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+      input.dispatchEvent(new Event('focus'));
+      fixture.detectChanges();
 
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
-    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
-    fixture.detectChanges();
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      fixture.detectChanges();
 
-    expect(selected?.value).toBe('ARB');
-    expect(component.query()).toBe('Arbitrum (ARB)');
-    expect(document.body.querySelector('[role="listbox"]')).toBeNull();
+      expect(selected?.value).toBe('ARB');
+      expect(component.query()).toBe('Arbitrum (ARB)');
+      expect(document.body.querySelector('[role="listbox"]')?.classList.contains('animate-popover-out')).toBe(true);
+
+      vi.advanceTimersByTime(120);
+      expect(document.body.querySelector('[role="listbox"]')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('emits searchChange and clears input cleanly', () => {

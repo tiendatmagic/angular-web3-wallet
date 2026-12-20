@@ -460,6 +460,60 @@ const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     category: 'web3',
     icon: 'check-circle',
     keywords: ['tx', 'transaction', 'success', 'modal', 'hash', 'explorer', 'web3', 'giao dich']
+  },
+  {
+    slug: 'button-group',
+    route: '/components/button-group',
+    title: 'Button Group & Split',
+    descKey: 'catalog.items.button_group',
+    category: 'form',
+    icon: 'layers',
+    keywords: ['button', 'group', 'split', 'toggle', 'toolbar', 'action', 'dropdown', 'nhom nut']
+  },
+  {
+    slug: 'image-lightbox',
+    route: '/components/image-lightbox',
+    title: 'Image Lightbox',
+    descKey: 'catalog.items.image_lightbox',
+    category: 'data',
+    icon: 'photo',
+    keywords: ['image', 'lightbox', 'gallery', 'preview', 'zoom', 'rotate', 'nft', 'anh']
+  },
+  {
+    slug: 'rating',
+    route: '/components/rating',
+    title: 'Rating',
+    descKey: 'catalog.items.rating',
+    category: 'form',
+    icon: 'star',
+    keywords: ['rating', 'star', 'review', 'score', 'half', 'danh gia', 'sao']
+  },
+  {
+    slug: 'tree-view',
+    route: '/components/tree-view',
+    title: 'Tree View',
+    descKey: 'catalog.items.tree_view',
+    category: 'data',
+    icon: 'list',
+    keywords: ['tree', 'hierarchy', 'folder', 'rbac', 'permission', 'indeterminate', 'cay thu muc', 'phan quyen']
+  },
+  {
+    slug: 'speed-dial',
+    route: '/components/speed-dial',
+    title: 'FAB / Speed Dial',
+    descKey: 'catalog.items.speed_dial',
+    category: 'navigation',
+    icon: 'plus',
+    keywords: ['fab', 'speed dial', 'floating', 'action', 'mobile', 'nut noi']
+  },
+  {
+    slug: 'carousel',
+    route: '/components/carousel',
+    title: 'Carousel',
+    descKey: 'catalog.items.carousel',
+    category: 'data',
+    icon: 'photo',
+    keywords: ['carousel', 'slider', 'banner', 'swipe', 'autoplay', 'nft', 'trinh chieu']
   }
 ];
 

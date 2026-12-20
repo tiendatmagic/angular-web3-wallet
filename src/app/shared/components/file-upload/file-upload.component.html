@@ -159,7 +159,7 @@
           <span
             class="text-[11px] text-slate-400 dark:text-slate-500 font-mono"
           >
-            • {{ formatFileSize(totalSizeBytes()) }}
+            â€¢ {{ formatFileSize(totalSizeBytes()) }}
           </span>
         </div>
 
@@ -179,7 +179,7 @@
       <div class="space-y-2">
         @for (file of files(); track file.id) {
           <div
-            class="relative flex items-center gap-3 p-2.5 rounded-[12px] border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm hover:shadow transition-[background-color,box-shadow] duration-200 group/item"
+            class="relative flex items-center gap-3 p-2.5 rounded-[12px] border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm hover:shadow transition-[background-color,box-shadow] duration-200 group/item animate-fade-up-in"
             [ngClass]="{
               'border-red-500/40 bg-red-50/20 dark:bg-red-950/10': file.status === 'error',
               'border-emerald-500/30 bg-emerald-50/20 dark:bg-emerald-950/10':
@@ -228,7 +228,7 @@
                     }
                     @case ('completed') {
                       <app-badge variant="success" size="sm" class="gap-1">
-                        <app-icon name="check-circle" class="w-3 h-3"></app-icon>
+                        <app-icon name="check-circle" class="w-3 h-3 animate-icon-pop-in"></app-icon>
                         {{ 'file_upload_ui.completed' | translate }}
                       </app-badge>
                     }
@@ -303,59 +303,14 @@
   }
 </div>
 
-@if (previewModalFile(); as file) {
-  <div class="fixed inset-0 z-[70] flex items-center justify-center p-4">
-    <div (click)="closePreview()" class="fixed inset-0 bg-black/40 animate-modal-backdrop-in"></div>
-
-    <div
-      class="relative max-w-3xl w-full glass-dialog animate-modal-in border border-slate-200/50 dark:border-slate-800/50 rounded-[15px] p-4 overflow-hidden"
-      (click)="$event.stopPropagation()"
-    >
-      <div
-        class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 dark:border-slate-800"
-      >
-        <div class="flex items-center gap-2 min-w-0">
-          <app-icon
-            name="file-image"
-            class="w-5 h-5 text-[var(--color-primary)] shrink-0"
-          ></app-icon>
-          <span class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
-            {{ file.name }}
-          </span>
-          <span class="text-xs text-slate-400">({{ formatFileSize(file.size) }})</span>
-        </div>
-        <button
-          type="button"
-          class="btn-close"
-          (click)="closePreview()"
-        >
-          <app-icon name="close" class="w-5 h-5 flex items-center justify-center"></app-icon>
-        </button>
-      </div>
-
-      <div
-        class="relative flex items-center justify-center max-h-[70vh] bg-slate-950/5 dark:bg-slate-950/50 rounded-xl overflow-hidden p-2"
-      >
-        <img
-          [src]="file.previewUrl"
-          [alt]="file.name"
-          class="max-h-[65vh] max-w-full object-contain rounded-lg shadow"
-        />
-      </div>
-
-      <div
-        class="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500"
-      >
-        <span>{{ 'file_upload_ui.file_format' | translate: { format: file.type } }}</span>
-        <button
-          app-button
-          variant="cancel"
-          size="sm"
-          (click)="closePreview()"
-        >
-          {{ 'file_upload_ui.close_modal' | translate }}
-        </button>
-      </div>
-    </div>
-  </div>
-}
+<app-image-lightbox
+  [isOpen]="!!previewModalFile()"
+  [images]="previewImages()"
+  [activeIndex]="previewActiveIndex()"
+  [footerMeta]="
+    previewModalFile()
+      ? ('file_upload_ui.file_format' | translate: { format: previewModalFile()!.type })
+      : ''
+  "
+  (isOpenChange)="!$event && closePreview()"
+/>

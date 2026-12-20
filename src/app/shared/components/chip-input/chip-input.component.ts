@@ -250,8 +250,11 @@ export class ChipInputComponent implements ControlValueAccessor, OnInit, OnDestr
     return this.translationService.t('common.loading');
   });
 
+  public readonly isSuggestionsClosing = signal<boolean>(false);
+
   private portalRef: EmbeddedViewRef<unknown> | null = null;
   private portalEl: HTMLElement | null = null;
+  private exitCloseTimer: ReturnType<typeof setTimeout> | null = null;
   private scrollListener: ((e: Event) => void) | null = null;
   private resizeListener: (() => void) | null = null;
   private rafId: number | null = null;
@@ -273,6 +276,7 @@ export class ChipInputComponent implements ControlValueAccessor, OnInit, OnDestr
 
   ngOnDestroy(): void {
     this.formFieldContext?.unregisterControlId(this.resolvedId());
+    this.clearExitTimer();
     this.teardownListeners();
     this.destroyPortal();
     this.dropdownService.close(this.instanceId);
@@ -471,11 +475,13 @@ export class ChipInputComponent implements ControlValueAccessor, OnInit, OnDestr
 
   private openSuggestions(): void {
     if (!this.isBrowser || this.disabledSignal() || this.readonlySignal()) return;
-    if (this.isSuggestionsOpen()) {
+    if (this.isSuggestionsOpen() && !this.isSuggestionsClosing()) {
       this.schedulePositionUpdate();
       this.portalRef?.detectChanges();
       return;
     }
+    this.clearExitTimer();
+    this.isSuggestionsClosing.set(false);
     this.dropdownService.open(this.instanceId);
     this.isSuggestionsOpen.set(true);
     this.syncActiveIndex();
@@ -487,12 +493,31 @@ export class ChipInputComponent implements ControlValueAccessor, OnInit, OnDestr
 
   private closeSuggestions(): void {
     if (!this.isSuggestionsOpen() && !this.portalRef) return;
+    if (this.isSuggestionsClosing()) return;
     this.isSuggestionsOpen.set(false);
     this.activeSuggestionIndex.set(-1);
     this.teardownListeners();
-    this.destroyPortal();
     this.dropdownService.close(this.instanceId);
+    if (this.portalRef && this.isBrowser) {
+      this.isSuggestionsClosing.set(true);
+      this.portalRef.detectChanges();
+      this.exitCloseTimer = setTimeout(() => {
+        this.exitCloseTimer = null;
+        this.isSuggestionsClosing.set(false);
+        this.destroyPortal();
+        this.cdr.markForCheck();
+      }, 120);
+    } else {
+      this.destroyPortal();
+    }
     this.cdr.markForCheck();
+  }
+
+  private clearExitTimer(): void {
+    if (this.exitCloseTimer !== null) {
+      clearTimeout(this.exitCloseTimer);
+      this.exitCloseTimer = null;
+    }
   }
 
   private syncActiveIndex(): void {

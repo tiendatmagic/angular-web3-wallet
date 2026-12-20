@@ -70,6 +70,7 @@
   @if (isOpen()) {
     <div
       #popoverEl
+      animate.leave="animate-popover-out"
       (scroll)="onPopoverScroll()"
       class="fixed z-[9999] {{ width }} min-w-[220px] dropdown-menu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2 text-slate-800 dark:text-slate-100 focus:outline-none overflow-y-auto select-none"
       [ngStyle]="popoverStyle"
@@ -287,6 +288,7 @@
     @if (activeSubmenu(); as submenu) {
       <div
         #submenuEl
+        animate.leave="animate-popover-out"
         (mouseenter)="onSubmenuMouseEnter()"
         class="fixed z-[10000] {{
           width

@@ -14,7 +14,7 @@
       }
     </div>
     <label
-      class="relative inline-flex items-center cursor-pointer shrink-0"
+      class="group relative inline-flex items-center cursor-pointer shrink-0"
       [class.pointer-events-none]="disabled"
     >
       <input
@@ -25,7 +25,7 @@
         class="sr-only"
       />
       <div
-        class="relative w-11 h-6 p-0.5 rounded-full flex items-center transition-[background-color] duration-200 ease-in-out cursor-pointer shrink-0"
+        class="relative w-11 h-6 p-0.5 rounded-full flex items-center transition-[background-color,box-shadow] duration-200 ease-out cursor-pointer shrink-0"
         [ngClass]="
           checked
             ? 'bg-[var(--color-primary)] shadow-xs shadow-[var(--color-primary)]/20'
@@ -33,16 +33,18 @@
         "
       >
         <div
-          class="bg-white rounded-full h-5 w-5 transition-transform duration-200 ease-in-out shadow-xs pointer-events-none"
+          class="bg-white rounded-full h-5 w-5 transform-gpu transition-[transform,translate,scale] duration-200 ease-[var(--ease-spring-snappy)] group-active:scale-x-110 group-active:scale-y-95 shadow-xs pointer-events-none"
           [class.translate-x-5]="checked"
           [class.translate-x-0]="!checked"
+          [class.origin-right]="checked"
+          [class.origin-left]="!checked"
         ></div>
       </div>
     </label>
   </div>
 } @else {
   <label
-    class="relative inline-flex items-center cursor-pointer shrink-0 select-none"
+    class="group relative inline-flex items-center cursor-pointer shrink-0 select-none"
     [class.opacity-50]="disabled"
     [class.pointer-events-none]="disabled"
   >
@@ -54,7 +56,7 @@
       class="sr-only"
     />
     <div
-      class="relative w-11 h-6 p-0.5 rounded-full flex items-center transition-[background-color] duration-200 ease-in-out shrink-0"
+      class="relative w-11 h-6 p-0.5 rounded-full flex items-center transition-[background-color,box-shadow] duration-200 ease-out shrink-0"
       [ngClass]="
         checked
           ? 'bg-[var(--color-primary)] shadow-xs shadow-[var(--color-primary)]/20'
@@ -62,9 +64,11 @@
       "
     >
       <div
-        class="bg-white rounded-full h-5 w-5 transition-transform duration-200 ease-in-out shadow-xs pointer-events-none"
+        class="bg-white rounded-full h-5 w-5 transform-gpu transition-[transform,translate,scale] duration-200 ease-[var(--ease-spring-snappy)] group-active:scale-x-110 group-active:scale-y-95 shadow-xs pointer-events-none"
         [class.translate-x-5]="checked"
         [class.translate-x-0]="!checked"
+        [class.origin-right]="checked"
+        [class.origin-left]="!checked"
       ></div>
     </div>
     @if (label) {

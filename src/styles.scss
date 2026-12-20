@@ -23,15 +23,19 @@
   --animate-icon-pop-in: iconPopIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
   --animate-step-pulse: stepPulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-popover-in: popoverIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-popover-in-top: popoverInTop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-popover-in-left: popoverInLeft 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-popover-in-right: popoverInRight 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-popover-out: popoverOut 120ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-popover-submenu-in: popoverSubmenuIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-drawer-backdrop-in: drawerFadeIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-backdrop-out: drawerFadeOut 250ms ease-in forwards;
+  --animate-drawer-backdrop-out: drawerFadeOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-drawer-right-in: drawerSlideRight 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-right-out: drawerSlideRightOut 300ms ease-in forwards;
+  --animate-drawer-right-out: drawerSlideRightOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-drawer-left-in: drawerSlideLeft 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-left-out: drawerSlideLeftOut 300ms ease-in forwards;
+  --animate-drawer-left-out: drawerSlideLeftOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-drawer-bottom-in: drawerSlideUp 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-bottom-out: drawerSlideDown 300ms ease-in forwards;
+  --animate-drawer-bottom-out: drawerSlideDown 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-modal-in: modalZoomIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-modal-out: modalZoomOut 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
   --animate-modal-backdrop-in: modalBackdropFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -192,6 +196,56 @@ html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill):
     opacity: 1;
     translate: 0 0;
     scale: 1;
+  }
+}
+
+@keyframes popoverInTop {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes popoverInLeft {
+  from {
+    opacity: 0;
+    translate: 6px 0;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes popoverInRight {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes popoverOut {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.96;
   }
 }
 
@@ -475,6 +529,37 @@ html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill):
   }
 }
 
+@keyframes skeletonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes calendarSlideNext {
+  from {
+    opacity: 0.25;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes calendarSlidePrev {
+  from {
+    opacity: 0.25;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @keyframes app-ripple-scale {
   0% {
     transform: scale(0);
@@ -667,9 +752,6 @@ body.dark ::-webkit-scrollbar-thumb {
     animation-iteration-count: infinite !important;
   }
 }
-@utility animate-fadeIn {
-  animation: var(--animate-fade-in);
-}
 @utility animate-wave-1 {
   animation: var(--animate-wave-1);
 }
@@ -680,6 +762,26 @@ body.dark ::-webkit-scrollbar-thumb {
   animation: var(--animate-wave-3);
 }
 
+@utility animate-popover-in-top {
+  animation: var(--animate-popover-in-top);
+  transform-origin: bottom center;
+  will-change: transform, translate, scale, opacity;
+}
+@utility animate-popover-in-bottom {
+  animation: var(--animate-popover-in);
+  transform-origin: top center;
+  will-change: transform, translate, scale, opacity;
+}
+@utility animate-popover-in-left {
+  animation: var(--animate-popover-in-left);
+  transform-origin: right center;
+  will-change: transform, translate, scale, opacity;
+}
+@utility animate-popover-in-right {
+  animation: var(--animate-popover-in-right);
+  transform-origin: left center;
+  will-change: transform, translate, scale, opacity;
+}
 @utility dropdown-menu-popover {
   animation: var(--animate-popover-in);
   transform-origin: top center;
@@ -703,6 +805,62 @@ body.dark ::-webkit-scrollbar-thumb {
   transform-origin: top center;
   user-select: none;
   will-change: transform, translate, scale, opacity;
+}
+@utility animate-popover-out {
+  animation: var(--animate-popover-out);
+  pointer-events: none;
+  will-change: transform, scale, opacity;
+}
+@utility animate-calendar-next {
+  animation: calendarSlideNext 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+@utility animate-calendar-prev {
+  animation: calendarSlidePrev 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.dropdown-menu-popover.animate-popover-out,
+.dropdown-submenu-popover.animate-popover-out,
+.date-picker-popover.animate-popover-out,
+.date-time-range-popover.animate-popover-out {
+  animation: var(--animate-popover-out);
+  pointer-events: none;
+}
+
+.skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700) {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700)::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700)::after {
+    animation: none;
+    display: none;
+  }
 }
 
 @utility progress-striped {
@@ -787,6 +945,87 @@ body.dark ::-webkit-scrollbar-thumb {
 
 .btn-lg {
   @apply px-6 py-3.5 text-base rounded-[12px] gap-2 font-extrabold;
+}
+
+.btn-group-attached-h {
+  @apply inline-flex items-stretch;
+}
+
+.btn-group-attached-h > .btn,
+.btn-group-attached-h > button,
+.btn-group-attached-h > a {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.btn-group-attached-h > *:not(:first-child) {
+  margin-left: -1px;
+}
+
+.btn-group-attached-h > *:first-child,
+.btn-group-attached-h > *:first-child > .btn,
+.btn-group-attached-h > *:first-child > button,
+.btn-group-attached-h > *:first-child > a {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.btn-group-attached-h > *:last-child,
+.btn-group-attached-h > *:last-child > .btn,
+.btn-group-attached-h > *:last-child > button,
+.btn-group-attached-h > *:last-child > a {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.btn-group-attached-h > *:hover,
+.btn-group-attached-h > *:focus-within {
+  position: relative;
+  z-index: 10;
+}
+
+.split-btn-group {
+  @apply inline-flex items-stretch rounded-xl;
+}
+
+.split-btn-group > app-dropdown-menu,
+.split-btn-group > app-dropdown-menu > div,
+.split-btn-group > app-dropdown-menu > div > div:not(.dropdown-menu-popover),
+.split-btn-group > app-dropdown-menu > div > div:not(.dropdown-menu-popover) > div {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.btn-group-attached-v {
+  @apply inline-flex flex-col items-stretch;
+}
+
+.btn-group-attached-v > .btn,
+.btn-group-attached-v > button,
+.btn-group-attached-v > a {
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+}
+
+.btn-group-attached-v > *:not(:first-child) {
+  margin-top: -1px;
+}
+
+.btn-group-attached-v > *:first-child {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.btn-group-attached-v > *:last-child {
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.btn-group-attached-v > *:hover,
+.btn-group-attached-v > *:focus-within {
+  position: relative;
+  z-index: 10;
 }
 
 .btn-full {
@@ -1087,4 +1326,157 @@ html.dark ::-webkit-input-placeholder,
 html.dark ::-moz-placeholder,
 html.dark :-ms-input-placeholder {
   color: rgb(100 116 139) !important; /* slate-500 */
+}
+
+/* ==========================================================================
+   Speed Dial / FAB (Compositor-only GPU transform + opacity transitions)
+   ========================================================================== */
+.sd-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 180ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 180ms;
+}
+
+.sd-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.sd-menu {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear var(--sd-menu-hide-delay, 260ms);
+}
+
+.sd-root.is-open .sd-menu {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s linear 0s;
+}
+
+.sd-item {
+  opacity: 0;
+  transform: translate3d(var(--sd-x, 0px), var(--sd-y, 14px), 0) scale(0.72);
+  will-change: transform, opacity;
+  transition:
+    transform 160ms cubic-bezier(0.4, 0, 1, 1) var(--sd-close-delay, 0ms),
+    opacity 130ms ease-in var(--sd-close-delay, 0ms);
+}
+
+.sd-root.is-open .sd-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 240ms cubic-bezier(0.34, 1.25, 0.64, 1) var(--sd-open-delay, 0ms),
+    opacity 170ms cubic-bezier(0.22, 1, 0.36, 1) var(--sd-open-delay, 0ms);
+}
+
+.sd-action-btn {
+  transform: translateZ(0) scale(1);
+  transition: transform 140ms cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+.sd-action-btn:hover:not(:disabled) {
+  transform: translateZ(0) scale(1.08);
+}
+
+.sd-action-btn:active:not(:disabled) {
+  transform: translateZ(0) scale(0.92);
+}
+
+.sd-label-v {
+  opacity: 0;
+  transform: translate3d(8px, -50%, 0);
+  transition:
+    transform 120ms cubic-bezier(0.4, 0, 1, 1) 0ms,
+    opacity 100ms ease-in 0ms;
+}
+
+.sd-root.is-open .sd-label-v {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sd-open-delay, 0ms) + 35ms),
+    opacity 160ms ease-out calc(var(--sd-open-delay, 0ms) + 35ms);
+}
+
+.sd-label-h {
+  opacity: 0;
+  transform: translate3d(-50%, 6px, 0) scale(0.95);
+  transition:
+    transform 150ms cubic-bezier(0.4, 0, 1, 1),
+    opacity 130ms ease-in;
+}
+
+.sd-item:hover .sd-label-h,
+.sd-item:focus-within .sd-label-h {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease-out;
+}
+
+.sd-trigger {
+  transform: translateZ(0) scale(1);
+  transition: transform 180ms cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+.sd-trigger:hover:not(:disabled) {
+  transform: translateZ(0) scale(1.05);
+}
+
+.sd-trigger:active:not(:disabled) {
+  transform: translateZ(0) scale(0.92);
+}
+
+.sd-trigger-halo {
+  opacity: 0;
+  transform: translateZ(0) scale(0.85);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+
+.sd-root.is-open .sd-trigger-halo {
+  opacity: 1;
+  transform: translateZ(0) scale(1.16);
+}
+
+.sd-trigger-icon {
+  transform: translateZ(0) rotate(0deg);
+  transition: transform 240ms cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+.sd-root.is-open .sd-trigger-icon.is-morph {
+  transform: translateZ(0) rotate(45deg);
+}
+
+.sd-icon-layer {
+  transition:
+    transform 220ms cubic-bezier(0.34, 1.25, 0.64, 1),
+    opacity 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-backdrop,
+  .sd-menu,
+  .sd-item,
+  .sd-action-btn,
+  .sd-label-v,
+  .sd-label-h,
+  .sd-trigger,
+  .sd-trigger-halo,
+  .sd-trigger-icon,
+  .sd-icon-layer {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }

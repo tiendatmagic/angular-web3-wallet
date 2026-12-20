@@ -96,6 +96,8 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
 
   public readonly currentYear = signal<number>(new Date().getFullYear());
   public readonly currentMonth = signal<number>(new Date().getMonth());
+  public readonly monthAnimKey = signal<number>(0);
+  public readonly monthAnimDir = signal<'prev' | 'next' | null>(null);
 
   public readonly tempStartDate = signal<string>('');
   public readonly tempEndDate = signal<string>('');
@@ -305,6 +307,7 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
     const baseDate = this.parseDate(baseDateStr) || new Date();
     this.currentYear.set(baseDate.getFullYear());
     this.currentMonth.set(baseDate.getMonth());
+    this.monthAnimDir.set(null);
     this.hoveredDate.set(null);
     this.closeAllTimeDropdowns();
     this.isOpen.set(true);
@@ -392,6 +395,8 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
     } else {
       this.currentMonth.set(current - 1);
     }
+    this.monthAnimDir.set('prev');
+    this.monthAnimKey.update(k => k + 1);
     this.closeAllTimeDropdowns();
     this.cdr.markForCheck();
   }
@@ -405,6 +410,8 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
     } else {
       this.currentMonth.set(current + 1);
     }
+    this.monthAnimDir.set('next');
+    this.monthAnimKey.update(k => k + 1);
     this.closeAllTimeDropdowns();
     this.cdr.markForCheck();
   }

@@ -1,4 +1,8 @@
-<div class="animate-pulse space-y-6">
+<div
+  class="space-y-6"
+  [class.skeleton-shimmer]="animation === 'shimmer'"
+  [class.animate-pulse]="animation === 'pulse'"
+>
 
   @if (type === 'table') {
     @if (showHeader) {

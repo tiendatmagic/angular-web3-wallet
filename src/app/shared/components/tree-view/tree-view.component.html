@@ -1,0 +1,96 @@
+<div class="w-full space-y-3">
+  @if (searchable) {
+    <app-custom-search-input
+      [placeholder]="searchPlaceholder"
+      (valueChange)="onSearchChange($event)"
+    />
+  }
+
+  @if (visibleRows().length === 0) {
+    <div class="py-6 text-center text-xs font-bold text-slate-400 dark:text-slate-500 select-none">
+      {{ emptyText() }}
+    </div>
+  } @else {
+    <div role="tree" class="space-y-0.5">
+      @for (row of visibleRows(); track row.node.id) {
+        <div
+          role="treeitem"
+          [attr.aria-expanded]="row.hasChildren ? row.expanded : null"
+          [attr.aria-selected]="isSelected(row.node)"
+          [style.paddingLeft.px]="row.level * indentPx + 8"
+          class="flex items-center gap-2 pr-3 py-2 rounded-xl select-none transition-[background-color,transform,scale] duration-150"
+          [ngClass]="[
+            row.node.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
+            isSelected(row.node)
+              ? 'bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 text-[var(--color-primary)] dark:text-[var(--color-secondary)] font-extrabold'
+              : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
+          ]"
+          (click)="onRowClick(row.node)"
+        >
+          @if (row.hasChildren) {
+            <button
+              type="button"
+              (click)="toggleExpand(row.node, $event)"
+              [attr.aria-label]="row.expanded ? collapseAria() : expandAria()"
+              class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-700/70 cursor-pointer"
+            >
+              <app-icon
+                name="chevron-right"
+                class="w-3.5 h-3.5 transition-[transform] duration-150 ease-out"
+                [class.rotate-90]="row.expanded"
+                strokeWidth="2.5"
+              />
+            </button>
+          } @else {
+            <span class="w-5 h-5 shrink-0" aria-hidden="true"></span>
+          }
+
+          @if (checkable) {
+            <div class="shrink-0" (click)="$event.stopPropagation()">
+              <app-custom-checkbox
+                [compact]="true"
+                [checked]="isChecked(row.node)"
+                [indeterminate]="isIndeterminate(row.node)"
+                [disabled]="!!row.node.disabled"
+                (checkedChange)="onCheckToggle(row.node, $event)"
+              />
+            </div>
+          }
+
+          @if (showIcons) {
+            <app-icon
+              [name]="getNodeIcon(row)"
+              class="w-4 h-4 shrink-0"
+              [ngClass]="
+                isSelected(row.node)
+                  ? 'text-[var(--color-primary)] dark:text-[var(--color-secondary)]'
+                  : 'text-slate-400 dark:text-slate-500'
+              "
+              strokeWidth="2"
+            />
+          }
+
+          <span
+            class="text-sm font-semibold truncate flex-1 min-w-0"
+            [class.underline]="row.matched"
+            [class.decoration-[var(--color-primary)]]="row.matched"
+            [class.underline-offset-2]="row.matched"
+          >
+            {{ row.node.label }}
+          </span>
+
+          @if (row.node.badge) {
+            <app-badge
+              [variant]="isSelected(row.node) ? 'primary' : 'neutral'"
+              size="sm"
+              rounded="full"
+              class="shrink-0"
+            >
+              {{ row.node.badge }}
+            </app-badge>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

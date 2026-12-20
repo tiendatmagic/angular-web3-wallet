@@ -1,0 +1,23 @@
+<div [class]="containerClasses" role="group">
+  @if (options && options.length > 0) {
+    @for (opt of options; track opt.value) {
+      <button
+        type="button"
+        [disabled]="disabled || opt.disabled"
+        [attr.aria-pressed]="isSelected(opt.value)"
+        [attr.aria-label]="opt.ariaLabel || opt.label || null"
+        [class]="getOptionClasses(opt)"
+        (click)="onSelect(opt)"
+      >
+        @if (opt.icon) {
+          <app-icon [name]="opt.icon" [class]="iconSizeClass" strokeWidth="2.2" />
+        }
+        @if (opt.label) {
+          <span>{{ opt.label }}</span>
+        }
+      </button>
+    }
+  } @else {
+    <ng-content></ng-content>
+  }
+</div>

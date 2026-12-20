@@ -72,7 +72,10 @@
 <ng-template #panelTemplate>
   <div
     role="dialog"
-    class="time-picker-popover fixed z-[10000] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2.5 flex flex-col gap-2 text-slate-800 dark:text-slate-100 animate-popover-in select-none"
+    class="time-picker-popover fixed z-[10000] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2.5 flex flex-col gap-2 text-slate-800 dark:text-slate-100 select-none"
+    [class.animate-popover-in-bottom]="!isClosing() && resolvedPlacement() === 'bottom'"
+    [class.animate-popover-in-top]="!isClosing() && resolvedPlacement() === 'top'"
+    [class.animate-popover-out]="isClosing()"
     [ngStyle]="panelStyle()"
     (click)="$event.stopPropagation()"
   >

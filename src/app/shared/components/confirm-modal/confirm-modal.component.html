@@ -1,10 +1,20 @@
 @if (!isDynamic) {
-  @if (isOpen) {
-    <div class="fixed inset-0 z-[70] flex items-center justify-center p-4">
-      <div (click)="onCancel()" class="fixed inset-0 bg-black/40 animate-modal-backdrop-in"></div>
+  @if (isVisibleSignal()) {
+    <div
+      class="fixed inset-0 z-[70] flex items-center justify-center p-4"
+      [class.pointer-events-none]="isClosingSignal()"
+    >
+      <div
+        (click)="onCancel()"
+        class="fixed inset-0 bg-black/40"
+        [class.animate-modal-backdrop-in]="!isClosingSignal()"
+        [class.animate-modal-backdrop-out]="isClosingSignal()"
+      ></div>
 
       <div
-        class="relative glass-dialog animate-modal-in rounded-[15px] border border-slate-200 dark:border-slate-800 p-6 max-w-sm w-full text-slate-800 dark:text-slate-200 text-center"
+        class="relative glass-dialog rounded-[15px] border border-slate-200 dark:border-slate-800 p-6 max-w-sm w-full text-slate-800 dark:text-slate-200 text-center"
+        [class.animate-modal-in]="!isClosingSignal()"
+        [class.animate-modal-out]="isClosingSignal()"
       >
         <button
           type="button"

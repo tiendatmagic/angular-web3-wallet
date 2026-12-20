@@ -21,7 +21,11 @@ export type SliderRangeValue = [number, number];
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, FormsModule],
   templateUrl: './custom-slider.component.html',
-  host: { class: 'block' },
+  host: {
+    class: 'block',
+    '(window:pointerup)': 'onPointerEnd()',
+    '(window:pointercancel)': 'onPointerEnd()',
+  },
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -37,6 +41,7 @@ export class CustomSliderComponent implements ControlValueAccessor {
   public readonly rangeStart = signal<number>(0);
   public readonly rangeEnd = signal<number>(100);
   public readonly activeThumb = signal<'start' | 'end'>('end');
+  public readonly isDragging = signal<boolean>(false);
 
   private readonly minSignal = signal<number>(0);
   private readonly maxSignal = signal<number>(100);
@@ -172,7 +177,9 @@ export class CustomSliderComponent implements ControlValueAccessor {
   }
 
   public onTrackPointerDown(event: PointerEvent): void {
-    if (!this.rangeSignal() || this.disabledSignal()) return;
+    if (this.disabledSignal()) return;
+    this.isDragging.set(true);
+    if (!this.rangeSignal()) return;
     const el = this.trackContainer?.nativeElement;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -187,6 +194,12 @@ export class CustomSliderComponent implements ControlValueAccessor {
       this.activeThumb.set('start');
     } else {
       this.activeThumb.set('end');
+    }
+  }
+
+  public onPointerEnd(): void {
+    if (this.isDragging()) {
+      this.isDragging.set(false);
     }
   }
 

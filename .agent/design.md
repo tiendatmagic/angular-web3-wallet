@@ -509,5 +509,49 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 - **Mục đích**: Chọn màu thương hiệu HSV/HEX và tùy biến trực tiếp hệ thống Dynamic Theme (`--dynamic-primary` / `--dynamic-secondary`).
 - **Kiến trúc & Tái sử dụng**: Hỗ trợ cả chế độ nhúng trực tiếp (`inline="true"`) lẫn chế độ nút gọn bọc trong `<app-popover>` (`glass-popover` portal `z-[75]`, đồng bộ `DropdownService`). Tích hợp `ControlValueAccessor`, `FORM_FIELD_CONTEXT`, bảng màu `presets`, kéo mượt 2D Saturation/Value + thanh Hue, ô nhập HEX chuẩn `.form-input` và nút sao chép HEX.
 
+---
+
+### 6.22. Button Group & Split Button (`ButtonGroupComponent`, `SplitButtonComponent`)
+
+- **CSS Utility toàn cục (`src/styles.scss`)**: Sử dụng `.btn-group-attached-h` và `.btn-group-attached-v` để tự động gộp viền (`-ml-px` / `-mt-px`), bỏ bo góc trong và bo tròn hai đầu (`12px`), đồng thời nâng nút hover/focus lên `z-10`.
+- **Chế độ Toggle Group**: Truyền `[options]: ButtonGroupOption[]` hỗ trợ chọn đơn hoặc đa chọn (`multiple`), 3 variant (`outline`, `secondary`, `primary`) và 3 kích cỡ (`sm`, `md`, `lg`).
+- **Split Button**: Tái sử dụng `<button app-button>` cho hành động chính kết hợp `<app-dropdown-menu [customTrigger]="true">` (`glass-popover`) cho mũi tên mở menu phụ.
+
+---
+
+### 6.23. Image Lightbox / Gallery (`ImageLightboxComponent`)
+
+- **Tái sử dụng trong `FileUploadComponent`**: Thay thế modal xem trước viết cứng trong `file-upload.component.html` bằng `<app-image-lightbox>` để loại bỏ trùng lặp và bổ sung trải nghiệm gallery đầy đủ.
+- **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`, hộp thoại `glass-dialog rounded-[15px] border border-slate-200/80 dark:border-slate-800/80` + `animate-modal-in`/`out`). Nút chuyển ảnh trái/phải dùng `glass-popover`.
+- **Tính năng**: Chuyển ảnh `←`/`→`, zoom (`0.5×`–`3×` bằng nút hoặc con lăn chuột), xoay ±90° (`R`), reset (`0`), dải thumbnail, tải ảnh, đóng bằng `Esc` hoặc click nền.
+
+---
+
+### 6.24. Rating (`RatingComponent`)
+
+- **Kế thừa & Tương thích**: Dùng `<app-icon name="star">` (outline + overlay solid cắt nửa cho `allowHalf`), tích hợp `ControlValueAccessor` và `FORM_FIELD_CONTEXT`.
+- **Tính năng**: Hỗ trợ `max`, `allowHalf`, `allowClear`, `readonly`, `disabled`, `size: 'sm' | 'md' | 'lg'`, `color: 'warning' | 'primary' | 'danger'`, hover preview, `labels`, `showValue`, và bàn phím (`←`/`→`/`Home`/`End`/`0`/`Backspace`/`Delete`).
+
+---
+
+### 6.25. Tree View (`TreeViewComponent`)
+
+- **Tái sử dụng component có sẵn**: Dùng `<app-custom-checkbox [compact]="true" [indeterminate]="...">` (mở rộng tương thích ngược trên `CustomCheckboxComponent`) và `<app-custom-search-input>` cho ô lọc nhanh, `<app-badge>` cho số lượng/nhãn, `<app-icon>` cho mũi tên mở nhánh.
+- **Tính năng**: Hỗ trợ mở/đóng nhánh (`expandAll` / `collapseAll`), tìm kiếm tự mở đường dẫn cha chứa node khớp, chọn đơn (`selectable`) và đồng bộ checkbox cha–con (`indeterminate`) bỏ qua node `disabled`.
+
+---
+
+### 6.26. FAB / Speed Dial (`SpeedDialComponent`)
+
+- **Bề mặt & Chế độ**: Hỗ trợ `position: 'inline' | 'fixed'` (góc phải dưới `bottom-5 right-5 z-[65]`, kèm backdrop mờ tùy chọn `showBackdrop`), 4 hướng bung `up` / `down` / `left` / `right`.
+- **Kế thừa Design Tokens**: Nhãn nổi và nút action mặc định dùng `glass-popover border border-slate-200/80 dark:border-slate-800/80`; transition stagger GPU-only (`transform`, `opacity`). Đóng bằng click ngoài hoặc `Esc`.
+
+---
+
+### 6.27. Carousel / Slider Banner (`CarouselComponent`)
+
+- **Hoạt ảnh GPU**: Track `translateX(-index * 100%)` với `transform-gpu transition-[transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`, khung `rounded-[15px] border border-slate-200/80 dark:border-slate-800/80`.
+- **Điều khiển**: Nút mũi tên dùng `glass-popover`, dots chỉ báo ở đáy, hỗ trợ vuốt ngang (pointer swipe), phím `←`/`→`, và `autoplay` tự tạm dừng khi rê chuột (`pauseOnHover`).
+
 
 

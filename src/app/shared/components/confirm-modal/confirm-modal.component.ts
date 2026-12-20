@@ -1,9 +1,11 @@
-import { Component, Input, Output, EventEmitter, Inject, Optional, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, Inject, Optional, OnInit, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { MODAL_DATA, ModalRef } from '@core/services/modal-ref';
 import { TranslationService } from '@core/services/translation.service';
+
+const CONFIRM_MODAL_EXIT_DURATION_MS = 150;
 
 @Component({
   selector: 'app-confirm-modal',
@@ -13,7 +15,31 @@ import { TranslationService } from '@core/services/translation.service';
   templateUrl: './confirm-modal.component.html'
 })
 export class ConfirmModalComponent implements OnInit {
-  @Input() isOpen = false;
+  @Input() set isOpen(val: boolean) {
+    const next = Boolean(val);
+    if (next === this._isOpen) return;
+    this._isOpen = next;
+
+    if (this.closeTimer) {
+      clearTimeout(this.closeTimer);
+      this.closeTimer = null;
+    }
+
+    if (next) {
+      this.isVisibleSignal.set(true);
+      this.isClosingSignal.set(false);
+    } else if (this.isVisibleSignal()) {
+      this.isClosingSignal.set(true);
+      this.closeTimer = setTimeout(() => {
+        this.isVisibleSignal.set(false);
+        this.isClosingSignal.set(false);
+        this.closeTimer = null;
+      }, CONFIRM_MODAL_EXIT_DURATION_MS);
+    }
+  }
+  get isOpen(): boolean {
+    return this._isOpen;
+  }
   @Input() title = '';
   @Input() description = '';
   @Input() descriptionHtml = '';
@@ -26,6 +52,12 @@ export class ConfirmModalComponent implements OnInit {
   @Output() cancel = new EventEmitter<void>();
 
   private translationService = inject(TranslationService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly isVisibleSignal = signal<boolean>(false);
+  readonly isClosingSignal = signal<boolean>(false);
+  private _isOpen = false;
+  private closeTimer: ReturnType<typeof setTimeout> | null = null;
 
   isDynamic = false;
 
@@ -36,6 +68,11 @@ export class ConfirmModalComponent implements OnInit {
     if (this.modalRef) {
       this.isDynamic = true;
     }
+    this.destroyRef.onDestroy(() => {
+      if (this.closeTimer) {
+        clearTimeout(this.closeTimer);
+      }
+    });
   }
 
   ngOnInit(): void {

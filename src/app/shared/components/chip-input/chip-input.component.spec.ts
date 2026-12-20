@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { ChipInputComponent } from './chip-input.component';
 
 describe('ChipInputComponent', () => {
@@ -106,8 +107,16 @@ describe('ChipInputComponent', () => {
     expect(component.tags()).toEqual(['ETH', 'ARB']);
     expect(rejected).toContain('UNKNOWN');
 
-    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    fixture.detectChanges();
-    expect(document.body.querySelector('[role="listbox"]')).toBeNull();
+    vi.useFakeTimers();
+    try {
+      document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      fixture.detectChanges();
+      expect(document.body.querySelector('[role="listbox"]')?.classList.contains('animate-popover-out')).toBe(true);
+
+      vi.advanceTimersByTime(120);
+      expect(document.body.querySelector('[role="listbox"]')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

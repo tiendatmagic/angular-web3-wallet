@@ -29,6 +29,7 @@
 
   @if (isOpen()) {
     <div
+      animate.leave="animate-popover-out"
       [ngStyle]="popoverStyle"
       class="date-picker-popover dropdown-menu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-4 flex flex-col gap-4 select-none"
       (click)="$event.stopPropagation()"
@@ -93,43 +94,49 @@
           }
         </div>
 
-        <div class="grid grid-cols-7 gap-0.5 select-none">
-          @for (day of calendarDays(); track day.getTime()) {
-            <div class="relative w-full aspect-square flex items-center justify-center select-none">
-              <button
-                type="button"
-                (click)="selectDate(day, $event)"
-                [disabled]="isDateDisabled(day)"
-                class="relative z-10 w-full h-full flex items-center justify-center text-sm font-bold rounded-full transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
-                [class.text-slate-300]="
-                  !isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
-                "
-                [class.dark:text-slate-600]="
-                  !isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
-                "
-                [class.text-slate-700]="
-                  isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
-                "
-                [class.dark:text-slate-300]="
-                  isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
-                "
-                [class.hover:bg-slate-100]="!isSelected(day) && !isDateDisabled(day)"
-                [class.dark:hover:bg-slate-800]="!isSelected(day) && !isDateDisabled(day)"
-                [class.cursor-pointer]="!isDateDisabled(day)"
-                [class.font-extrabold]="isSelected(day)"
-                [class.bg-[var(--color-primary)]]="isSelected(day)"
-                [class.!text-white]="isSelected(day)"
-                [class.shadow-md]="isSelected(day)"
-                [class.shadow-[var(--color-primary)]/30]="isSelected(day)"
-                [class.opacity-30]="isDateDisabled(day)"
-                [class.cursor-not-allowed]="isDateDisabled(day)"
-                [class.pointer-events-none]="isDateDisabled(day)"
-              >
-                {{ day.getDate() }}
-              </button>
-            </div>
-          }
-        </div>
+        @for (animKey of [monthAnimKey()]; track animKey) {
+          <div
+            class="grid grid-cols-7 gap-0.5 select-none"
+            [class.animate-calendar-prev]="monthAnimDir() === 'prev'"
+            [class.animate-calendar-next]="monthAnimDir() === 'next'"
+          >
+            @for (day of calendarDays(); track day.getTime()) {
+              <div class="relative w-full aspect-square flex items-center justify-center select-none">
+                <button
+                  type="button"
+                  (click)="selectDate(day, $event)"
+                  [disabled]="isDateDisabled(day)"
+                  class="relative z-10 w-full h-full flex items-center justify-center text-sm font-bold rounded-full transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
+                  [class.text-slate-300]="
+                    !isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
+                  "
+                  [class.dark:text-slate-600]="
+                    !isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
+                  "
+                  [class.text-slate-700]="
+                    isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
+                  "
+                  [class.dark:text-slate-300]="
+                    isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
+                  "
+                  [class.hover:bg-slate-100]="!isSelected(day) && !isDateDisabled(day)"
+                  [class.dark:hover:bg-slate-800]="!isSelected(day) && !isDateDisabled(day)"
+                  [class.cursor-pointer]="!isDateDisabled(day)"
+                  [class.font-extrabold]="isSelected(day)"
+                  [class.bg-[var(--color-primary)]]="isSelected(day)"
+                  [class.!text-white]="isSelected(day)"
+                  [class.shadow-md]="isSelected(day)"
+                  [class.shadow-[var(--color-primary)]/30]="isSelected(day)"
+                  [class.opacity-30]="isDateDisabled(day)"
+                  [class.cursor-not-allowed]="isDateDisabled(day)"
+                  [class.pointer-events-none]="isDateDisabled(day)"
+                >
+                  {{ day.getDate() }}
+                </button>
+              </div>
+            }
+          </div>
+        }
       </div>
 
       @if (enableTime) {

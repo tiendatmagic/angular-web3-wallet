@@ -189,5 +189,29 @@ export const COMPONENTS_ROUTES: Routes = [
   {
     path: 'tx-success-modal',
     loadComponent: () => import('./pages/tx-success-modal-page/tx-success-modal-page.component').then(m => m.TxSuccessModalPageComponent)
+  },
+  {
+    path: 'button-group',
+    loadComponent: () => import('./pages/button-group-page/button-group-page.component').then(m => m.ButtonGroupPageComponent)
+  },
+  {
+    path: 'image-lightbox',
+    loadComponent: () => import('./pages/image-lightbox-page/image-lightbox-page.component').then(m => m.ImageLightboxPageComponent)
+  },
+  {
+    path: 'rating',
+    loadComponent: () => import('./pages/rating-page/rating-page.component').then(m => m.RatingPageComponent)
+  },
+  {
+    path: 'tree-view',
+    loadComponent: () => import('./pages/tree-view-page/tree-view-page.component').then(m => m.TreeViewPageComponent)
+  },
+  {
+    path: 'speed-dial',
+    loadComponent: () => import('./pages/speed-dial-page/speed-dial-page.component').then(m => m.SpeedDialPageComponent)
+  },
+  {
+    path: 'carousel',
+    loadComponent: () => import('./pages/carousel-page/carousel-page.component').then(m => m.CarouselPageComponent)
   }
 ];

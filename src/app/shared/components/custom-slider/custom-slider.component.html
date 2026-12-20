@@ -9,7 +9,11 @@
 >
   <div class="relative w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-visible">
     <div
-      class="absolute h-full top-0 rounded-full transition-[left,width] duration-75"
+      class="absolute h-full top-0 rounded-full"
+      [class.transition-none]="isDragging()"
+      [class.transition-[left,width]]="!isDragging()"
+      [class.duration-150]="!isDragging()"
+      [class.ease-out]="!isDragging()"
       [style.left.%]="filledLeftPercentage()"
       [style.width.%]="filledWidthPercentage()"
       [class]="filledTrackClass"
@@ -58,7 +62,12 @@
       />
 
       <span
-        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none transition-[left,transform,scale,box-shadow,background-color] duration-75 -translate-x-1/2 top-1/2 -translate-y-1/2"
+        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none -translate-x-1/2 top-1/2 -translate-y-1/2"
+        [class.transition-[transform,scale,box-shadow,background-color]]="isDragging()"
+        [class.transition-[left,transform,scale,box-shadow,background-color]]="!isDragging()"
+        [class.duration-150]="!isDragging()"
+        [class.duration-75]="isDragging()"
+        [class.ease-out]="!isDragging()"
         [style.left.%]="startPercentage()"
         [class]="thumbClass"
       >
@@ -72,7 +81,12 @@
       </span>
 
       <span
-        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none transition-[left,transform,scale,box-shadow,background-color] duration-75 -translate-x-1/2 top-1/2 -translate-y-1/2"
+        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none -translate-x-1/2 top-1/2 -translate-y-1/2"
+        [class.transition-[transform,scale,box-shadow,background-color]]="isDragging()"
+        [class.transition-[left,transform,scale,box-shadow,background-color]]="!isDragging()"
+        [class.duration-150]="!isDragging()"
+        [class.duration-75]="isDragging()"
+        [class.ease-out]="!isDragging()"
         [style.left.%]="endPercentage()"
         [class]="thumbClass"
         [class.scale-110]="activeThumb() === 'end'"
@@ -99,7 +113,12 @@
       />
 
       <span
-        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none transition-[left,transform,scale,box-shadow,background-color] duration-75 -translate-x-1/2 top-1/2 -translate-y-1/2"
+        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none -translate-x-1/2 top-1/2 -translate-y-1/2"
+        [class.transition-[transform,scale,box-shadow,background-color]]="isDragging()"
+        [class.transition-[left,transform,scale,box-shadow,background-color]]="!isDragging()"
+        [class.duration-150]="!isDragging()"
+        [class.duration-75]="isDragging()"
+        [class.ease-out]="!isDragging()"
         [style.left.%]="percentage()"
         [class]="thumbClass"
       >
