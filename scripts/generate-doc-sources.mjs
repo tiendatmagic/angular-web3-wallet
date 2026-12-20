@@ -65,7 +65,41 @@ function isSourceViewerEnabled(envMode) {
   return /\benableSourceViewer\s*:\s*true\b/.test(withoutComments);
 }
 
-function readDirectorySources(dirPath) {
+function dedent(code) {
+  const lines = code.split('\n');
+  let minIndent = Infinity;
+  for (const line of lines) {
+    if (!line.trim()) continue;
+    const match = /^([ \t]*)/.exec(line);
+    if (match && match[1].length < minIndent) {
+      minIndent = match[1].length;
+    }
+  }
+  if (!Number.isFinite(minIndent) || minIndent === 0) {
+    return lines.join('\n').trim();
+  }
+  return lines
+    .map((line) => (line.length >= minIndent ? line.slice(minIndent) : line))
+    .join('\n')
+    .trim();
+}
+
+function stripDocShellHtml(code) {
+  const trimmed = code.trim();
+  const match = /^<app-component-doc-shell\b[^>]*>([\s\S]*)<\/app-component-doc-shell>$/.exec(trimmed);
+  if (!match) return code;
+  return dedent(match[1]);
+}
+
+function stripDocShellTs(code) {
+  return code
+    .replace(/^[ \t]*import\s+\{\s*ComponentDocShellComponent\s*\}\s+from\s+['"][^'"]+['"];\s*\n/gm, '')
+    .replace(/^[ \t]*ComponentDocShellComponent\s*,?[ \t]*\n/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trimEnd();
+}
+
+function readDirectorySources(dirPath, isDemo = false) {
   if (!fs.existsSync(dirPath)) return [];
 
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
@@ -81,10 +115,16 @@ function readDirectorySources(dirPath) {
       const fullPath = path.join(dirPath, entry.name);
       const ext = path.extname(entry.name).toLowerCase();
       const rawCode = fs.readFileSync(fullPath, 'utf8');
+      let code = rawCode.replace(/\r\n/g, '\n').trimEnd();
+      if (isDemo && ext === '.html') {
+        code = stripDocShellHtml(code);
+      } else if (isDemo && ext === '.ts') {
+        code = stripDocShellTs(code);
+      }
       return {
         name: entry.name,
         language: LANG_MAP[ext] || 'text',
-        code: rawCode.replace(/\r\n/g, '\n').trimEnd(),
+        code,
         _order: EXT_ORDER[ext] ?? 9
       };
     })
@@ -117,7 +157,7 @@ function generateDocSources() {
 
   for (const slug of slugs) {
     const demoDir = path.join(PAGES_DIR, `${slug}-page`);
-    const demoFiles = readDirectorySources(demoDir);
+    const demoFiles = readDirectorySources(demoDir, true);
 
     const componentDirs = COMPONENT_DIR_MAP[slug] || [];
     const componentFiles = componentDirs.flatMap((dirName) =>
