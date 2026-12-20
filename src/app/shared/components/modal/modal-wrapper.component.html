@@ -14,7 +14,7 @@
 
   <div
     [class]="
-      'relative glass-dialog rounded-[15px] border border-slate-200/50 dark:border-slate-800/50 pt-6 pb-5 w-full text-slate-800 dark:text-slate-200 flex flex-col max-h-[90vh] ' +
+      'relative glass-dialog rounded-[15px] border border-slate-200/50 dark:border-slate-800/50 pt-6 w-full text-slate-800 dark:text-slate-200 flex flex-col max-h-[90vh] ' +
       getSizeClass()
     "
     [class.animate-modal-in]="!isClosingSignal()"
@@ -55,7 +55,7 @@
       </button>
     }
 
-    <div class="flex-1 overflow-y-auto px-6 pt-4 no-scrollbar min-h-0 text-left">
+    <div class="flex-1 overflow-y-auto px-6 pt-4 pb-6 no-scrollbar min-h-0 text-left">
       <ng-container *ngComponentOutlet="childComponent; injector: childInjector"></ng-container>
     </div>
   </div>

@@ -9,9 +9,9 @@
       <div (click)="cancel()" class="fixed inset-0 bg-black/40 animate-modal-backdrop-in"></div>
 
       <div
-        class="relative glass-dialog animate-modal-in rounded-[15px] border border-slate-200/50 dark:border-slate-800/50 p-5 sm:p-6 max-w-md w-full text-slate-800 dark:text-slate-200 flex flex-col max-h-[90vh]"
+        class="relative glass-dialog animate-modal-in rounded-[15px] border border-slate-200/50 dark:border-slate-800/50 pt-5 sm:pt-6 max-w-md w-full text-slate-800 dark:text-slate-200 flex flex-col max-h-[90vh]"
       >
-        <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 dark:border-slate-800/60 shrink-0">
+        <div class="flex items-center justify-between px-5 sm:px-6 pb-3.5 border-b border-slate-100 dark:border-slate-800/60 shrink-0">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
             <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
@@ -28,7 +28,7 @@
           </button>
         </div>
 
-        <div class="flex-1 overflow-y-auto pt-4 no-scrollbar min-h-0 text-left">
+        <div class="flex-1 overflow-y-auto px-5 sm:px-6 pt-4 pb-5 sm:pb-6 no-scrollbar min-h-0 text-left">
           <ng-container *ngTemplateOutlet="modalBody"></ng-container>
         </div>
       </div>
