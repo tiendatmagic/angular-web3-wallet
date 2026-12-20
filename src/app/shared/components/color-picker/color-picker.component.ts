@@ -142,6 +142,7 @@ export class ColorPickerComponent implements ControlValueAccessor, OnInit, OnDes
   public readonly hexSignal = signal<string>('#7c3aed');
   public readonly hsvSignal = signal<HsvColor>(hexToHsv('#7c3aed'));
   public readonly hexDraft = signal<string>('#7c3aed');
+  public readonly isOpen = signal<boolean>(false);
 
   private readonly disabledSignal = signal<boolean>(false);
 

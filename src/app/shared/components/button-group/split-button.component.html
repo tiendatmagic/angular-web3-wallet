@@ -26,15 +26,22 @@
     [placement]="placement"
     [width]="menuWidth"
     (itemClick)="itemClick.emit($event)"
+    (openChange)="isMenuOpen.set($event)"
   >
     <button
       dropdown-trigger
       type="button"
       [disabled]="disabled || loading"
       [class]="toggleButtonClass"
+      [attr.aria-expanded]="isMenuOpen()"
       [attr.aria-label]="moreActionsAria()"
     >
-      <app-icon name="chevron-down" [class]="iconSizeClass + ' opacity-85 shrink-0'" strokeWidth="2.4" />
+      <app-icon
+        name="chevron-down"
+        [class]="iconSizeClass + ' opacity-85 shrink-0 transition-transform duration-200 origin-center'"
+        [class.rotate-180]="isMenuOpen()"
+        strokeWidth="2.4"
+      />
     </button>
   </app-dropdown-menu>
 </div>

@@ -52,4 +52,29 @@ describe('ColorPickerComponent', () => {
     fixture.detectChanges();
     expect(component.hexDraft()).toBe('#06b6d4');
   });
+
+  it('rotates trigger chevron and sets aria-expanded when popover toggles', () => {
+    const popoverFixture = TestBed.createComponent(ColorPickerComponent);
+    popoverFixture.detectChanges();
+
+    const trigger = popoverFixture.nativeElement.querySelector(
+      'button[popover-trigger]'
+    ) as HTMLButtonElement;
+    const chevron = trigger.querySelector('app-icon') as HTMLElement;
+
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(chevron.classList.contains('rotate-180')).toBe(false);
+
+    trigger.click();
+    popoverFixture.detectChanges();
+
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(chevron.classList.contains('rotate-180')).toBe(true);
+
+    trigger.click();
+    popoverFixture.detectChanges();
+
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(chevron.classList.contains('rotate-180')).toBe(false);
+  });
 });

@@ -5,6 +5,7 @@ import {
   EventEmitter,
   inject,
   computed,
+  signal,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -46,6 +47,8 @@ export class SplitButtonComponent {
 
   @Output() actionClick = new EventEmitter<MouseEvent>();
   @Output() itemClick = new EventEmitter<DropdownMenuItem>();
+
+  public readonly isMenuOpen = signal<boolean>(false);
 
   public readonly moreActionsAria = computed(() => {
     this.translationService.currentLang();

@@ -50,4 +50,32 @@ describe('ButtonGroupComponent & SplitButtonComponent', () => {
     primaryBtn.click();
     expect(clicked).toBe(1);
   });
+
+  it('rotates toggle chevron and sets aria-expanded when dropdown toggles in SplitButtonComponent', () => {
+    const fixture: ComponentFixture<SplitButtonComponent> =
+      TestBed.createComponent(SplitButtonComponent);
+    fixture.componentRef.setInput('label', 'Send');
+    fixture.componentRef.setInput('items', [{ id: '1', label: 'Fast' }]);
+    fixture.detectChanges();
+
+    const toggleBtn = fixture.nativeElement.querySelector(
+      'button[dropdown-trigger]'
+    ) as HTMLButtonElement;
+    const chevron = toggleBtn.querySelector('app-icon') as HTMLElement;
+
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(chevron.classList.contains('rotate-180')).toBe(false);
+
+    toggleBtn.click();
+    fixture.detectChanges();
+
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(chevron.classList.contains('rotate-180')).toBe(true);
+
+    toggleBtn.click();
+    fixture.detectChanges();
+
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(chevron.classList.contains('rotate-180')).toBe(false);
+  });
 });
