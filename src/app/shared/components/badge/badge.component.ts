@@ -42,7 +42,7 @@ export class BadgeComponent {
         break;
       case 'secondary':
         classes.push(
-          'bg-[var(--color-secondary)]/10 dark:bg-[var(--color-secondary)]/20 text-[var(--color-secondary)] dark:text-[color-mix(in srgb,var(--color-secondary)_80%,white)] border border-[var(--color-secondary)]/20 dark:border-[var(--color-secondary)]/30',
+          'bg-[var(--color-secondary)]/10 dark:bg-[var(--color-secondary)]/20 text-[var(--color-secondary)] border border-[var(--color-secondary)]/20 dark:border-[var(--color-secondary)]/30',
         );
         break;
       case 'success':
@@ -62,7 +62,7 @@ export class BadgeComponent {
         break;
       case 'info':
         classes.push(
-          'bg-[var(--color-secondary)]/8 dark:bg-[var(--color-secondary)]/15 text-[var(--color-secondary)] dark:text-[color-mix(in srgb,var(--color-secondary)_80%,white)] border border-[var(--color-secondary)]/15 dark:border-[var(--color-secondary)]/25',
+          'bg-[var(--color-secondary)]/8 dark:bg-[var(--color-secondary)]/15 text-[var(--color-secondary)] border border-[var(--color-secondary)]/15 dark:border-[var(--color-secondary)]/25',
         );
         break;
       case 'neutral':

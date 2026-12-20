@@ -102,7 +102,7 @@ export class ButtonGroupComponent<T = string | number> {
         case 'primary':
           return `${base}${widthCls} bg-[var(--color-primary)] text-white border border-[var(--color-primary)] z-10 relative`;
         case 'secondary':
-          return `${base}${widthCls} bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/35 text-[var(--color-primary)] dark:text-[var(--color-secondary)] z-10 relative`;
+          return `${base}${widthCls} bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/35 text-[var(--color-primary)] z-10 relative`;
         case 'outline':
         default:
           return `${base}${widthCls} bg-slate-100 dark:bg-slate-800 border border-slate-300/90 dark:border-slate-600 text-slate-900 dark:text-white z-10 relative`;

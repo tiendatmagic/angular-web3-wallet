@@ -60,10 +60,6 @@
   --ease-spring-snappy: cubic-bezier(0.34, 1.45, 0.64, 1);
 }
 
-html.dark {
-  --dynamic-secondary: #c084fc;
-}
-
 @layer base {
   html {
     @apply bg-slate-50 max-w-[100vw];
@@ -849,7 +845,7 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 .btn-secondary {
-  @apply bg-primary/[0.08] border border-primary/[0.20] text-primary hover:bg-primary/[0.15] hover:border-primary/[0.30] dark:bg-secondary/[0.12] dark:border-secondary/[0.30] dark:text-secondary dark:hover:bg-secondary/[0.20] dark:hover:border-secondary/[0.45];
+  @apply bg-primary/[0.08] border border-primary/[0.20] text-primary hover:bg-primary/[0.15] hover:border-primary/[0.30] dark:bg-primary/[0.15] dark:border-primary/[0.35] dark:text-primary dark:hover:bg-primary/[0.22] dark:hover:border-primary/[0.45];
 }
 
 .btn-danger {
@@ -1035,7 +1031,7 @@ body.dark ::-webkit-scrollbar-thumb {
   @apply h-8 px-4 rounded-lg text-xs font-semibold transition-[background-color,box-shadow,transform,scale] duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap shrink-0 select-none;
 
   &.active {
-    @apply bg-white dark:bg-slate-800 text-[var(--color-primary)] dark:text-[var(--color-secondary)] shadow-sm dark:shadow-slate-950/40 border border-slate-200/40 dark:border-slate-700/50 font-bold;
+    @apply bg-white dark:bg-slate-800 text-[var(--color-primary)] shadow-sm dark:shadow-slate-950/40 border border-slate-200/40 dark:border-slate-700/50 font-bold;
   }
 }
 

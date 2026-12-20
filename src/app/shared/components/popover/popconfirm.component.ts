@@ -73,7 +73,7 @@ export class PopconfirmComponent {
       case 'danger':
         return 'bg-rose-500/12 text-rose-500 dark:text-rose-400';
       case 'primary':
-        return 'bg-[var(--color-primary)]/12 text-[var(--color-primary)] dark:text-[var(--color-secondary)]';
+        return 'bg-[var(--color-primary)]/12 text-[var(--color-primary)]';
       case 'warning':
       default:
         return 'bg-amber-500/15 text-amber-600 dark:text-amber-400';

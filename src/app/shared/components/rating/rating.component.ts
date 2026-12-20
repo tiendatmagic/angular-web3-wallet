@@ -301,7 +301,7 @@ export class RatingComponent implements ControlValueAccessor, OnInit, OnDestroy 
   public get activeColorClass(): string {
     switch (this.color) {
       case 'primary':
-        return 'text-[var(--color-primary)] dark:text-[var(--color-secondary)]';
+        return 'text-[var(--color-primary)]';
       case 'danger':
         return 'text-rose-500 dark:text-rose-400';
       case 'warning':
@@ -316,7 +316,7 @@ export class RatingComponent implements ControlValueAccessor, OnInit, OnDestroy 
     }
     switch (this.color) {
       case 'primary':
-        return 'bg-[var(--color-primary)]/12 dark:bg-[var(--color-secondary)]/20';
+        return 'bg-[var(--color-primary)]/12 dark:bg-[var(--color-primary)]/20';
       case 'danger':
         return 'bg-rose-500/12 dark:bg-rose-400/20';
       case 'warning':

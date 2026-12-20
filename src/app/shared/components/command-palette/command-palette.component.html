@@ -74,7 +74,7 @@
                   class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left select-none cursor-pointer transition-[transform,scale,background-color,box-shadow,opacity] duration-150 active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed"
                   [ngClass]="
                     activeIndex() === entry.flatIndex
-                      ? 'bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 text-[var(--color-primary)] dark:text-[var(--color-secondary)]'
+                      ? 'bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 text-[var(--color-primary)]'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
                   "
                 >
@@ -82,7 +82,7 @@
                     class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                     [ngClass]="
                       activeIndex() === entry.flatIndex
-                        ? 'bg-[var(--color-primary)]/15 text-[var(--color-primary)] dark:text-[var(--color-secondary)]'
+                        ? 'bg-[var(--color-primary)]/15 text-[var(--color-primary)]'
                         : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400'
                     "
                   >

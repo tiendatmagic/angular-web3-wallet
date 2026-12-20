@@ -12,8 +12,8 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { ToastService } from '@core/services/toast.service';
 import { TranslationService } from '@core/services/translation.service';
 
-const DEFAULT_PRIMARY = '#7c3aed';
-const DEFAULT_SECONDARY = '#c084fc';
+const DEFAULT_PRIMARY = '#ff00dd';
+const DEFAULT_SECONDARY = '#8000ff';
 
 @Component({
   selector: 'app-color-picker-page',

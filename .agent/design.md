@@ -27,19 +27,19 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
 
 ### 2.1. Màu sắc mặc định thương hiệu Web3 DApp
 
-- **Màu chủ đạo (Primary Accent)**: **Tím Hồng Neon (`#ff00dd` / `#7c3aed`)** - CSS Variable: `--dynamic-primary` / `--color-primary`.
-- **Màu phụ trợ (Secondary Accent)**: **Tím Sáng Neon (`#8000ff` / `#c084fc`)** - CSS Variable: `--dynamic-secondary` / `--color-secondary`.
+- **Màu chủ đạo (Primary Accent)**: **Tím Hồng Neon (`#ff00dd`)** - CSS Variable: `--dynamic-primary` / `--color-primary`.
+- **Màu phụ trợ (Secondary Accent)**: **Tím Sáng Neon (`#8000ff`)** - CSS Variable: `--dynamic-secondary` / `--color-secondary`.
 - **Fallback tĩnh**: Định nghĩa sẵn tại `:root` trong CSS toàn cục để đảm bảo không bị mất màu khi chưa kết nối ví hoặc vừa xóa cache:
   ```css
   :root {
     --dynamic-primary: #ff00dd;
     --dynamic-secondary: #8000ff;
   }
-  html.dark {
-    --dynamic-secondary: #c084fc;
-  }
   ```
-  > Lưu ý Cascade: `html.dark` **phải đặt ngoài `@layer base`** (ngay sau `:root` trong `src/styles.scss`) để ghi đè được `:root` khi bật Dark Mode.
+- **Quy tắc đồng bộ Light/Dark Mode**:
+  - **Không** ghi đè `--dynamic-secondary` trong `html.dark` và **không** trộn `primary` ở Light Mode với `secondary` ở Dark Mode trong cùng một state active (ví dụ cấm `text-[var(--color-primary)] dark:text-[var(--color-secondary)]`).
+  - Mọi trạng thái active, highlight, focus, `.btn-secondary`, badge `primary`, `avatar` đều thống nhất dùng `--color-primary` ở cả Light & Dark Mode.
+  - `--color-secondary` chỉ dùng cho cặp màu thương hiệu (logo, chữ `Web3`), gradient kép (`btn-primary`, `aura-glow`, `empty-state`) và các biến thể riêng `secondary`/`info` (nhất quán màu ở cả 2 chế độ).
 
 ### 2.2. Ánh xạ biến màu & Tokens trong Tailwind CSS v4 `@theme`
 
@@ -219,9 +219,9 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
 - **Single Avatar Motion**:
   - Motion Container: `group-hover/avatar:-translate-y-1.5 group-hover/avatar:scale-110 active:scale-95`
   - Đồng bộ status dot: `group-hover/avatar:scale-110` cùng easing spring.
-  - Bóng mờ: `group-hover/avatar:shadow-xl group-hover/avatar:shadow-purple-500/25`
+  - Bóng mờ: `group-hover/avatar:shadow-xl group-hover/avatar:shadow-primary/25`
 - **Avatar Group Items & `+N Counter` Motion**:
-  - Motion Container: `group-hover/stack-item:-translate-y-2 group-hover/stack-item:scale-110 group-hover/stack-item:shadow-xl group-hover/stack-item:shadow-purple-500/25 active:scale-95`
+  - Motion Container: `group-hover/stack-item:-translate-y-2 group-hover/stack-item:scale-110 group-hover/stack-item:shadow-xl group-hover/stack-item:shadow-primary/25 active:scale-95`
   - Đệm lề an toàn: `py-2 px-1` tránh bị cắt bóng ở viền ngoài.
 
 ### 5.3. Hệ Thống Phát Sáng Aura Glow & Gradient Conic
@@ -306,7 +306,7 @@ Tất cả các nút đều kế thừa `.btn` cơ sở với `select-none`, `cu
 | Class Nút | Mục đích & Đặc điểm Visual |
 | :--- | :--- |
 | `.btn-primary` | Nút hành động chính: gradient từ `--color-primary` sang `--color-secondary`, text trắng, `shadow-md shadow-primary/15 hover:shadow-primary/25`. |
-| `.btn-secondary` | Nút phụ trợ thương hiệu: nền mờ `bg-primary/[0.08]` (dark: `bg-secondary/[0.12]`), viền `border-primary/[0.20]`, chữ màu thương hiệu. |
+| `.btn-secondary` | Nút phụ trợ thương hiệu: nền mờ `bg-primary/[0.08]` (dark: `bg-primary/[0.15]`), viền `border-primary/[0.20]` (dark: `border-primary/[0.35]`), chữ màu thương hiệu `text-primary` đồng bộ cả Light/Dark. |
 | `.btn-danger` | Nút nguy hiểm / Xóa: `bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/15`. |
 | `.btn-danger-light` | Nút cảnh báo nhẹ: `bg-rose-500/[0.08] border border-rose-500/20 text-rose-600 dark:text-rose-300 shadow-xs`. |
 | `.btn-cancel` | Nút hủy / Đóng: `bg-slate-200/90 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/50 dark:border-slate-800/50 shadow-xs`. |
@@ -434,10 +434,10 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
     - **Light Mode**: Nền trắng tinh `bg-white`, viền `border border-slate-200/40`, đổ bóng nhẹ `shadow-sm`.
     - **Dark Mode**: Nền `dark:bg-slate-800`, viền sáng nhẹ `dark:border-slate-700/50`, đổ bóng tối `dark:shadow-slate-950/40`. Nổi gồ lên như phím bấm vật lý 3D cao cấp.
 - **Trạng thái Tab Items**:
-  - Tab đang kích hoạt (Active): Chữ đậm `font-black`, màu thương hiệu nổi bật (`text-[var(--color-primary)] dark:text-[var(--color-secondary)]`).
+  - Tab đang kích hoạt (Active): Chữ đậm `font-black`, màu thương hiệu nổi bật (`text-[var(--color-primary)]`) đồng bộ ở cả Light/Dark Mode.
   - Tab chưa kích hoạt: Chữ màu trung tính `text-slate-500 hover:text-slate-800 dark:hover:text-slate-200`.
   - Badge:
-    - Active: `bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:bg-[var(--color-secondary)]/15 dark:text-[var(--color-secondary)]`.
+    - Active: `bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:bg-[var(--color-primary)]/20`.
     - Inactive: `bg-slate-200/50 dark:bg-slate-800 text-slate-400 dark:text-slate-500`.
 - **Hệ Thống Kích Cỡ Đa Dạng (`size: 'sm' | 'md' | 'lg'`, mặc định `md`)**:
   - Hỗ trợ tham số `@Input() size: 'sm' | 'md' | 'lg' = 'md'`:
