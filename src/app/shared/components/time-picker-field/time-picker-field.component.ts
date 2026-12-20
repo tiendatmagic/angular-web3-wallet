@@ -52,6 +52,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
   host: {
     class: 'block',
     '(document:click)': 'onDocumentClick($event)',
+    '(document:keydown.escape)': 'onEscape($event)',
   },
 })
 export class TimePickerFieldComponent implements OnDestroy {
@@ -387,6 +388,12 @@ export class TimePickerFieldComponent implements OnDestroy {
     event.stopPropagation();
     this.commitDraftIfNeeded('hour');
     this.commitDraftIfNeeded('minute');
+    this.close();
+  }
+
+  public onEscape(event: Event): void {
+    if (event.defaultPrevented || !this.isOpen()) return;
+    event.preventDefault();
     this.close();
   }
 

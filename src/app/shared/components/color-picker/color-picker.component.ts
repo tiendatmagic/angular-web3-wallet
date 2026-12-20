@@ -21,6 +21,7 @@ import { IconComponent } from '../icon/icon.component';
 import { FORM_FIELD_CONTEXT } from '../form-field/form-field.component';
 import { ToastService } from '@core/services/toast.service';
 import { TranslationService } from '@core/services/translation.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 export interface HsvColor {
   h: number; // 0..360
@@ -114,7 +115,7 @@ let nextColorPickerId = 0;
   selector: 'app-color-picker',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, PopoverComponent, IconComponent],
+  imports: [CommonModule, PopoverComponent, IconComponent, TranslatePipe],
   templateUrl: './color-picker.component.html',
   host: {
     class: 'block',

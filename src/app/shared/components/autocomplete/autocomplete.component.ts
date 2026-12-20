@@ -27,6 +27,7 @@ import { BadgeComponent } from '../badge/badge.component';
 import { FORM_FIELD_CONTEXT } from '../form-field/form-field.component';
 import { DropdownService } from '@core/services/dropdown.service';
 import { TranslationService } from '@core/services/translation.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 export interface AutocompleteOption {
   readonly value: string | number;
@@ -44,7 +45,7 @@ let nextAutocompleteId = 0;
   selector: 'app-autocomplete',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, BadgeComponent],
+  imports: [CommonModule, IconComponent, BadgeComponent, TranslatePipe],
   templateUrl: './autocomplete.component.html',
   host: {
     class: 'block w-full',

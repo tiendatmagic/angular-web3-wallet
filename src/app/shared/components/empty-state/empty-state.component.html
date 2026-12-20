@@ -52,13 +52,13 @@
     <ng-content></ng-content>
 
     @if (secondaryActionText) {
-      <button app-button variant="cancel" [size]="size" (click)="secondaryAction.emit()">
+      <button type="button" app-button variant="cancel" [size]="size" (click)="secondaryAction.emit()">
         {{ secondaryActionText }}
       </button>
     }
 
     @if (actionText) {
-      <button app-button variant="primary" [size]="size" (click)="action.emit()">
+      <button type="button" app-button variant="primary" [size]="size" (click)="action.emit()">
         {{ actionText }}
       </button>
     }

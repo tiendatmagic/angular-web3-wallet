@@ -20,7 +20,22 @@ describe('CustomDateTimeRangeComponent', () => {
     expect(component).toBeTruthy();
     expect(component.isOpen()).toBe(false);
     expect(component.value()).toEqual({ startDate: '', endDate: '' });
+    expect(component.showPresets).toBe(false);
     expect(component.resolvedPlacement).toBe('bottom');
+  });
+
+  it('should hide presets by default and render them when showPresets is true', () => {
+    component.toggleOpen();
+    fixture.detectChanges();
+
+    const defaultPopover = fixture.nativeElement.querySelector('.date-time-range-popover');
+    expect(defaultPopover.textContent).not.toContain(component.presets[0].label);
+
+    fixture.componentRef.setInput('showPresets', true);
+    fixture.detectChanges();
+
+    const presetPopover = fixture.nativeElement.querySelector('.date-time-range-popover');
+    expect(presetPopover.textContent).toContain(component.presets[0].label);
   });
 
   it('should toggle popover open and close', () => {

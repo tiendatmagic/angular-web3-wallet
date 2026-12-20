@@ -15,15 +15,17 @@
       <div class="space-y-4">
         <div class="form-field">
           <label>{{ 'cards.slider.gas_priority' | translate }}</label>
-          <app-custom-slider
-            [min]="0"
-            [max]="10"
-            [step]="1"
-            [marks]="true"
-            color="primary"
-            [ngModel]="demoSliderVal1()"
-            (ngModelChange)="demoSliderVal1.set($event)"
-          ></app-custom-slider>
+          <div class="lg:min-h-[54px] lg:flex lg:flex-col lg:justify-end">
+            <app-custom-slider
+              [min]="0"
+              [max]="10"
+              [step]="1"
+              [marks]="true"
+              color="primary"
+              [ngModel]="demoSliderVal1()"
+              (ngModelChange)="demoSliderVal1.set($event)"
+            ></app-custom-slider>
+          </div>
         </div>
         <div
           class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"

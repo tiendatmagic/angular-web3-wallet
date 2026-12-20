@@ -2,6 +2,9 @@
   <div
     class="fixed inset-0 z-[70] flex items-center justify-center p-4"
     [class.pointer-events-none]="isClosingSignal()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title || null"
   >
     <div
       (click)="onClose()"
@@ -28,6 +31,7 @@
           type="button"
           (click)="onClose()"
           class="btn-close"
+          [attr.aria-label]="'common.close' | translate"
         >
           <app-icon
             name="close"

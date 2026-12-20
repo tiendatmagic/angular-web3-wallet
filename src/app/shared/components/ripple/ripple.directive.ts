@@ -1,4 +1,4 @@
-import { Directive, Input, ElementRef, HostListener, Renderer2, NgZone } from '@angular/core';
+import { Directive, Input, ElementRef, HostListener, Renderer2, RendererStyleFlags2, NgZone } from '@angular/core';
 
 @Directive({
   selector: '[appRipple]',
@@ -62,10 +62,14 @@ export class RippleDirective {
       x = rect.width / 2;
       y = rect.height / 2;
     } else {
-      const clientX = event instanceof MouseEvent ? event.clientX : event.touches[0].clientX;
-      const clientY = event instanceof MouseEvent ? event.clientY : event.touches[0].clientY;
-      x = clientX - rect.left;
-      y = clientY - rect.top;
+      if (event instanceof MouseEvent) {
+        x = event.clientX - rect.left;
+        y = event.clientY - rect.top;
+      } else {
+        if (!event.touches || event.touches.length === 0) return;
+        x = event.touches[0].clientX - rect.left;
+        y = event.touches[0].clientY - rect.top;
+      }
     }
 
     if (this.radius > 0) {
@@ -96,9 +100,9 @@ export class RippleDirective {
       finalOpacity = 0.25;
     }
 
-    this.renderer.setStyle(ripple, '--ripple-opacity', finalOpacity.toString());
+    this.renderer.setStyle(ripple, '--ripple-opacity', finalOpacity.toString(), RendererStyleFlags2.DashCase);
     this.renderer.setStyle(ripple, 'opacity', finalOpacity.toString());
-    this.renderer.setStyle(ripple, '--ripple-duration', `${this.duration}ms`);
+    this.renderer.setStyle(ripple, '--ripple-duration', `${this.duration}ms`, RendererStyleFlags2.DashCase);
     this.renderer.setStyle(ripple, 'animation-duration', `${this.duration}ms, ${this.duration}ms`);
 
     this.renderer.appendChild(container, ripple);

@@ -32,7 +32,7 @@ import { getContainingBlockOffset } from '@core/utils/dom.utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'block',
-    '(document:keydown.escape)': 'onEscape()'
+    '(document:keydown.escape)': 'onEscape($event)'
   },
 })
 export class AccountDropdownComponent implements OnDestroy {
@@ -158,7 +158,7 @@ export class AccountDropdownComponent implements OnDestroy {
         maxHeight: `${Math.max(160, spaceBelow)}px`,
         transform: 'none',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     } else {
       this.dropdownStyle = {
@@ -170,7 +170,7 @@ export class AccountDropdownComponent implements OnDestroy {
         maxHeight: `${Math.max(160, spaceAbove)}px`,
         transform: 'translateY(-100%)',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     }
   }
@@ -237,8 +237,9 @@ export class AccountDropdownComponent implements OnDestroy {
     }
   }
 
-  public onEscape(): void {
+  public onEscape(event?: Event): void {
     if (this.isOpen()) {
+      event?.preventDefault();
       this.isOpen.set(false);
       this.dropdownService.close(this.instanceId);
       this.detachListeners();

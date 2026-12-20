@@ -42,7 +42,7 @@ export class FormInputsPageComponent {
   public demoProfileBirthday = signal('');
   public demoProfileGender = signal('male');
   public demoProfileWallet = signal('');
-  public demoDatePickerShowPresets = signal(true);
+  public demoDatePickerShowPresets = signal(false);
 
   public loginEmail = signal('');
   public loginPassword = signal('');

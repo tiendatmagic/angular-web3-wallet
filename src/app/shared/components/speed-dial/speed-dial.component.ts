@@ -35,7 +35,7 @@ const MAX_STAGGER_STEPS = 6;
   host: {
     class: 'inline-block align-middle',
     '(document:click)': 'onDocumentClick($event)',
-    '(document:keydown.escape)': 'onEscape()',
+    '(document:keydown.escape)': 'onEscape($event)',
   },
 })
 export class SpeedDialComponent {
@@ -194,7 +194,15 @@ export class SpeedDialComponent {
     }
   }
 
-  public onEscape(): void {
+  public onEscape(event?: Event): void {
+    if (!this.isOpen() || event?.defaultPrevented) return;
+    if (
+      typeof document !== 'undefined' &&
+      document.querySelector('.z-\\[70\\][aria-modal="true"], .drawer-backdrop[aria-modal="true"]')
+    ) {
+      return;
+    }
+    event?.preventDefault();
     this.close();
   }
 }

@@ -81,6 +81,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     months_6: '6 months',
     year_1: '1 year',
     time_config: 'TIME CONFIG',
+    select_time: 'Select time',
     start_time: 'Start time',
     end_time: 'End time',
     hour: 'Hour',
@@ -117,7 +118,9 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
   pagination_ui: {
     showing: 'Showing',
     of: 'of',
-    records: 'records'
+    records: 'records',
+    prev_aria: 'Previous page',
+    next_aria: 'Next page'
   },
   wallet: {
     dashboard_title: 'Web3 Wallet Dashboard',
@@ -246,8 +249,10 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
       gas_priority: 'Gas Priority (Primary / Marks)',
       token_amount: 'Token Transfer Volume (Neutral / No Marks)',
       range_title: 'Range Slider (Dual Thumbs)',
-      price_range: 'Price Filter Range (Secondary / Value Label)',
-      fee_range: 'Gwei Fee Range (Primary / Marks / Min gap = 10)'
+      price_range: 'Price Filter Range (Secondary / Tooltip)',
+      fee_range: 'Gwei Fee Range (Primary / Marks / Min gap = 10)',
+      range_start_aria: 'Range start',
+      range_end_aria: 'Range end'
     },
     modal_demo: {
       title: 'Dynamic Modal System & Delete Confirmation',
@@ -750,7 +755,9 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
       inline_desc: 'Ideal for settings Drawers, editors, or branding configuration panels.',
       preview_label: 'Live Preview',
       popover_title: 'Compact Popover Mode',
-      popover_desc: 'Reuses app-popover (glass-popover portal) to stay compact inside forms.'
+      popover_desc: 'Reuses app-popover (glass-popover portal) to stay compact inside forms.',
+      copy_hex_aria: 'Copy HEX',
+      select_color_aria: 'Select color'
     },
     button_group: {
       title: 'Button Group & Split Button',
@@ -1365,6 +1372,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     apply: 'Apply',
     menu: 'Menu',
     show_password: 'Show password',
-    hide_password: 'Hide password'
+    hide_password: 'Hide password',
+    clear: 'Clear'
   }
 };

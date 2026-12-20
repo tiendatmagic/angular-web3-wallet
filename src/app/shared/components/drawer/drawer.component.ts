@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
+import { DropdownService } from '@core/services/dropdown.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
@@ -20,10 +21,14 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, IconComponent, TranslatePipe],
   templateUrl: './drawer.component.html',
-  host: { class: 'block' },
+  host: {
+    class: 'block',
+    '(document:keydown.escape)': 'onEscape($event)',
+  },
 })
 export class DrawerComponent implements OnChanges, OnDestroy {
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly dropdownService = inject(DropdownService);
   private closeTimer?: ReturnType<typeof setTimeout>;
 
   @Input() isOpen: boolean = false;
@@ -93,6 +98,17 @@ export class DrawerComponent implements OnChanges, OnDestroy {
             : 'w-full sm:w-[450px]';
 
     return `h-full ${border} ${sizeClass} ${anim}`;
+  }
+
+  onEscape(event: Event): void {
+    if (event.defaultPrevented || !this.isRendered || this.isClosing) return;
+    if (this.dropdownService.activeDropdownId()) return;
+    if (typeof document !== 'undefined') {
+      if (document.querySelector('.time-picker-popover')) return;
+      if (document.querySelector('.z-\\[70\\][aria-modal="true"]')) return;
+    }
+    event.preventDefault();
+    this.closeDrawer();
   }
 
   closeDrawer(): void {

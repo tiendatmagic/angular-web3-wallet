@@ -31,7 +31,7 @@ import { getContainingBlockOffset } from '@core/utils/dom.utils';
     '[class.w-full]': 'variant === "full"',
     '[class.block]': 'variant === "full"',
     '[class.inline-block]': 'variant === "compact"',
-    '(document:keydown.escape)': 'onEscape()'
+    '(document:keydown.escape)': 'onEscape($event)'
   },
 })
 export class LanguageSelectorComponent implements OnDestroy {
@@ -162,7 +162,7 @@ export class LanguageSelectorComponent implements OnDestroy {
         maxHeight: `${Math.max(120, spaceBelow)}px`,
         transform: 'none',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     } else {
       this.dropdownStyle = {
@@ -174,7 +174,7 @@ export class LanguageSelectorComponent implements OnDestroy {
         maxHeight: `${Math.max(120, spaceAbove)}px`,
         transform: 'translateY(-100%)',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     }
   }
@@ -202,8 +202,9 @@ export class LanguageSelectorComponent implements OnDestroy {
     }
   }
 
-  public onEscape(): void {
+  public onEscape(event?: Event): void {
     if (this.isOpen()) {
+      event?.preventDefault();
       this.isOpen.set(false);
       this.dropdownService.close(this.instanceId);
       this.detachListeners();

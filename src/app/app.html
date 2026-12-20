@@ -1,13 +1,10 @@
-<app-sidebar [enableMenuAnimation]="false"></app-sidebar>
+<div class="flex min-h-screen w-full max-w-full overflow-x-clip">
+  <app-sidebar [enableMenuAnimation]="false"></app-sidebar>
 
-<app-header></app-header>
-
-<div
-  class="min-h-screen transition-[padding] duration-300 ease-in-out overflow-x-hidden max-w-full"
-  [class.md:pl-72]="!stateService.isSidebarCollapsed()"
-  [class.md:pl-20]="stateService.isSidebarCollapsed()"
->
-  <router-outlet></router-outlet>
+  <div class="flex flex-col flex-1 min-w-0 min-h-screen">
+    <app-header></app-header>
+    <router-outlet></router-outlet>
+  </div>
 </div>
 
 <app-toast></app-toast>

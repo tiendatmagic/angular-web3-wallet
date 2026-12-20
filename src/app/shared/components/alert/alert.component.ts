@@ -36,6 +36,10 @@ export class AlertComponent {
     });
   }
 
+  get isCircledIcon(): boolean {
+    return !this.iconName && (this.type === 'error' || this.type === 'success');
+  }
+
   get defaultIcon(): string {
     if (this.iconName) return this.iconName;
     switch (this.type) {

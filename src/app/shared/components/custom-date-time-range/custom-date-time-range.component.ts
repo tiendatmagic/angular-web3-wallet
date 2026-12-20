@@ -38,7 +38,7 @@ export interface DateTimeRangeValue {
   host: {
     'class': 'block',
     '(document:click)': 'onClickOutside($event)',
-    '(document:keydown.escape)': 'onEscape()'
+    '(document:keydown.escape)': 'onEscape($event)'
   },
   imports: [CommonModule, FormsModule, IconComponent, TimePickerFieldComponent, TranslatePipe],
   templateUrl: './custom-date-time-range.component.html',
@@ -63,7 +63,7 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
   @Input() placeholder: string = '';
   @Input() disabled: boolean = false;
   @Input() showTime: boolean = false;
-  @Input() showPresets: boolean = true;
+  @Input() showPresets: boolean = false;
   @Input() minDate: string = '';
   @Input() maxDate: string = '';
   @Input() placement: 'auto' | 'top' | 'bottom' = 'auto';
@@ -234,8 +234,9 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
     }
   }
 
-  public onEscape(): void {
+  public onEscape(event?: Event): void {
     if (!this.isOpen()) return;
+    event?.preventDefault();
     if (this.timePickers?.some(tp => tp.isOpen())) {
       this.closeAllTimeDropdowns();
       return;
@@ -369,7 +370,7 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
         maxHeight: `${Math.max(220, spaceBelow)}px`,
         transform: 'none',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     } else {
       this.popoverStyle = {
@@ -381,7 +382,7 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
         maxHeight: `${Math.max(220, spaceAbove)}px`,
         transform: 'translateY(-100%)',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     }
   }

@@ -24,6 +24,7 @@ import { BadgeComponent } from '../badge/badge.component';
 import { EmptyStateComponent } from '../empty-state/empty-state.component';
 import { CommandPaletteService } from './command-palette.service';
 import { TranslationService } from '@core/services/translation.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 export interface CommandItem {
   readonly id: string;
@@ -49,7 +50,7 @@ const PALETTE_EXIT_DURATION_MS = 150;
   selector: 'app-command-palette',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, KbdComponent, BadgeComponent, EmptyStateComponent],
+  imports: [CommonModule, IconComponent, KbdComponent, BadgeComponent, EmptyStateComponent, TranslatePipe],
   templateUrl: './command-palette.component.html',
   host: {
     class: 'block',

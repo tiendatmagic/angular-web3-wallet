@@ -1,20 +1,25 @@
 <div
   (click)="!isExpanded() && toggleExpand($event)"
-  class="relative overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl text-slate-900 dark:text-slate-100 shadow-lg hover:shadow-xl transition-[width,height,border-radius,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] select-none max-w-full mx-auto will-change-[width,height,border-radius]"
+  (keydown)="onCardKeydown($event)"
+  [attr.role]="!isExpanded() ? 'button' : null"
+  [attr.tabindex]="!isExpanded() ? 0 : null"
+  [attr.aria-expanded]="isExpanded()"
+  class="relative overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-lg hover:shadow-xl transition-[width,height,border-radius,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] select-none max-w-full mx-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40"
   [ngClass]="{ 'cursor-pointer hover:border-primary/40 dark:hover:border-primary/40 hover:shadow-primary/10': !isExpanded() }"
   [style.width.px]="isExpanded() ? currentWidth() : collapsedWidth()"
   [style.height.px]="isExpanded() ? expandedHeight() : 58"
   [style.borderRadius.px]="isExpanded() ? 15 : 999"
 >
   <div
-    class="absolute inset-0 flex items-center justify-between px-2.5 sm:px-3 transition-[opacity,transform,scale] duration-200 pointer-events-none"
+    [attr.inert]="isExpanded() ? '' : null"
+    class="absolute inset-0 flex items-center justify-between px-2.5 sm:px-3 transition-[opacity,transform,scale] pointer-events-none"
     [ngClass]="isExpanded() ? 'opacity-0 scale-90 pointer-events-none duration-100' : 'opacity-100 scale-100 delay-150 duration-200'"
   >
     <div class="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white shadow-md shadow-primary/30 shrink-0">
       <div class="flex items-center justify-center gap-0.5">
-        <span class="w-[2.5px] sm:w-[3px] rounded-full bg-white animate-wave-1"></span>
-        <span class="w-[2.5px] sm:w-[3px] rounded-full bg-white animate-wave-2"></span>
-        <span class="w-[2.5px] sm:w-[3px] rounded-full bg-white animate-wave-3"></span>
+        <span class="w-[2.5px] sm:w-[3px] h-3.5 origin-center transform-gpu rounded-full bg-white animate-wave-1"></span>
+        <span class="w-[2.5px] sm:w-[3px] h-3.5 origin-center transform-gpu rounded-full bg-white animate-wave-2"></span>
+        <span class="w-[2.5px] sm:w-[3px] h-3.5 origin-center transform-gpu rounded-full bg-white animate-wave-3"></span>
       </div>
       <span class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5 sm:h-3 sm:w-3 z-20">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-primary)] opacity-75"></span>
@@ -25,8 +30,8 @@
     @if (participants.length > 3) {
       <div
         class="font-extrabold text-[11px] sm:text-xs text-primary bg-primary/10 rounded-full flex items-center justify-center ring-2 ring-white dark:ring-slate-900 border border-primary/20 shadow-xs ml-auto mr-6 sm:mr-7 shrink-0"
-        [style.width.px]="AVATAR_SIZE_COLLAPSED"
-        [style.height.px]="AVATAR_SIZE_COLLAPSED"
+        [style.width.px]="collapsedAvatarSize()"
+        [style.height.px]="collapsedAvatarSize()"
       >
         +{{ participants.length - 3 }}
       </div>
@@ -38,8 +43,9 @@
   </div>
 
   <div
-    class="absolute inset-x-0 top-0 px-3 sm:px-4 pt-3 pb-2 transition-[opacity,transform,translate] duration-200 z-20"
-    [ngClass]="isExpanded() ? 'opacity-100 translate-y-0 delay-100' : 'opacity-0 -translate-y-3 pointer-events-none duration-100'"
+    [attr.inert]="!isExpanded() ? '' : null"
+    class="absolute inset-x-0 top-0 px-3 sm:px-4 pt-3 pb-2 transition-[opacity,transform,translate] z-20"
+    [ngClass]="isExpanded() ? 'opacity-100 translate-y-0 delay-100 duration-200' : 'opacity-0 -translate-y-3 pointer-events-none duration-100'"
   >
     <div class="flex items-center justify-between">
       <div class="w-7 shrink-0"></div>
@@ -61,6 +67,7 @@
         type="button"
         (click)="closeExpand($event)"
         class="btn-close-sm !rounded-full shrink-0"
+        [attr.aria-label]="'common.close' | translate"
       >
         <app-icon name="close" class="h-3.5 w-3.5 flex items-center justify-center"></app-icon>
       </button>
@@ -71,45 +78,45 @@
   @for (p of participants; track p.id; let idx = $index) {
     @let pos = avatarPositions()[idx];
     <div
-      class="absolute transition-[left,top,width,height,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
-      [style.left.px]="pos.x"
-      [style.top.px]="pos.y"
+      class="absolute left-0 top-0 transform-gpu transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform"
       [style.width.px]="pos.size"
-      [style.height.px]="isExpanded() ? pos.size + 24 : pos.size"
+      [style.height.px]="pos.size"
+      [style.transform]="'translate3d(' + pos.x + 'px, ' + pos.y + 'px, 0)'"
       [style.opacity]="pos.opacity"
       [style.zIndex]="pos.zIndex"
       [style.transitionDelay.ms]="pos.delay"
     >
-      <div class="relative flex flex-col items-center">
-        <div class="relative" [style.width.px]="pos.size" [style.height.px]="pos.size">
-          <img
-            [src]="p.avatar"
-            [alt]="p.name"
-            class="rounded-full object-cover ring-2 ring-white dark:ring-slate-900 shadow-sm transition-[width,height,box-shadow] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
-            [style.width.px]="pos.size"
-            [style.height.px]="pos.size"
-          />
+      <div
+        class="relative origin-top-left transform-gpu transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+        [style.width.px]="AVATAR_SIZE_EXPANDED"
+        [style.height.px]="AVATAR_SIZE_EXPANDED"
+        [style.transform]="'scale(' + pos.scale + ')'"
+      >
+        <img
+          [src]="p.avatar"
+          [alt]="p.name"
+          class="w-full h-full rounded-full object-cover ring-2 ring-white dark:ring-slate-900 shadow-sm"
+        />
 
-          <div
-            class="absolute -inset-1 rounded-full border-2 border-primary shadow-[0_0_10px_var(--color-primary)] transition-opacity duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] animate-pulse"
-            [ngClass]="isExpanded() && p.isSpeaking ? 'opacity-100' : 'opacity-0'"
-          ></div>
-        </div>
-
-        <span
-          class="absolute whitespace-nowrap text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 transition-[opacity,top] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]"
-          [ngClass]="isExpanded() ? 'opacity-100 delay-150' : 'opacity-0 duration-75 pointer-events-none'"
-          [style.top.px]="pos.size + 4"
-        >
-          {{ p.name }}
-        </span>
+        <div
+          class="absolute -inset-1 rounded-full border-2 border-primary shadow-[0_0_10px_var(--color-primary)] transition-opacity duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] animate-pulse"
+          [ngClass]="isExpanded() && p.isSpeaking ? 'opacity-100' : 'opacity-0'"
+        ></div>
       </div>
+
+      <span
+        class="absolute top-full mt-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 transition-opacity ease-[cubic-bezier(0.32,0.72,0,1)]"
+        [ngClass]="isExpanded() ? 'opacity-100 delay-150 duration-200' : 'opacity-0 duration-75 pointer-events-none'"
+      >
+        {{ p.name }}
+      </span>
     </div>
   }
 
   <div
-    class="absolute inset-x-3 sm:inset-x-4 bottom-3 sm:bottom-4 flex flex-col items-center gap-2 transition-[opacity,transform,translate] duration-200 z-20"
-    [ngClass]="isExpanded() ? 'opacity-100 translate-y-0 delay-150' : 'opacity-0 translate-y-3 pointer-events-none duration-100'"
+    [attr.inert]="!isExpanded() ? '' : null"
+    class="absolute inset-x-3 sm:inset-x-4 bottom-3 sm:bottom-4 flex flex-col items-center gap-2 transition-[opacity,transform,translate] z-20"
+    [ngClass]="isExpanded() ? 'opacity-100 translate-y-0 delay-150 duration-200' : 'opacity-0 translate-y-3 pointer-events-none duration-100'"
   >
     <button
       type="button"

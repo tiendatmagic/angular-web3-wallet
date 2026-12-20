@@ -72,4 +72,134 @@ describe('CustomSliderComponent', () => {
     expect(component.filledLeftPercentage()).toBe(30);
     expect(component.filledWidthPercentage()).toBe(50);
   });
+
+  it('keeps native input DOM value synced when clamped at minGap boundary', () => {
+    fixture.componentRef.setInput('range', true);
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 100);
+    fixture.componentRef.setInput('step', 10);
+    fixture.componentRef.setInput('minGap', 10);
+    fixture.componentRef.setInput('rangeValue', [50, 60]);
+    fixture.detectChanges();
+
+    const inputs = fixture.nativeElement.querySelectorAll('input[type="range"]') as NodeListOf<HTMLInputElement>;
+    inputs[0].value = '80';
+    inputs[0].dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(component.rangeStart()).toBe(50);
+    expect(inputs[0].value).toBe('50');
+
+    inputs[1].value = '30';
+    inputs[1].dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(component.rangeEnd()).toBe(60);
+    expect(inputs[1].value).toBe('60');
+  });
+
+  it('enforces minGap aligned to step when normalizing range values', () => {
+    fixture.componentRef.setInput('range', true);
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 100);
+    fixture.componentRef.setInput('step', 10);
+    fixture.componentRef.setInput('minGap', 15);
+    fixture.componentRef.setInput('rangeValue', [40, 50]);
+    fixture.detectChanges();
+
+    expect(component.rangeStart()).toBe(40);
+    expect(component.rangeEnd()).toBe(60);
+  });
+
+  it('applies pending range array written before range input is enabled', () => {
+    component.writeValue([25, 75]);
+    fixture.componentRef.setInput('range', true);
+    fixture.detectChanges();
+
+    expect(component.rangeStart()).toBe(25);
+    expect(component.rangeEnd()).toBe(75);
+  });
+
+  it('picks closest thumb using inner track bounds and drags smoothly', () => {
+    fixture.componentRef.setInput('range', true);
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 100);
+    fixture.componentRef.setInput('step', 5);
+    fixture.componentRef.setInput('rangeValue', [20, 80]);
+    fixture.detectChanges();
+
+    const trackEl = component.trackBar!.nativeElement;
+    vi.spyOn(trackEl, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      width: 200,
+      top: 0,
+      bottom: 6,
+      right: 300,
+      height: 6,
+      x: 100,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    const container = fixture.nativeElement.firstElementChild as HTMLElement;
+    container.dispatchEvent(new PointerEvent('pointerdown', { clientX: 150, button: 0, pointerId: 1 }));
+    fixture.detectChanges();
+
+    expect(component.activeThumb()).toBe('start');
+    expect(component.rangeStart()).toBe(25);
+    expect(component.isDragging()).toBe(true);
+
+    window.dispatchEvent(new PointerEvent('pointermove', { clientX: 170, pointerId: 1 }));
+    fixture.detectChanges();
+
+    expect(component.rangeStart()).toBe(35);
+
+    window.dispatchEvent(new PointerEvent('pointerup', { pointerId: 1 }));
+    fixture.detectChanges();
+
+    expect(component.isDragging()).toBe(false);
+  });
+
+  it('computes decimal step marks accurately including final mark', () => {
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 1);
+    fixture.componentRef.setInput('step', 0.1);
+    fixture.componentRef.setInput('marks', true);
+    fixture.componentRef.setInput('value', 0.3);
+    fixture.detectChanges();
+
+    const marks = component.markPositions();
+    expect(marks.length).toBe(11);
+    expect(marks[10]).toBe(100);
+    expect(component.isMarkActive(marks[3])).toBe(true);
+    expect(component.isMarkActive(marks[4])).toBe(false);
+  });
+
+  it('merges range tooltips when thumbs are close and separates when apart', () => {
+    fixture.componentRef.setInput('range', true);
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 100);
+    fixture.componentRef.setInput('showValueLabel', true);
+    fixture.componentRef.setInput('rangeValue', [50, 55]);
+    fixture.detectChanges();
+
+    expect(component.shouldMergeTooltips()).toBe(true);
+    expect(component.mergedTooltipText()).toBe('50 – 55');
+
+    fixture.componentRef.setInput('rangeValue', [50, 50]);
+    fixture.detectChanges();
+    expect(component.mergedTooltipText()).toBe('50');
+
+    fixture.componentRef.setInput('rangeValue', [20, 60]);
+    fixture.detectChanges();
+    expect(component.shouldMergeTooltips()).toBe(false);
+  });
+
+  it('uses high-contrast active mark classes compatible with dark mode', () => {
+    fixture.componentRef.setInput('color', 'primary');
+    expect(component.activeMarkClass).not.toContain('var(--color-primary)');
+
+    fixture.componentRef.setInput('color', 'secondary');
+    expect(component.activeMarkClass).not.toContain('var(--color-secondary)');
+  });
 });

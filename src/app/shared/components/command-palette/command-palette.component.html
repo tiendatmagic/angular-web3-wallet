@@ -14,7 +14,7 @@
     ></div>
 
     <div
-      class="relative z-10 w-full max-w-xl glass-popover rounded-[15px] border border-slate-200/80 dark:border-slate-800/80 overflow-hidden flex flex-col max-h-[70vh]"
+      class="relative z-10 w-full max-w-xl glass-dialog rounded-[15px] border border-slate-200/50 dark:border-slate-800/50 overflow-hidden flex flex-col max-h-[70vh]"
       [class.animate-modal-in]="!isClosing()"
       [class.animate-modal-out]="isClosing()"
       (click)="$event.stopPropagation()"
@@ -36,7 +36,7 @@
             type="button"
             class="btn-close-sm shrink-0"
             (click)="clearQuery()"
-            aria-label="Clear search"
+            [attr.aria-label]="'showcase.clear_search' | translate"
           >
             <app-icon name="close" class="w-3.5 h-3.5" strokeWidth="2.5" />
           </button>

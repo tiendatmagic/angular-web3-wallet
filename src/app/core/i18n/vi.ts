@@ -81,6 +81,7 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
     months_6: '6 tháng',
     year_1: '1 năm',
     time_config: 'CẤU HÌNH THỜI GIAN',
+    select_time: 'Chọn giờ',
     start_time: 'Thời gian bắt đầu',
     end_time: 'Thời gian kết thúc',
     hour: 'Giờ',
@@ -117,7 +118,9 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
   pagination_ui: {
     showing: 'Hiển thị',
     of: 'trên tổng số',
-    records: 'bản ghi'
+    records: 'bản ghi',
+    prev_aria: 'Trang trước',
+    next_aria: 'Trang sau'
   },
   wallet: {
     dashboard_title: 'Bảng Điều Khiển Ví Web3',
@@ -247,7 +250,9 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
       token_amount: 'Khối lượng Token gửi (Neutral / No Marks)',
       range_title: 'Range Slider (2 đầu kéo)',
       price_range: 'Khoảng giá lọc (Secondary / Tooltip)',
-      fee_range: 'Khoảng phí Gwei (Primary / Marks / Min gap = 10)'
+      fee_range: 'Khoảng phí Gwei (Primary / Marks / Min gap = 10)',
+      range_start_aria: 'Giá trị bắt đầu',
+      range_end_aria: 'Giá trị kết thúc'
     },
     modal_demo: {
       title: 'Hệ Thống Hộp Thoại Modal Động & Xác Nhận Xóa',
@@ -750,7 +755,9 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
       inline_desc: 'Phù hợp đặt trong Drawer cài đặt, trình thiết kế hoặc bảng cấu hình thương hiệu.',
       preview_label: 'Mẫu hiển thị tức thì',
       popover_title: 'Chế độ Popover gọn gàng',
-      popover_desc: 'Bọc trong app-popover (glass-popover portal) để tiết kiệm diện tích form.'
+      popover_desc: 'Bọc trong app-popover (glass-popover portal) để tiết kiệm diện tích form.',
+      copy_hex_aria: 'Sao chép mã HEX',
+      select_color_aria: 'Chọn màu'
     },
     button_group: {
       title: 'Button Group & Split Button',
@@ -1365,6 +1372,7 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
     apply: 'Áp dụng',
     menu: 'Menu',
     show_password: 'Hiện mật khẩu',
-    hide_password: 'Ẩn mật khẩu'
+    hide_password: 'Ẩn mật khẩu',
+    clear: 'Xóa'
   }
 };

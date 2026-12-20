@@ -2,8 +2,10 @@ import { Component, Input, Output, EventEmitter, Inject, Optional, OnInit, Destr
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { MODAL_DATA, ModalRef } from '@core/services/modal-ref';
 import { TranslationService } from '@core/services/translation.service';
+import { DropdownService } from '@core/services/dropdown.service';
 
 const CONFIRM_MODAL_EXIT_DURATION_MS = 150;
 
@@ -11,8 +13,11 @@ const CONFIRM_MODAL_EXIT_DURATION_MS = 150;
   selector: 'app-confirm-modal',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, ButtonComponent],
-  templateUrl: './confirm-modal.component.html'
+  imports: [CommonModule, IconComponent, ButtonComponent, TranslatePipe],
+  templateUrl: './confirm-modal.component.html',
+  host: {
+    '(document:keydown.escape)': 'onEscape($event)',
+  },
 })
 export class ConfirmModalComponent implements OnInit {
   @Input() set isOpen(val: boolean) {
@@ -52,6 +57,7 @@ export class ConfirmModalComponent implements OnInit {
   @Output() cancel = new EventEmitter<void>();
 
   private translationService = inject(TranslationService);
+  private readonly dropdownService = inject(DropdownService);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly isVisibleSignal = signal<boolean>(false);
@@ -89,6 +95,14 @@ export class ConfirmModalComponent implements OnInit {
       this.confirmButtonClass = this.modalData.confirmButtonClass || this.confirmButtonClass;
       this.isSubmitting = this.modalData.isSubmitting || this.isSubmitting;
     }
+  }
+
+  onEscape(event: Event): void {
+    if (event.defaultPrevented || this.isDynamic || !this.isVisibleSignal() || this.isClosingSignal() || this.isSubmitting) return;
+    if (this.dropdownService.activeDropdownId()) return;
+    if (typeof document !== 'undefined' && document.querySelector('.time-picker-popover')) return;
+    event.preventDefault();
+    this.onCancel();
   }
 
   onConfirm(): void {

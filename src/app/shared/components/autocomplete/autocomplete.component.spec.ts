@@ -84,7 +84,7 @@ describe('AutocompleteComponent', () => {
 
     expect(queries).toContain('eth');
 
-    const clearBtn = fixture.nativeElement.querySelector('button[aria-label="Clear"]') as HTMLButtonElement;
+    const clearBtn = fixture.nativeElement.querySelector('button.btn-close-sm') as HTMLButtonElement;
     clearBtn.click();
     fixture.detectChanges();
 

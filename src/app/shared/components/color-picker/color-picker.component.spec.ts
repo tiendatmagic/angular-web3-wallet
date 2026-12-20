@@ -30,7 +30,7 @@ describe('ColorPickerComponent', () => {
     component.valueChange.subscribe((hex) => (emitted = hex));
 
     const swatch = fixture.nativeElement.querySelector(
-      'button[aria-label="Select color #10b981"]'
+      'button[aria-label$="#10b981"]'
     ) as HTMLButtonElement;
     swatch.click();
     fixture.detectChanges();

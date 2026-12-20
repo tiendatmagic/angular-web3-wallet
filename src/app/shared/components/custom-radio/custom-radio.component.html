@@ -4,7 +4,7 @@
   [class.pointer-events-none]="disabled"
 >
   <div
-    class="relative shrink-0 w-5 h-5 rounded-full border-2 transition-[background-color,box-shadow] duration-200 grid place-items-center"
+    class="relative shrink-0 w-5 h-5 rounded-full border-2 transition-[background-color,box-shadow] duration-200 group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-[var(--color-primary)]/40 group-has-[:focus-visible]:ring-offset-1 dark:group-has-[:focus-visible]:ring-offset-slate-950 grid place-items-center"
     [ngClass]="
       checked()
         ? 'border-[var(--color-primary)] bg-white dark:bg-slate-900 shadow-sm shadow-[var(--color-primary)]/15'

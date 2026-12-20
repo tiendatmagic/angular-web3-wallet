@@ -20,6 +20,7 @@ import {
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { DropdownService } from '@core/services/dropdown.service';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right';
 export type PopoverTrigger = 'click' | 'hover';
@@ -31,12 +32,12 @@ const POPOVER_EXIT_DURATION_MS = 120;
   selector: 'app-popover',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent],
+  imports: [CommonModule, IconComponent, TranslatePipe],
   templateUrl: './popover.component.html',
   host: {
     class: 'inline-block align-middle',
     '(document:click)': 'onDocumentClick($event)',
-    '(document:keydown.escape)': 'onEscape()',
+    '(document:keydown.escape)': 'onEscape($event)',
   },
 })
 export class PopoverComponent implements OnDestroy {
@@ -183,8 +184,9 @@ export class PopoverComponent implements OnDestroy {
     this.closePopover(true);
   }
 
-  public onEscape(): void {
+  public onEscape(event?: Event): void {
     if (!this.isOpen()) return;
+    event?.preventDefault();
     this.closePopover(true);
   }
 

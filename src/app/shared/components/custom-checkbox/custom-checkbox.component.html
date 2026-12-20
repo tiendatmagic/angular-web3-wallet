@@ -6,7 +6,7 @@
   [class.pointer-events-none]="disabled"
 >
   <div
-    class="relative shrink-0 h-5 w-5 rounded-[6px] border-2 transform-gpu transition-[background-color,box-shadow,transform,scale] duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-active:scale-90 flex items-center justify-center"
+    class="relative shrink-0 h-5 w-5 rounded-[6px] border-2 transform-gpu transition-[background-color,box-shadow,transform,scale] duration-150 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-active:scale-90 group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-[var(--color-primary)]/40 group-has-[:focus-visible]:ring-offset-1 dark:group-has-[:focus-visible]:ring-offset-slate-950 flex items-center justify-center"
     [ngClass]="
       checked() || indeterminate
         ? 'border-[var(--color-primary)] bg-[var(--color-primary)] shadow-sm shadow-[var(--color-primary)]/15'

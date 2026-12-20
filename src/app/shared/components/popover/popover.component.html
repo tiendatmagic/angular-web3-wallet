@@ -61,7 +61,7 @@
             type="button"
             class="btn-close-sm shrink-0"
             (click)="closePopover(true)"
-            aria-label="Close"
+            [attr.aria-label]="'common.close' | translate"
           >
             <app-icon name="close" class="w-3.5 h-3.5" strokeWidth="2.5" />
           </button>

@@ -144,7 +144,12 @@
   }
 
   @if (globalError()) {
-    <app-alert type="error" [dismissible]="false">
+    <app-alert
+      type="error"
+      size="sm"
+      [dismissible]="true"
+      (close)="globalError.set(null)"
+    >
       {{ globalError() }}
     </app-alert>
   }
@@ -159,7 +164,7 @@
           <span
             class="text-[11px] text-slate-400 dark:text-slate-500 font-mono"
           >
-            â€¢ {{ formatFileSize(totalSizeBytes()) }}
+            • {{ formatFileSize(totalSizeBytes()) }}
           </span>
         </div>
 
@@ -268,6 +273,7 @@
                   type="button"
                   class="w-8 h-8 flex items-center justify-center rounded-[8px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-[background-color] duration-150 shrink-0 cursor-pointer"
                   [appTooltip]="'file_upload_ui.preview' | translate"
+                  [attr.aria-label]="'file_upload_ui.preview' | translate"
                   (click)="openPreview(file, $event)"
                 >
                   <app-icon name="eye" class="w-4 h-4"></app-icon>
@@ -279,6 +285,7 @@
                   type="button"
                   class="w-8 h-8 flex items-center justify-center rounded-[8px] text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-[background-color] duration-150 shrink-0 cursor-pointer"
                   [appTooltip]="'file_upload_ui.retry' | translate"
+                  [attr.aria-label]="'file_upload_ui.retry' | translate"
                   (click)="retryUpload(file)"
                   [disabled]="disabled"
                 >
@@ -290,6 +297,7 @@
                 type="button"
                 class="btn-close-sm hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40"
                 [appTooltip]="'file_upload_ui.remove' | translate"
+                [attr.aria-label]="'file_upload_ui.remove' | translate"
                 (click)="removeFile(file, $event)"
                 [disabled]="disabled"
               >

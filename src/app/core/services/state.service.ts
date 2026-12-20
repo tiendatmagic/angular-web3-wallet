@@ -45,11 +45,19 @@ export class StateService {
     return `${addr.substring(0, 6)}...${addr.substring(addr.length - 4)}`;
   });
 
+  private sidebarPersistTimer?: ReturnType<typeof setTimeout>;
+
   public toggleSidebarCollapse() {
     const nextState = !this.uiStateService.isSidebarCollapsed();
     this.uiStateService.isSidebarCollapsed.set(nextState);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('angular_web3_sidebar_collapsed', String(nextState));
+    if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+      if (this.sidebarPersistTimer) {
+        clearTimeout(this.sidebarPersistTimer);
+      }
+      this.sidebarPersistTimer = setTimeout(() => {
+        this.sidebarPersistTimer = undefined;
+        localStorage.setItem('angular_web3_sidebar_collapsed', String(nextState));
+      }, 260);
     }
   }
 

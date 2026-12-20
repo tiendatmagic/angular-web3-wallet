@@ -116,4 +116,35 @@ describe('AlertComponent', () => {
       vi.useRealTimers();
     }
   });
+
+  it('should center content vertically without title and align to start with title', () => {
+    fixture.detectChanges();
+    const container = fixture.nativeElement.querySelector('.relative.flex') as HTMLElement;
+    expect(container.classList.contains('items-center')).toBe(true);
+    expect(container.classList.contains('items-start')).toBe(false);
+
+    const iconWrapper = container.children[0] as HTMLElement;
+    expect(iconWrapper.classList.contains('flex')).toBe(true);
+    expect(iconWrapper.classList.contains('items-center')).toBe(true);
+    expect(iconWrapper.classList.contains('justify-center')).toBe(true);
+
+    fixture.componentRef.setInput('title', 'Alert Title');
+    fixture.detectChanges();
+    expect(container.classList.contains('items-start')).toBe(true);
+    expect(container.classList.contains('items-center')).toBe(false);
+  });
+
+  it('should render circled rose badge for error icon and circled emerald for success icon', () => {
+    fixture.componentRef.setInput('type', 'error');
+    fixture.detectChanges();
+    expect(component.isCircledIcon).toBe(true);
+
+    const iconWrapper = fixture.nativeElement.querySelector('.relative.flex > div') as HTMLElement;
+    expect(iconWrapper.classList.contains('rounded-full')).toBe(true);
+    expect(iconWrapper.classList.contains('text-rose-600')).toBe(true);
+
+    fixture.componentRef.setInput('type', 'info');
+    fixture.detectChanges();
+    expect(component.isCircledIcon).toBe(false);
+  });
 });

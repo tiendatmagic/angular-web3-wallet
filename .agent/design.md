@@ -267,8 +267,8 @@ Các bề mặt nổi sử dụng các utility toàn cục trong `src/styles.scs
 }
 ```
 
-- `glass-popover`: Custom Select, Date Picker, DateTime Range, menu chọn giờ/phút, Dropdown Menu, nested submenu, Language Selector, Network Selector, Account Dropdown, Popover / Popconfirm, Command Palette (`Ctrl+K`), dropdown gợi ý của Chip Input, Autocomplete và popover Color Picker (viền đồng bộ `border-slate-200/80 dark:border-slate-800/80`).
-- `glass-dialog`: Modal, Modal Wrapper, Confirm Modal, Drawer, mobile sidebar và modal xem trước File Upload. Trực tiếp áp dụng `bg-white/98 dark:bg-slate-900/95 backdrop-blur-xl` (độ trong suốt chuẩn: Light mode 98%, Dark mode 95%) tạo hiệu ứng kính mờ (Frosted Glass) đồng bộ, không dùng layer con `-z-10` tránh lỗi Stacking Context âm trên Chromium.
+- `glass-popover`: Custom Select, Date Picker, DateTime Range, menu chọn giờ/phút, Dropdown Menu, nested submenu, Language Selector, Network Selector, Account Dropdown, Popover / Popconfirm, dropdown gợi ý của Chip Input, Autocomplete và popover Color Picker (viền đồng bộ `border-slate-200/80 dark:border-slate-800/80`).
+- `glass-dialog`: Modal, Modal Wrapper, Confirm Modal, Delete Confirm Modal, Command Palette (`Ctrl+K`), Drawer, mobile sidebar và modal xem trước File Upload / Image Lightbox. Trực tiếp áp dụng `bg-white/98 dark:bg-slate-900/95 backdrop-blur-xl` (độ trong suốt chuẩn: Light mode 98%, Dark mode 95%) tạo hiệu ứng kính mờ (Frosted Glass) đồng bộ, không dùng layer con `-z-10` tránh lỗi Stacking Context âm trên Chromium.
 - `glass-header`: sticky header; không dùng shadow cho header.
 
 #### 6.1.2. Quy tắc Backdrop Root và Popover lồng nhau
@@ -467,7 +467,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 ### 6.16. Command Palette (`CommandPaletteComponent`, `CommandPaletteService`)
 
 - **Mục đích & Tích hợp**: Bảng tìm kiếm nhanh và thực thi lệnh bằng bàn phím (`Ctrl+K` / `Cmd+K`), hỗ trợ đồng thời chế độ điều khiển độc lập (`[isOpen]` / `(isOpenChange)`) và chế độ toàn cục (`[useGlobalService]="true"` qua `CommandPaletteService`, gắn sẵn tại `app.html` và nút mở nhanh trên `HeaderComponent`).
-- **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`), bề mặt dùng **`glass-popover rounded-[15px] border border-slate-200/80 dark:border-slate-800/80`** (đồng bộ độ trong mờ kính 90% Light / 85% Dark, `blur(24px)` giống `custom-select`, `custom-date-picker`, `dropdown-menu`) kết hợp `animate-modal-in`/`out`.
+- **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`), bề mặt dùng **`glass-dialog rounded-[15px] border border-slate-200/50 dark:border-slate-800/50`** (đồng bộ độ đục kính 98% Light / 95% Dark, `blur(24px)`, `shadow-xl` và viền mảnh giống `modal`, `modal-wrapper`, `delete-confirm-modal`, `drawer`) kết hợp `animate-modal-in`/`out`.
 - **Kế thừa & Tương tác**: Tái sử dụng `<app-icon>`, `<app-kbd>`, `<app-badge>`, `<app-empty-state>`; hỗ trợ lọc theo `title`/`subtitle`/`group`/`keywords`, điều hướng bằng `↑`/`↓`, chọn bằng `Enter`, đóng bằng `Esc`. Tuân thủ chuẩn placeholder toàn cục (14px, `font-normal`, không ghi đè class kích thước).
 
 ---

@@ -9,8 +9,10 @@
     </span>
     <div class="flex items-center justify-center gap-1.5 flex-wrap max-w-full select-none">
       <button
+        type="button"
         (click)="goToPage(currentPage - 1)"
         [disabled]="currentPage === 1"
+        [attr.aria-label]="'pagination_ui.prev_aria' | translate"
         appRipple
         class="w-8.5 h-8.5 min-w-[34px] shrink-0 rounded-xl border border-slate-200/60 dark:border-slate-800/60 flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-[transform,scale,background-color,opacity] duration-200 active:scale-[0.98] cursor-pointer select-none"
       >
@@ -25,7 +27,9 @@
           >
         } @else {
           <button
+            type="button"
             (click)="goToPage(toNumber(p))"
+            [attr.aria-current]="currentPage === p ? 'page' : null"
             appRipple
             [class]="
               currentPage === p
@@ -40,8 +44,10 @@
       }
 
       <button
+        type="button"
         (click)="goToPage(currentPage + 1)"
         [disabled]="currentPage === totalPages"
+        [attr.aria-label]="'pagination_ui.next_aria' | translate"
         appRipple
         class="w-8.5 h-8.5 min-w-[34px] shrink-0 rounded-xl border border-slate-200/60 dark:border-slate-800/60 flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent transition-[transform,scale,background-color,opacity] duration-200 active:scale-[0.98] cursor-pointer select-none"
       >

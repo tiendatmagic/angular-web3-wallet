@@ -34,7 +34,7 @@ export interface SelectOption {
   host: {
     'class': 'block',
     '(document:click)': 'onClickOutside($event)',
-    '(document:keydown.escape)': 'onEscape()'
+    '(document:keydown.escape)': 'onEscape($event)'
   },
   imports: [CommonModule, FormsModule, IconComponent, TranslatePipe],
   templateUrl: './custom-select.component.html',
@@ -156,8 +156,9 @@ export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
     }
   }
 
-  public onEscape(): void {
+  public onEscape(event?: Event): void {
     if (this.isOpen()) {
+      event?.preventDefault();
       this.isOpen.set(false);
       this.dropdownService.close(this.instanceId);
       this.detachListeners();
@@ -256,7 +257,7 @@ export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
         width: `${selectWidth}px`,
         maxWidth: 'calc(100vw - 16px)',
         maxHeight: `${maxHeight}px`,
-        zIndex: '9999',
+        zIndex: '85',
       };
     } else {
       this.dropdownStyle = {
@@ -267,7 +268,7 @@ export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
         maxWidth: 'calc(100vw - 16px)',
         maxHeight: `${maxHeight}px`,
         transform: 'translateY(-100%)',
-        zIndex: '9999',
+        zIndex: '85',
       };
     }
   }

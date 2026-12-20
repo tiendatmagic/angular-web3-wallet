@@ -33,5 +33,5 @@ export class CustomDatePickerPageComponent {
   public demoDateTimePickerValue = signal('2026-07-10 09:30');
   public limitDatePicker = signal(false);
   public demoDatePickerMinDate = signal('2026-07-20');
-  public demoDatePickerShowPresets = signal(true);
+  public demoDatePickerShowPresets = signal(false);
 }

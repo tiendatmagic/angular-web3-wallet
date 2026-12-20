@@ -17,11 +17,13 @@ import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 import { StateService } from '@core/services/state.service';
+import { DropdownService } from '@core/services/dropdown.service';
 import { TranslationService } from '@core/services/translation.service';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { LogoComponent } from '@shared/components/logo/logo.component';
 import { ThemeSwitcherComponent } from '@shared/components/theme-switcher/theme-switcher.component';
 import { TxSpeedSelectorComponent } from '@shared/components/tx-speed-selector/tx-speed-selector.component';
+import { TooltipDirective } from '@shared/components/tooltip/tooltip.directive';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 export interface NavItem {
@@ -42,15 +44,19 @@ export interface NavItem {
     LogoComponent,
     ThemeSwitcherComponent,
     TxSpeedSelectorComponent,
+    TooltipDirective,
     TranslatePipe,
   ],
   templateUrl: './sidebar.component.html',
   host: {
     class: 'contents',
+    '(document:keydown.escape)': 'onEscape($event)',
+    '(document:keydown)': 'onGlobalKeyDown($event)',
   },
 })
 export class SidebarComponent implements AfterViewInit, OnDestroy {
   public stateService = inject(StateService);
+  private readonly dropdownService = inject(DropdownService);
   public translationService = inject(TranslationService);
   private router = inject(Router);
 
@@ -80,6 +86,7 @@ export class SidebarComponent implements AfterViewInit, OnDestroy {
 
   private resizeObserver?: ResizeObserver;
   private routerSub?: Subscription;
+  private readonly pendingTimers = new Set<ReturnType<typeof setTimeout>>();
 
   public readonly navItems: readonly NavItem[] = [
     { labelKey: 'nav.home', path: '/home', icon: 'home', exact: false },
@@ -128,9 +135,9 @@ export class SidebarComponent implements AfterViewInit, OnDestroy {
       });
     });
 
-    setTimeout(() => this.updateIndicatorPosition(true), 50);
-    setTimeout(() => this.updateIndicatorPosition(true), 150);
-    setTimeout(() => this.updateIndicatorPosition(true), 300);
+    this.scheduleIndicatorUpdate(50);
+    this.scheduleIndicatorUpdate(150);
+    this.scheduleIndicatorUpdate(250);
 
     if (typeof document !== 'undefined' && 'fonts' in document) {
       document.fonts.ready.then(() => {
@@ -142,14 +149,24 @@ export class SidebarComponent implements AfterViewInit, OnDestroy {
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe(() => {
         if (this.isSidebarAnimationEnabled()) {
-          setTimeout(() => this.updateIndicatorPosition(true), 0);
+          this.scheduleIndicatorUpdate(0);
         }
       });
 
     this.setupResizeObserver();
   }
 
+  private scheduleIndicatorUpdate(delayMs: number): void {
+    const timer = setTimeout(() => {
+      this.pendingTimers.delete(timer);
+      this.updateIndicatorPosition(true);
+    }, delayMs);
+    this.pendingTimers.add(timer);
+  }
+
   ngOnDestroy(): void {
+    this.pendingTimers.forEach((timer) => clearTimeout(timer));
+    this.pendingTimers.clear();
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
     }
@@ -181,6 +198,37 @@ export class SidebarComponent implements AfterViewInit, OnDestroy {
           this.resizeObserver?.observe(item.nativeElement);
         }
       });
+    }
+  }
+
+  public onEscape(event: Event): void {
+    if (event.defaultPrevented || !this.stateService.showMobileMenu()) return;
+    if (this.dropdownService.activeDropdownId()) return;
+    if (typeof document !== 'undefined') {
+      if (document.querySelector('.time-picker-popover')) return;
+      const otherModal = document.querySelector('.z-\\[70\\][aria-modal="true"], .drawer-backdrop[aria-modal="true"]');
+      if (otherModal) return;
+    }
+    event.preventDefault();
+    this.stateService.showMobileMenu.set(false);
+  }
+
+  public onGlobalKeyDown(event: KeyboardEvent): void {
+    if (event.defaultPrevented || typeof window === 'undefined' || window.innerWidth < 768) {
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    if (target) {
+      const tag = target.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable) {
+        return;
+      }
+    }
+    const isBracket = event.key === '[' && !event.ctrlKey && !event.metaKey && !event.altKey;
+    const isModB = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 'b';
+    if (isBracket || isModB) {
+      event.preventDefault();
+      this.stateService.toggleSidebarCollapse();
     }
   }
 

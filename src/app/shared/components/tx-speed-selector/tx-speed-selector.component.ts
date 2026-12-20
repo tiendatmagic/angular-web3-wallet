@@ -16,7 +16,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
   host: { 'class': 'block' },
 })
 export class TxSpeedSelectorComponent {
-  public onMultiplierChange(val: any): void {
+  public onMultiplierChange(val: string | number | null | undefined): void {
     const str = String(val || '').replace(/,/g, '.');
     const num = parseFloat(str);
     if (!isNaN(num) && num >= 1 && num <= 10) {

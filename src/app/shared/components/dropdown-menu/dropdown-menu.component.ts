@@ -66,7 +66,7 @@ export interface DropdownMenuHeader {
   host: {
     class: 'inline-block',
     '(document:click)': 'onClickOutside($event)',
-    '(document:keydown.escape)': 'onEscape()',
+    '(document:keydown.escape)': 'onEscape($event)',
   },
 })
 export class DropdownMenuComponent implements OnDestroy {
@@ -227,8 +227,9 @@ export class DropdownMenuComponent implements OnDestroy {
     }
   }
 
-  public onEscape(): void {
+  public onEscape(event?: Event): void {
     if (this.isOpen()) {
+      event?.preventDefault();
       this.close();
     }
   }
@@ -417,7 +418,7 @@ export class DropdownMenuComponent implements OnDestroy {
         maxHeight: `${Math.max(160, spaceBelow)}px`,
         transform: 'none',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     } else {
       this.popoverStyle = {
@@ -429,7 +430,7 @@ export class DropdownMenuComponent implements OnDestroy {
         maxHeight: `${Math.max(160, spaceAbove)}px`,
         transform: 'translateY(-100%)',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     }
   }
@@ -512,7 +513,7 @@ export class DropdownMenuComponent implements OnDestroy {
       maxHeight: `${maxHeight}px`,
       transform: transform,
       overflowY: 'auto',
-      zIndex: '10000',
+      zIndex: '86',
     };
   }
 }

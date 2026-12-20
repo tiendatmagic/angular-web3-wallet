@@ -88,6 +88,7 @@ export interface TranslationDictionary {
     months_6: string;
     year_1: string;
     time_config: string;
+    select_time: string;
     start_time: string;
     end_time: string;
     hour: string;
@@ -125,6 +126,8 @@ export interface TranslationDictionary {
     showing: string;
     of: string;
     records: string;
+    prev_aria: string;
+    next_aria: string;
   };
   wallet: {
     dashboard_title: string;
@@ -255,6 +258,8 @@ export interface TranslationDictionary {
       range_title: string;
       price_range: string;
       fee_range: string;
+      range_start_aria: string;
+      range_end_aria: string;
     };
     modal_demo: {
       title: string;
@@ -758,6 +763,8 @@ export interface TranslationDictionary {
       preview_label: string;
       popover_title: string;
       popover_desc: string;
+      copy_hex_aria: string;
+      select_color_aria: string;
     };
     button_group: {
       title: string;
@@ -1373,5 +1380,6 @@ export interface TranslationDictionary {
     menu: string;
     show_password: string;
     hide_password: string;
+    clear: string;
   };
 }

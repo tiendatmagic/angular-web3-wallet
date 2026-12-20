@@ -19,13 +19,15 @@
     >
       <input
         type="checkbox"
+        role="switch"
+        [attr.aria-checked]="checked"
         [checked]="checked"
         (change)="onToggle($event)"
         [disabled]="disabled"
         class="sr-only"
       />
       <div
-        class="relative w-11 h-6 p-0.5 rounded-full flex items-center transition-[background-color,box-shadow] duration-200 ease-out cursor-pointer shrink-0"
+        class="relative w-11 h-6 p-0.5 rounded-full flex items-center transition-[background-color,box-shadow] duration-200 ease-out group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-[var(--color-primary)]/40 group-has-[:focus-visible]:ring-offset-1 dark:group-has-[:focus-visible]:ring-offset-slate-950 cursor-pointer shrink-0"
         [ngClass]="
           checked
             ? 'bg-[var(--color-primary)] shadow-xs shadow-[var(--color-primary)]/20'
@@ -50,13 +52,15 @@
   >
     <input
       type="checkbox"
+      role="switch"
+      [attr.aria-checked]="checked"
       [checked]="checked"
       (change)="onToggle($event)"
       [disabled]="disabled"
       class="sr-only"
     />
     <div
-      class="relative w-11 h-6 p-0.5 rounded-full flex items-center transition-[background-color,box-shadow] duration-200 ease-out shrink-0"
+      class="relative w-11 h-6 p-0.5 rounded-full flex items-center transition-[background-color,box-shadow] duration-200 ease-out group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-[var(--color-primary)]/40 group-has-[:focus-visible]:ring-offset-1 dark:group-has-[:focus-visible]:ring-offset-slate-950 shrink-0"
       [ngClass]="
         checked
           ? 'bg-[var(--color-primary)] shadow-xs shadow-[var(--color-primary)]/20'

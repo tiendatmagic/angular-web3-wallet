@@ -27,6 +27,7 @@ export interface AvatarPosition {
   x: number;
   y: number;
   size: number;
+  scale: number;
   opacity: number;
   zIndex: number;
   delay: number;
@@ -47,7 +48,7 @@ export class VoiceChatComponent implements OnInit, AfterViewInit, OnDestroy {
   private resizeObserver?: ResizeObserver;
   private resizeListener?: () => void;
 
-  @Input() participants: VoiceParticipant[] = [
+  private readonly participantsSignal = signal<VoiceParticipant[]>([
     {
       id: '1',
       name: 'Jessica',
@@ -92,7 +93,14 @@ export class VoiceChatComponent implements OnInit, AfterViewInit, OnDestroy {
       avatar:
         'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80',
     },
-  ];
+  ]);
+
+  @Input() set participants(value: VoiceParticipant[]) {
+    this.participantsSignal.set(Array.isArray(value) ? value : []);
+  }
+  get participants(): VoiceParticipant[] {
+    return this.participantsSignal();
+  }
 
   public readonly isExpanded = signal<boolean>(false);
   public readonly isJoined = signal<boolean>(false);
@@ -107,14 +115,21 @@ export class VoiceChatComponent implements OnInit, AfterViewInit, OnDestroy {
 
   public readonly isUltraCompact = computed(() => this.currentWidth() < 260);
   public readonly isNarrow = computed(() => this.currentWidth() < 330);
+  public readonly collapsedAvatarSize = computed(() => {
+    const cWidth = this.collapsedWidth();
+    return cWidth < 235 ? 30 : cWidth < 268 ? 34 : this.AVATAR_SIZE_COLLAPSED;
+  });
+
   public readonly expandedHeight = computed(() => {
-    if (this.isUltraCompact()) {
-      return 365;
-    }
-    if (this.isNarrow()) {
-      return 405;
-    }
-    return 355;
+    const count = this.participantsSignal().length;
+    const isUltra = this.isUltraCompact();
+    const isNar = this.isNarrow();
+    const cols = isUltra || isNar ? 3 : 4;
+    const rows = Math.max(1, Math.ceil(count / cols));
+    const gridStartY = isUltra ? 62 : isNar ? 68 : 72;
+    const rowHeight = isUltra ? 64 : isNar ? 74 : 84;
+    const footerReserve = isUltra ? 102 : 108;
+    return gridStartY + rows * rowHeight + footerReserve;
   });
   public readonly collapsedWidth = computed(() =>
     Math.min(this.COLLAPSED_WIDTH, this.currentWidth())
@@ -126,10 +141,13 @@ export class VoiceChatComponent implements OnInit, AfterViewInit, OnDestroy {
     const isUltra = this.isUltraCompact();
     const isNar = this.isNarrow();
     const cWidth = this.collapsedWidth();
+    const list = this.participantsSignal();
+    const total = list.length;
+    const baseSize = this.AVATAR_SIZE_EXPANDED;
 
-    return this.participants.map((_, index) => {
+    return list.map((_, index) => {
       if (!expanded) {
-        const size = cWidth < 235 ? 30 : cWidth < 268 ? 34 : this.AVATAR_SIZE_COLLAPSED;
+        const size = this.collapsedAvatarSize();
         const overlap = cWidth < 235 ? -8 : cWidth < 268 ? -10 : this.AVATAR_OVERLAP;
         const startX = cWidth < 235 ? 38 : cWidth < 268 ? 44 : 54;
         const limit = 3;
@@ -140,80 +158,34 @@ export class VoiceChatComponent implements OnInit, AfterViewInit, OnDestroy {
             : startX + 2 * (size + overlap),
           y: Math.round((58 - size) / 2),
           size,
+          scale: size / baseSize,
           opacity: isVisible ? 1 : 0,
           zIndex: 4 - Math.min(index, 3),
           delay: 0,
         };
       }
 
-      if (isUltra) {
-        const avatarSize = 38;
-        const cols = 3;
-        const colWidth = Math.floor((width - 12) / cols);
-        const gridStartX = Math.round((width - cols * colWidth) / 2 + (colWidth - avatarSize) / 2);
-        const gridStartY = 62;
-        const rowHeight = 64;
-
-        const row = Math.floor(index / cols);
-        const col = index === 6 ? 1 : index % cols;
-
-        return {
-          x: gridStartX + col * colWidth,
-          y: gridStartY + row * rowHeight,
-          size: avatarSize,
-          opacity: 1,
-          zIndex: 1,
-          delay: index * 15,
-        };
-      }
-
-      if (isNar) {
-        const avatarSize = 44;
-        const cols = 3;
-        const colWidth = Math.floor((width - 16) / cols);
-        const gridStartX = Math.round((width - cols * colWidth) / 2 + (colWidth - avatarSize) / 2);
-        const gridStartY = 68;
-        const rowHeight = 74;
-
-        const row = Math.floor(index / cols);
-        const col = index === 6 ? 1 : index % cols;
-
-        return {
-          x: gridStartX + col * colWidth,
-          y: gridStartY + row * rowHeight,
-          size: avatarSize,
-          opacity: 1,
-          zIndex: 1,
-          delay: index * 15,
-        };
-      }
-
-      const avatarSize = this.AVATAR_SIZE_EXPANDED;
-      const cols = 4;
-      const colWidth = Math.floor(width / cols);
+      const avatarSize = isUltra ? 38 : isNar ? 44 : this.AVATAR_SIZE_EXPANDED;
+      const cols = isUltra || isNar ? 3 : 4;
+      const paddingX = isUltra ? 12 : isNar ? 16 : 0;
+      const colWidth = Math.floor((width - paddingX) / cols);
       const gridStartX = Math.round((width - cols * colWidth) / 2 + (colWidth - avatarSize) / 2);
-      const gridStartY = 72;
-      const rowHeight = 84;
+      const gridStartY = isUltra ? 62 : isNar ? 68 : 72;
+      const rowHeight = isUltra ? 64 : isNar ? 74 : 84;
 
-      if (index < 4) {
-        return {
-          x: gridStartX + index * colWidth,
-          y: gridStartY,
-          size: avatarSize,
-          opacity: 1,
-          zIndex: 1,
-          delay: index * 15,
-        };
-      }
+      const row = Math.floor(index / cols);
+      const itemsInRow = Math.min(cols, total - row * cols);
+      const colInRow = index % cols;
+      const rowCenterOffset = ((cols - itemsInRow) * colWidth) / 2;
 
-      const colIndex = index - 4;
       return {
-        x: Math.round(gridStartX + (colIndex + 0.5) * colWidth),
-        y: gridStartY + rowHeight,
+        x: Math.round(gridStartX + rowCenterOffset + colInRow * colWidth),
+        y: gridStartY + row * rowHeight,
         size: avatarSize,
+        scale: avatarSize / baseSize,
         opacity: 1,
         zIndex: 1,
-        delay: index * 15,
+        delay: Math.min(index, 12) * 15,
       };
     });
   });
@@ -266,6 +238,14 @@ export class VoiceChatComponent implements OnInit, AfterViewInit, OnDestroy {
         this.currentWidth.set(targetWidth);
         this.cdr.markForCheck();
       }
+    }
+  }
+
+  public onCardKeydown(event: KeyboardEvent): void {
+    if (this.isExpanded()) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.toggleExpand();
     }
   }
 

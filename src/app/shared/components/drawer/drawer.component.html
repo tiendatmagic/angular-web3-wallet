@@ -1,6 +1,9 @@
 @if (isRendered) {
   <div
     [class]="'drawer-backdrop fixed inset-0 z-[60] flex ' + positionContainerClass"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title || null"
   >
     <div
       aria-hidden="true"

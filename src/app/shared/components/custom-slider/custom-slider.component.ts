@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 export type SliderRangeValue = [number, number];
 
@@ -19,10 +20,11 @@ export type SliderRangeValue = [number, number];
   selector: 'app-custom-slider',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './custom-slider.component.html',
   host: {
     class: 'block',
+    '(window:pointermove)': 'onWindowPointerMove($event)',
     '(window:pointerup)': 'onPointerEnd()',
     '(window:pointercancel)': 'onPointerEnd()',
   },
@@ -35,12 +37,14 @@ export type SliderRangeValue = [number, number];
   ],
 })
 export class CustomSliderComponent implements ControlValueAccessor {
-  @ViewChild('trackContainer') trackContainer?: ElementRef<HTMLElement>;
+  @ViewChild('trackBar') trackBar?: ElementRef<HTMLElement>;
 
   public readonly value = signal<number>(0);
   public readonly rangeStart = signal<number>(0);
   public readonly rangeEnd = signal<number>(100);
   public readonly activeThumb = signal<'start' | 'end'>('end');
+  public readonly focusedThumb = signal<'start' | 'end' | 'single' | null>(null);
+  public readonly hoveredThumb = signal<'start' | 'end' | 'single' | null>(null);
   public readonly isDragging = signal<boolean>(false);
 
   private readonly minSignal = signal<number>(0);
@@ -49,16 +53,24 @@ export class CustomSliderComponent implements ControlValueAccessor {
   private readonly marksSignal = signal<boolean>(false);
   private readonly disabledSignal = signal<boolean>(false);
   private readonly rangeSignal = signal<boolean>(false);
+  private readonly minGapSignal = signal<number>(0);
+
+  private activePointerId: number | null = null;
+  private pendingRangeValue: SliderRangeValue | null = null;
 
   @Input() set min(val: number) {
-    this.minSignal.set(Number(val) || 0);
+    const parsed = Number(val);
+    this.minSignal.set(Number.isFinite(parsed) ? parsed : 0);
+    this.reclampValues();
   }
   get min(): number {
     return this.minSignal();
   }
 
   @Input() set max(val: number) {
-    this.maxSignal.set(Number(val));
+    const parsed = Number(val);
+    this.maxSignal.set(Number.isFinite(parsed) ? parsed : 100);
+    this.reclampValues();
   }
   get max(): number {
     return this.maxSignal();
@@ -66,7 +78,7 @@ export class CustomSliderComponent implements ControlValueAccessor {
 
   @Input() set step(val: number) {
     const parsed = Number(val);
-    this.stepSignal.set(parsed > 0 ? parsed : 1);
+    this.stepSignal.set(Number.isFinite(parsed) && parsed > 0 ? parsed : 1);
   }
   get step(): number {
     return this.stepSignal();
@@ -87,18 +99,41 @@ export class CustomSliderComponent implements ControlValueAccessor {
   }
 
   @Input() set range(val: boolean) {
-    this.rangeSignal.set(Boolean(val));
+    const next = Boolean(val);
+    this.rangeSignal.set(next);
+    if (next && this.pendingRangeValue) {
+      const [start, end] = this.normalizeRange(
+        this.pendingRangeValue[0],
+        this.pendingRangeValue[1]
+      );
+      this.rangeStart.set(start);
+      this.rangeEnd.set(end);
+      this.pendingRangeValue = null;
+    }
   }
   get range(): boolean {
     return this.rangeSignal();
   }
 
-  @Input() minGap = 0;
+  @Input() set minGap(val: number) {
+    const parsed = Number(val);
+    this.minGapSignal.set(Number.isFinite(parsed) && parsed > 0 ? parsed : 0);
+    if (this.rangeSignal()) {
+      const [start, end] = this.normalizeRange(this.rangeStart(), this.rangeEnd());
+      this.rangeStart.set(start);
+      this.rangeEnd.set(end);
+    }
+  }
+  get minGap(): number {
+    return this.minGapSignal();
+  }
+
   @Input() showValueLabel = false;
   @Input() color: 'primary' | 'secondary' | 'neutral' = 'primary';
 
   @Input('value') set setValue(val: number) {
-    this.value.set(this.clamp(Number(val) || 0));
+    const parsed = Number(val);
+    this.value.set(this.clamp(Number.isFinite(parsed) ? parsed : this.minSignal()));
   }
 
   @Input('rangeValue') set setRangeValue(val: SliderRangeValue) {
@@ -106,10 +141,13 @@ export class CustomSliderComponent implements ControlValueAccessor {
     const [start, end] = this.normalizeRange(Number(val[0]), Number(val[1]));
     this.rangeStart.set(start);
     this.rangeEnd.set(end);
+    this.pendingRangeValue = null;
   }
 
   @Output() valueChange = new EventEmitter<number>();
   @Output() rangeValueChange = new EventEmitter<SliderRangeValue>();
+
+  public readonly effectiveMax = computed(() => Math.max(this.minSignal(), this.maxSignal()));
 
   public readonly percentage = computed(() => {
     return this.toPercent(this.value());
@@ -133,14 +171,37 @@ export class CustomSliderComponent implements ControlValueAccessor {
       : this.percentage();
   });
 
+  public readonly shouldMergeTooltips = computed(() => {
+    return this.rangeSignal() && this.endPercentage() - this.startPercentage() < 12;
+  });
+
+  public readonly mergedTooltipPercentage = computed(() => {
+    return (this.startPercentage() + this.endPercentage()) / 2;
+  });
+
+  public readonly mergedTooltipText = computed(() => {
+    const start = this.rangeStart();
+    const end = this.rangeEnd();
+    return start === end ? `${start}` : `${start} – ${end}`;
+  });
+
   public readonly markPositions = computed(() => {
     if (!this.marksSignal()) return [];
-    const stepsCount = (this.maxSignal() - this.minSignal()) / this.stepSignal();
-    if (stepsCount <= 0 || stepsCount > 40) return [];
+    const span = this.effectiveMax() - this.minSignal();
+    const step = this.stepSignal();
+    if (span <= 0 || step <= 0) return [];
+
+    const rawCount = span / step;
+    if (rawCount <= 0 || rawCount > 40) return [];
+
+    const rounded = Math.round(rawCount);
+    const isExact = Math.abs(rawCount - rounded) < 1e-6;
+    const count = isExact ? rounded : Math.floor(rawCount + 1e-6);
 
     const positions: number[] = [];
-    for (let i = 0; i <= stepsCount; i++) {
-      positions.push((i / stepsCount) * 100);
+    for (let i = 0; i <= count; i++) {
+      const valueAtStep = isExact && i === count ? this.effectiveMax() : this.minSignal() + i * step;
+      positions.push(this.toPercent(valueAtStep));
     }
     return positions;
   });
@@ -150,7 +211,11 @@ export class CustomSliderComponent implements ControlValueAccessor {
 
   public onInput(event: Event): void {
     if (this.disabledSignal()) return;
-    const val = this.clamp(Number((event.target as HTMLInputElement).value));
+    const target = event.target as HTMLInputElement;
+    const val = this.clamp(Number(target.value));
+    if (Number(target.value) !== val) {
+      target.value = String(val);
+    }
     this.value.set(val);
     this.valueChange.emit(val);
     this.onChange(val);
@@ -159,47 +224,81 @@ export class CustomSliderComponent implements ControlValueAccessor {
   public onRangeStartInput(event: Event): void {
     if (this.disabledSignal()) return;
     this.activeThumb.set('start');
-    const raw = Number((event.target as HTMLInputElement).value);
-    const maxAllowed = this.rangeEnd() - this.minGap;
-    const nextStart = this.clamp(Math.min(raw, maxAllowed));
+    const target = event.target as HTMLInputElement;
+    const raw = Number(target.value);
+    const nextStart = this.clampRangeStart(raw);
+    if (target.value !== String(nextStart)) {
+      target.value = String(nextStart);
+    }
+    const changed = nextStart !== this.rangeStart();
     this.rangeStart.set(nextStart);
-    this.emitRange();
+    if (changed) {
+      this.emitRange();
+    }
   }
 
   public onRangeEndInput(event: Event): void {
     if (this.disabledSignal()) return;
     this.activeThumb.set('end');
-    const raw = Number((event.target as HTMLInputElement).value);
-    const minAllowed = this.rangeStart() + this.minGap;
-    const nextEnd = this.clamp(Math.max(raw, minAllowed));
+    const target = event.target as HTMLInputElement;
+    const raw = Number(target.value);
+    const nextEnd = this.clampRangeEnd(raw);
+    if (target.value !== String(nextEnd)) {
+      target.value = String(nextEnd);
+    }
+    const changed = nextEnd !== this.rangeEnd();
     this.rangeEnd.set(nextEnd);
-    this.emitRange();
+    if (changed) {
+      this.emitRange();
+    }
   }
 
   public onTrackPointerDown(event: PointerEvent): void {
     if (this.disabledSignal()) return;
+    if (event.button !== 0 && event.pointerType === 'mouse') return;
     this.isDragging.set(true);
+
     if (!this.rangeSignal()) return;
-    const el = this.trackContainer?.nativeElement;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
 
-    const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-    const pointerVal = this.minSignal() + ratio * (this.maxSignal() - this.minSignal());
-    const distStart = Math.abs(pointerVal - this.rangeStart());
-    const distEnd = Math.abs(pointerVal - this.rangeEnd());
+    event.preventDefault();
+    this.activePointerId = event.pointerId;
+    const pointerVal = this.getPointerValue(event.clientX);
+    if (pointerVal === null) return;
 
-    if (distStart < distEnd || (distStart === distEnd && pointerVal < this.rangeStart())) {
-      this.activeThumb.set('start');
-    } else {
-      this.activeThumb.set('end');
+    const chosen = this.pickClosestThumb(pointerVal);
+    this.activeThumb.set(chosen);
+    this.applyRangePointerValue(chosen, pointerVal);
+  }
+
+  public onWindowPointerMove(event: PointerEvent): void {
+    if (!this.isDragging() || !this.rangeSignal()) return;
+    if (this.activePointerId !== null && event.pointerId !== this.activePointerId) return;
+    const pointerVal = this.getPointerValue(event.clientX);
+    if (pointerVal === null) return;
+
+    this.applyRangePointerValue(this.activeThumb(), pointerVal);
+  }
+
+  public onTrackPointerMove(event: PointerEvent): void {
+    if (this.disabledSignal() || !this.rangeSignal() || this.isDragging()) return;
+    const pointerVal = this.getPointerValue(event.clientX);
+    if (pointerVal === null) return;
+    this.hoveredThumb.set(this.pickClosestThumb(pointerVal));
+  }
+
+  public onTrackPointerLeave(): void {
+    if (!this.isDragging()) {
+      this.hoveredThumb.set(null);
     }
   }
 
   public onPointerEnd(): void {
     if (this.isDragging()) {
       this.isDragging.set(false);
+      this.activePointerId = null;
+      if (this.rangeSignal()) {
+        this.onTouched();
+      }
     }
   }
 
@@ -208,18 +307,39 @@ export class CustomSliderComponent implements ControlValueAccessor {
   }
 
   public isMarkActive(pos: number): boolean {
+    const epsilon = 1e-6;
     if (this.rangeSignal()) {
-      return pos >= this.startPercentage() && pos <= this.endPercentage();
+      return pos >= this.startPercentage() - epsilon && pos <= this.endPercentage() + epsilon;
     }
-    return pos <= this.percentage();
+    return pos <= this.percentage() + epsilon;
+  }
+
+  public isThumbHighlighted(thumb: 'start' | 'end' | 'single'): boolean {
+    if (this.disabledSignal()) return false;
+    if (this.focusedThumb() === thumb) return true;
+    if (this.isDragging()) {
+      return thumb === 'single' ? true : this.activeThumb() === thumb;
+    }
+    return this.hoveredThumb() === thumb;
+  }
+
+  public getTooltipPositionClass(pct: number): string {
+    if (pct <= 4) return 'left-0 translate-x-0';
+    if (pct >= 96) return 'right-0 translate-x-0';
+    return 'left-1/2 -translate-x-1/2';
   }
 
   writeValue(value: number | SliderRangeValue | null | undefined): void {
     if (value === undefined || value === null) return;
-    if (this.rangeSignal() && Array.isArray(value) && value.length >= 2) {
-      const [start, end] = this.normalizeRange(Number(value[0]), Number(value[1]));
-      this.rangeStart.set(start);
-      this.rangeEnd.set(end);
+    if (Array.isArray(value) && value.length >= 2) {
+      if (this.rangeSignal()) {
+        const [start, end] = this.normalizeRange(Number(value[0]), Number(value[1]));
+        this.rangeStart.set(start);
+        this.rangeEnd.set(end);
+        this.pendingRangeValue = null;
+      } else {
+        this.pendingRangeValue = [Number(value[0]), Number(value[1])];
+      }
     } else if (typeof value === 'number' || !Number.isNaN(Number(value))) {
       this.value.set(this.clamp(Number(value)));
     }
@@ -248,30 +368,117 @@ export class CustomSliderComponent implements ControlValueAccessor {
     }
   }
 
-  get thumbClass(): string {
+  get thumbColorClass(): string {
     switch (this.color) {
       case 'primary':
-        return 'bg-[var(--color-primary)] hover:scale-110 active:scale-95 focus:ring-4 focus:ring-[var(--color-primary)]/20';
+        return 'bg-[var(--color-primary)]';
       case 'secondary':
-        return 'bg-[var(--color-secondary)] hover:scale-110 active:scale-95 focus:ring-4 focus:ring-[var(--color-secondary)]/20';
+        return 'bg-[var(--color-secondary)]';
       case 'neutral':
-        return 'bg-slate-400 dark:bg-slate-600 hover:scale-110 active:scale-95 focus:ring-4 focus:ring-slate-500/20';
+        return 'bg-slate-400 dark:bg-slate-600';
+    }
+  }
+
+  get thumbRingClass(): string {
+    switch (this.color) {
+      case 'primary':
+        return 'ring-4 ring-[var(--color-primary)]/20';
+      case 'secondary':
+        return 'ring-4 ring-[var(--color-secondary)]/20';
+      case 'neutral':
+        return 'ring-4 ring-slate-500/20';
     }
   }
 
   get activeMarkClass(): string {
     switch (this.color) {
       case 'primary':
-        return 'bg-white/80 dark:bg-[var(--color-primary)]/80';
+        return 'bg-white/85';
       case 'secondary':
-        return 'bg-white/80 dark:bg-[var(--color-secondary)]/80';
+        return 'bg-white/85';
       case 'neutral':
-        return 'bg-white/80 dark:bg-slate-400';
+        return 'bg-white/85 dark:bg-slate-200/80';
     }
   }
 
   get inactiveMarkClass(): string {
     return 'bg-slate-400/50 dark:bg-slate-600/50';
+  }
+
+  private getPointerValue(clientX: number): number | null {
+    const el = this.trackBar?.nativeElement;
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0) return null;
+
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    return this.minSignal() + ratio * (this.effectiveMax() - this.minSignal());
+  }
+
+  private pickClosestThumb(pointerVal: number): 'start' | 'end' {
+    const start = this.rangeStart();
+    const end = this.rangeEnd();
+    const distStart = Math.abs(pointerVal - start);
+    const distEnd = Math.abs(pointerVal - end);
+
+    if (distStart < distEnd) return 'start';
+    if (distEnd < distStart) return 'end';
+    if (start === end) {
+      return pointerVal < start ? 'start' : 'end';
+    }
+    return this.activeThumb();
+  }
+
+  private applyRangePointerValue(thumb: 'start' | 'end', pointerVal: number): void {
+    const snapped = this.snapToStep(pointerVal);
+    if (thumb === 'start') {
+      const nextStart = this.clampRangeStart(snapped);
+      if (nextStart !== this.rangeStart()) {
+        this.rangeStart.set(nextStart);
+        this.emitRange();
+      }
+    } else {
+      const nextEnd = this.clampRangeEnd(snapped);
+      if (nextEnd !== this.rangeEnd()) {
+        this.rangeEnd.set(nextEnd);
+        this.emitRange();
+      }
+    }
+  }
+
+  private getEffectiveMinGap(): number {
+    const span = this.effectiveMax() - this.minSignal();
+    const rawGap = Math.max(0, this.minGapSignal());
+    if (rawGap === 0 || span <= 0) return 0;
+    const step = this.stepSignal();
+    const aligned = Math.ceil(rawGap / step - 1e-9) * step;
+    return Math.min(this.roundToStepPrecision(aligned), span);
+  }
+
+  private clampRangeStart(raw: number): number {
+    const maxAllowed = this.rangeEnd() - this.getEffectiveMinGap();
+    return this.clamp(Math.min(this.snapToStep(raw), maxAllowed));
+  }
+
+  private clampRangeEnd(raw: number): number {
+    const minAllowed = this.rangeStart() + this.getEffectiveMinGap();
+    return this.clamp(Math.max(this.snapToStep(raw), minAllowed));
+  }
+
+  private snapToStep(val: number): number {
+    const minVal = this.minSignal();
+    const step = this.stepSignal();
+    const snapped = minVal + Math.round((val - minVal) / step) * step;
+    return this.clamp(this.roundToStepPrecision(snapped));
+  }
+
+  private roundToStepPrecision(val: number): number {
+    const stepStr = this.stepSignal().toString();
+    const decimalPart = stepStr.includes('.') ? stepStr.split('.')[1] : '';
+    const precision = decimalPart.length;
+    if (precision === 0) return Math.round(val);
+    const factor = 10 ** precision;
+    return Math.round(val * factor) / factor;
   }
 
   private emitRange(): void {
@@ -282,21 +489,43 @@ export class CustomSliderComponent implements ControlValueAccessor {
 
   private toPercent(val: number): number {
     const minVal = this.minSignal();
-    const maxVal = this.maxSignal();
+    const maxVal = this.effectiveMax();
     if (maxVal === minVal) return 0;
     const pct = ((val - minVal) / (maxVal - minVal)) * 100;
     return Math.max(0, Math.min(100, pct));
   }
 
   private clamp(val: number): number {
-    return Math.max(this.minSignal(), Math.min(this.maxSignal(), val));
+    return Math.max(this.minSignal(), Math.min(this.effectiveMax(), val));
+  }
+
+  private reclampValues(): void {
+    this.value.set(this.clamp(this.value()));
+    if (this.rangeSignal()) {
+      const [start, end] = this.normalizeRange(this.rangeStart(), this.rangeEnd());
+      this.rangeStart.set(start);
+      this.rangeEnd.set(end);
+    }
   }
 
   private normalizeRange(a: number, b: number): SliderRangeValue {
-    const clampedA = this.clamp(Number.isFinite(a) ? a : this.minSignal());
-    const clampedB = this.clamp(Number.isFinite(b) ? b : this.maxSignal());
-    const start = Math.min(clampedA, clampedB);
-    const end = Math.max(clampedA, clampedB);
+    const minVal = this.minSignal();
+    const maxVal = this.effectiveMax();
+    const clampedA = this.clamp(Number.isFinite(a) ? a : minVal);
+    const clampedB = this.clamp(Number.isFinite(b) ? b : maxVal);
+    let start = this.snapToStep(Math.min(clampedA, clampedB));
+    let end = this.snapToStep(Math.max(clampedA, clampedB));
+
+    const gap = this.getEffectiveMinGap();
+    if (gap > 0 && end - start < gap - 1e-9) {
+      if (start + gap <= maxVal) {
+        end = this.clamp(this.roundToStepPrecision(start + gap));
+      } else {
+        end = maxVal;
+        start = this.clamp(this.roundToStepPrecision(end - gap));
+      }
+    }
+
     return [start, end];
   }
 }

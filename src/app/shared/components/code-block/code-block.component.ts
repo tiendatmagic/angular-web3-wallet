@@ -1,4 +1,4 @@
-import { Component, Input, computed, signal, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, computed, signal, inject, ChangeDetectionStrategy, DestroyRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { TabGroupComponent, TabOption } from '../tab-group/tab-group.component';
@@ -24,6 +24,17 @@ export interface CodeFile {
 })
 export class CodeBlockComponent {
   public translationService = inject(TranslationService);
+  private readonly destroyRef = inject(DestroyRef);
+  private copiedTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.copiedTimer !== null) {
+        clearTimeout(this.copiedTimer);
+        this.copiedTimer = null;
+      }
+    });
+  }
   @Input() code: string = '';
   @Input() language: string = 'typescript';
   @Input() fileName: string = '';
@@ -144,8 +155,12 @@ export class CodeBlockComponent {
 
   private triggerCopiedState(): void {
     this.copied.set(true);
-    setTimeout(() => {
+    if (this.copiedTimer !== null) {
+      clearTimeout(this.copiedTimer);
+    }
+    this.copiedTimer = setTimeout(() => {
       this.copied.set(false);
+      this.copiedTimer = null;
     }, 2000);
   }
 

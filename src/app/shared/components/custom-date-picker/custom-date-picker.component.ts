@@ -31,7 +31,7 @@ import { getContainingBlockOffset } from '@core/utils/dom.utils';
   host: {
     'class': 'block',
     '(document:click)': 'onClickOutside($event)',
-    '(document:keydown.escape)': 'onEscape()'
+    '(document:keydown.escape)': 'onEscape($event)'
   },
   imports: [CommonModule, FormsModule, IconComponent, TimePickerFieldComponent, TranslatePipe],
   templateUrl: './custom-date-picker.component.html',
@@ -57,7 +57,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
   @Input() disabled: boolean = false;
   @Input() minDate: string = '';
   @Input() maxDate: string = '';
-  @Input() showPresets: boolean = true;
+  @Input() showPresets: boolean = false;
   @Input() enableTime: boolean = false;
   @Input() placement: 'auto' | 'top' | 'bottom' = 'auto';
   @Input() clearable: boolean = true;
@@ -212,8 +212,9 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
     }
   }
 
-  public onEscape(): void {
+  public onEscape(event?: Event): void {
     if (!this.isOpen()) return;
+    event?.preventDefault();
     if (this.timePicker?.isOpen()) {
       this.timePicker.close();
       return;
@@ -325,7 +326,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
         maxHeight: `${Math.max(220, spaceBelow)}px`,
         transform: 'none',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     } else {
       this.popoverStyle = {
@@ -337,7 +338,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
         maxHeight: `${Math.max(220, spaceAbove)}px`,
         transform: 'translateY(-100%)',
         overflowY: 'auto',
-        zIndex: '9999',
+        zIndex: '85',
       };
     }
   }

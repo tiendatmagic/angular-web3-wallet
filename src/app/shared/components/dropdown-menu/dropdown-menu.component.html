@@ -33,7 +33,7 @@
           triggerVariant === 'primary',
         'border border-transparent bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white':
           triggerVariant === 'ghost',
-        'border border-transparent rounded-full ring-2 ring-primary/30 hover:ring-primary/50 transition-[box-shadow] duration-200 !p-0 overflow-hidden':
+        'border border-transparent rounded-full ring-2 ring-primary/30 hover:ring-primary/50 !p-0 overflow-hidden':
           triggerVariant === 'avatar',
         'rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white shadow-xs':
           triggerVariant === 'icon',
@@ -72,7 +72,7 @@
       #popoverEl
       animate.leave="animate-popover-out"
       (scroll)="onPopoverScroll()"
-      class="fixed z-[9999] {{ width }} min-w-[220px] dropdown-menu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2 text-slate-800 dark:text-slate-100 focus:outline-none overflow-y-auto select-none"
+      class="fixed z-[85] {{ width }} min-w-[220px] dropdown-menu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2 text-slate-800 dark:text-slate-100 focus:outline-none overflow-y-auto select-none"
       [ngStyle]="popoverStyle"
     >
       <ng-content select="[dropdown-content]"></ng-content>
@@ -290,7 +290,7 @@
         #submenuEl
         animate.leave="animate-popover-out"
         (mouseenter)="onSubmenuMouseEnter()"
-        class="fixed z-[10000] {{
+        class="fixed z-[86] {{
           width
         }} min-w-[200px] dropdown-submenu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2 space-y-0.5 text-slate-800 dark:text-slate-100 overflow-y-auto select-none"
         [ngStyle]="submenuStyle"

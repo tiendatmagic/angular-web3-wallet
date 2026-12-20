@@ -1,6 +1,11 @@
 @if (!isDynamic) {
   @if (isOpen) {
-    <div class="fixed inset-0 z-[70] flex items-center justify-center p-4">
+    <div
+      class="fixed inset-0 z-[70] flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="title() || null"
+    >
       <div (click)="cancel()" class="fixed inset-0 bg-black/40 animate-modal-backdrop-in"></div>
 
       <div
@@ -13,7 +18,12 @@
               {{ title() }}
             </h3>
           </div>
-          <button type="button" (click)="cancel()" class="btn-close">
+          <button
+            type="button"
+            (click)="cancel()"
+            class="btn-close"
+            [attr.aria-label]="'common.close' | translate"
+          >
             <app-icon name="close" class="h-4.5 w-4.5 flex items-center justify-center" strokeWidth="2.5" />
           </button>
         </div>
@@ -113,7 +123,7 @@
       </div>
 
       @if (selectedReason() === 'other') {
-        <div class="form-field animate-in fade-in duration-200">
+        <div class="form-field animate-fade-in">
           <label>{{ 'delete_modal.custom_reason_label' | translate }}</label>
           <app-custom-input
             type="text"

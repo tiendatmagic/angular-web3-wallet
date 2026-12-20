@@ -55,6 +55,7 @@
     tabindex="-1"
     [disabled]="disabled"
     [attr.aria-expanded]="isOpen()"
+    [attr.aria-label]="'date.select_time' | translate"
     aria-haspopup="dialog"
     (click)="toggleOpen($event)"
     class="w-6 h-6 flex items-center justify-center rounded-md text-slate-400 dark:text-slate-500 hover:bg-slate-200/80 dark:hover:bg-slate-700/70 hover:text-primary active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer shrink-0 ml-0.5 select-none"
@@ -72,7 +73,7 @@
 <ng-template #panelTemplate>
   <div
     role="dialog"
-    class="time-picker-popover fixed z-[10000] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2.5 flex flex-col gap-2 text-slate-800 dark:text-slate-100 select-none"
+    class="time-picker-popover fixed z-[90] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2.5 flex flex-col gap-2 text-slate-800 dark:text-slate-100 select-none"
     [class.animate-popover-in-bottom]="!isClosing() && resolvedPlacement() === 'bottom'"
     [class.animate-popover-in-top]="!isClosing() && resolvedPlacement() === 'top'"
     [class.animate-popover-out]="isClosing()"

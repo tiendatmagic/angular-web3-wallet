@@ -52,6 +52,8 @@ describe('CommandPaletteComponent', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.glass-dialog')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.glass-popover')).toBeNull();
   });
 
   it('filters commands by query and shows empty state when no matches', () => {

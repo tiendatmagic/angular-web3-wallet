@@ -22,6 +22,7 @@ import { CustomCheckboxComponent } from '@shared/components/custom-checkbox/cust
 import { AlertComponent } from '@shared/components/alert/alert.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { TranslationService } from '@core/services/translation.service';
+import { DropdownService } from '@core/services/dropdown.service';
 import { MODAL_DATA, ModalRef } from '@core/services/modal-ref';
 import {
   DeleteConfirmModalData,
@@ -48,11 +49,13 @@ import {
   ],
   templateUrl: './delete-confirm-modal.component.html',
   host: {
-    class: 'block'
+    class: 'block',
+    '(document:keydown.escape)': 'onEscape($event)'
   }
 })
 export class DeleteConfirmModalComponent implements OnInit {
   private readonly translationService = inject(TranslationService);
+  private readonly dropdownService = inject(DropdownService);
 
   @Input() isOpen = false;
   @Input() inputTitle = '';
@@ -191,6 +194,14 @@ export class DeleteConfirmModalComponent implements OnInit {
         this.confirmed.emit(result);
       }
     }, 400);
+  }
+
+  public onEscape(event: Event): void {
+    if (event.defaultPrevented || this.isDynamic || !this.isOpen || this.isDeleting()) return;
+    if (this.dropdownService.activeDropdownId()) return;
+    if (typeof document !== 'undefined' && document.querySelector('.time-picker-popover')) return;
+    event.preventDefault();
+    this.cancel();
   }
 
   public cancel(): void {

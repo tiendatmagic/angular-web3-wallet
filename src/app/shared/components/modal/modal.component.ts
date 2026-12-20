@@ -1,14 +1,19 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, DestroyRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '@shared/components/icon/icon.component';
+import { TranslatePipe } from '@shared/pipes/translate.pipe';
+import { DropdownService } from '@core/services/dropdown.service';
 
 const MODAL_EXIT_DURATION_MS = 150;
 
 @Component({
   selector: 'app-modal',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent],
-  templateUrl: './modal.component.html'
+  imports: [CommonModule, IconComponent, TranslatePipe],
+  templateUrl: './modal.component.html',
+  host: {
+    '(document:keydown.escape)': 'onEscape($event)',
+  },
 })
 export class ModalComponent {
   @Input() set isOpen(val: boolean) {
@@ -45,6 +50,7 @@ export class ModalComponent {
   readonly isVisibleSignal = signal<boolean>(false);
   readonly isClosingSignal = signal<boolean>(false);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly dropdownService = inject(DropdownService);
   private _isOpen = false;
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -54,6 +60,14 @@ export class ModalComponent {
         clearTimeout(this.closeTimer);
       }
     });
+  }
+
+  onEscape(event: Event): void {
+    if (event.defaultPrevented || !this.isVisibleSignal() || this.isClosingSignal()) return;
+    if (this.dropdownService.activeDropdownId()) return;
+    if (typeof document !== 'undefined' && document.querySelector('.time-picker-popover')) return;
+    event.preventDefault();
+    this.onClose();
   }
 
   onClose(): void {

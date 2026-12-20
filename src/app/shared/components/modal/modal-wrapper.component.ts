@@ -1,6 +1,7 @@
-import { Component, Type, Injector, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, Type, Injector, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ModalRef } from '@core/services/modal-ref';
+import { DropdownService } from '@core/services/dropdown.service';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
@@ -8,7 +9,10 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
   selector: 'app-modal-wrapper',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, IconComponent, TranslatePipe],
-  templateUrl: './modal-wrapper.component.html'
+  templateUrl: './modal-wrapper.component.html',
+  host: {
+    '(document:keydown.escape)': 'onEscape($event)',
+  },
 })
 export class ModalWrapperComponent {
   title = '';
@@ -18,11 +22,20 @@ export class ModalWrapperComponent {
   childComponent!: Type<any>;
   childInjector!: Injector;
   readonly isClosingSignal = signal<boolean>(false);
+  private readonly dropdownService = inject(DropdownService);
 
   constructor(public modalRef: ModalRef) {}
 
   startClosing(): void {
     this.isClosingSignal.set(true);
+  }
+
+  onEscape(event: Event): void {
+    if (event.defaultPrevented || this.isClosingSignal() || !this.closeOnBackdropClick) return;
+    if (this.dropdownService.activeDropdownId()) return;
+    if (typeof document !== 'undefined' && document.querySelector('.time-picker-popover')) return;
+    event.preventDefault();
+    this.onClose();
   }
 
   onClose(): void {
