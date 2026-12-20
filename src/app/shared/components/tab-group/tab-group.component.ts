@@ -111,12 +111,12 @@ export class TabGroupComponent implements AfterViewInit, OnChanges, OnDestroy {
   public get badgeSizeClass(): string {
     switch (this.size) {
       case 'sm':
-        return 'text-[9px] px-1 py-0 rounded';
+        return 'text-[10px]';
       case 'lg':
-        return 'text-xs px-2 py-0.5 rounded-lg';
+        return 'text-xs';
       case 'md':
       default:
-        return 'text-[10px] px-1.5 py-0.2 rounded-lg';
+        return 'text-[11px]';
     }
   }
 

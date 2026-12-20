@@ -444,14 +444,14 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 - **Trạng thái Tab Items**:
   - Tab đang kích hoạt (Active): Chữ đậm `font-black`, màu thương hiệu nổi bật (`text-[var(--color-primary)]`) đồng bộ ở cả Light/Dark Mode.
   - Tab chưa kích hoạt: Chữ màu trung tính `text-slate-500 hover:text-slate-800 dark:hover:text-slate-200`.
-  - Badge:
-    - Active: `bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:bg-[var(--color-primary)]/20`.
-    - Inactive: `bg-slate-200/50 dark:bg-slate-800 text-slate-400 dark:text-slate-500`.
+  - Badge (số đếm / nhãn ngắn): Hiển thị dạng text `tabular-nums` yên tĩnh không nền pill:
+    - Active: `text-[var(--color-primary)]/75`.
+    - Inactive: `text-slate-400 dark:text-slate-500`.
 - **Hệ Thống Kích Cỡ Đa Dạng (`size: 'sm' | 'md' | 'lg'`, mặc định `md`)**:
   - Hỗ trợ tham số `@Input() size: 'sm' | 'md' | 'lg' = 'md'`:
-    - **`sm` (Small)**: Container cao `h-[34px] p-0.5 rounded-lg gap-1`, pill `top-0.5 bottom-0.5 rounded-md`, tab item `h-7 px-2.5 rounded-md text-xs gap-1`, icon `w-3.5 h-3.5`, badge `text-[9px] px-1 py-0 rounded`.
-    - **`md` (Medium - Mặc định)**: Container cao `h-[42px] p-1 rounded-xl gap-1`, pill `top-1 bottom-1 rounded-lg`, tab item `h-8 px-3.5 rounded-lg text-xs gap-1.5`, icon `w-4 h-4`, badge `text-[10px] px-1.5 py-0.2 rounded-lg`.
-    - **`lg` (Large)**: Container cao `h-[50px] p-1.5 rounded-[14px] gap-1.5`, pill `top-1.5 bottom-1.5 rounded-[10px]`, tab item `h-[38px] px-4.5 rounded-[10px] text-sm font-bold gap-2`, icon `w-4.5 h-4.5`, badge `text-xs px-2 py-0.5 rounded-lg`.
+    - **`sm` (Small)**: Container cao `h-[34px] p-0.5 rounded-lg gap-1`, pill `top-0.5 bottom-0.5 rounded-md`, tab item `h-7 px-2.5 rounded-md text-xs gap-1`, icon `w-3.5 h-3.5`, badge `text-[10px]`.
+    - **`md` (Medium - Mặc định)**: Container cao `h-[42px] p-1 rounded-xl gap-1`, pill `top-1 bottom-1 rounded-lg`, tab item `h-8 px-3.5 rounded-lg text-xs gap-1.5`, icon `w-4 h-4`, badge `text-[11px]`.
+    - **`lg` (Large)**: Container cao `h-[50px] p-1.5 rounded-[14px] gap-1.5`, pill `top-1.5 bottom-1.5 rounded-[10px]`, tab item `h-[38px] px-4.5 rounded-[10px] text-sm font-bold gap-2`, icon `w-4.5 h-4.5`, badge `text-xs`.
 
 ---
 
@@ -549,7 +549,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 
 ### 6.25. Tree View (`TreeViewComponent`)
 
-- **Tái sử dụng component có sẵn**: Dùng `<app-custom-checkbox [compact]="true" [indeterminate]="...">` (mở rộng tương thích ngược trên `CustomCheckboxComponent`) và `<app-custom-search-input>` cho ô lọc nhanh, `<app-badge>` cho số lượng/nhãn, `<app-icon>` cho mũi tên mở nhánh.
+- **Tái sử dụng component có sẵn**: Dùng `<app-custom-checkbox [compact]="true" [indeterminate]="...">` (mở rộng tương thích ngược trên `CustomCheckboxComponent`), `<app-custom-search-input>` cho ô lọc nhanh, `<app-icon>` cho mũi tên mở nhánh; `node.badge` hiển thị dạng số đếm `font-mono text-[11px] font-semibold tabular-nums` yên tĩnh (không bọc pill).
 - **Tính năng**: Hỗ trợ mở/đóng nhánh (`expandAll` / `collapseAll`), tìm kiếm tự mở đường dẫn cha chứa node khớp, chọn đơn (`selectable`) và đồng bộ checkbox cha–con (`indeterminate`) bỏ qua node `disabled`.
 
 ---
@@ -574,10 +574,10 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
   - Trạng thái thực tế: giao dịch trong bảng (`table-page`), tiến trình upload (`file-upload`), mốc trạng thái dòng thời gian (`timeline`).
   - Chip/tag nhập liệu có thể xóa (`chip-input`).
   - Trang showcase của chính badge, màu sắc hoặc tooltip (`badge-page`, `color-picker-page`, `tooltip-page`).
-  - Slot tùy chọn của component dùng chung (`dropdown-menu`, `account-dropdown`, `autocomplete`, `tree-view`, `delete-confirm-modal` với `detail.isBadge`).
+  - Slot tùy chọn của component dùng chung (`dropdown-menu`, `account-dropdown`, `autocomplete`, `delete-confirm-modal` với `detail.isBadge`).
 - **Không bọc pill / `<app-badge>` cho thông tin phụ thông thường**:
   - Tên mạng (`header`, `web3-demo`, `tx-success-modal`, `modal-page`): dùng chấm trạng thái (`emerald-500` / `rose-500`) + text đậm hoặc text thường.
-  - Hệ số phí gas (`tx-speed-selector`), `lastAction` / `lastExecuted`, số lượng icon / toast, giá trị đang chọn trong thanh mono (`autocomplete-page`, `tree-view-page`), nhãn dòng trùng (`pagination-page`): dùng text phẳng hoặc `font-mono`.
+  - Hệ số phí gas (`tx-speed-selector`), `lastAction` / `lastExecuted`, số lượng icon / toast, số đếm trên `tab-group` và `tree-view`, giá trị đang chọn trong thanh mono (`autocomplete-page`, `tree-view-page`), nhãn dòng trùng (`pagination-page`): dùng text phẳng hoặc `font-mono tabular-nums`.
   - Nhãn trang trí góc card (`card-page`), eyebrow trên hero slide (`carousel`), danh mục trong `Ctrl+K` (`command-palette`), và dữ liệu demo `PRO` / `Active` / `Web3`: bỏ pill hoặc chuyển thành text phụ yên tĩnh.
 - **`StatCardComponent`**: Chỉ số biến động (`changeValue`) hiển thị mũi tên + text màu `tabular-nums` (không nền/viền pill); card dùng `transition-[box-shadow]` (không transition `border-color`).
 - **Chế độ bề mặt sạch (Polish Mode)**: Không dùng `backdrop-blur-*` trên card/empty-state, không dùng gradient text trên số liệu ví, không dùng `shadow-primary/*` hay `hover:scale-*` dư thừa trên card/nút.

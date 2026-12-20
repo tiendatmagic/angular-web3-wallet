@@ -60,11 +60,11 @@
         <span
           [class]="
             (activeValue === opt.value
-              ? 'font-black bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:bg-[var(--color-primary)]/20 '
-              : 'font-black bg-slate-200/50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 ') +
+              ? 'text-[var(--color-primary)]/75 '
+              : 'text-slate-400 dark:text-slate-500 ') +
             badgeSizeClass
           "
-          class="select-none"
+          class="font-semibold tabular-nums select-none"
         >
           {{ opt.badge }}
         </span>

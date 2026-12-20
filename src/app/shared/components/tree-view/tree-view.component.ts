@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
-import { BadgeComponent } from '../badge/badge.component';
 import { CustomCheckboxComponent } from '../custom-checkbox/custom-checkbox.component';
 import { CustomSearchInputComponent } from '../custom-search-input/custom-search-input.component';
 import { TranslationService } from '@core/services/translation.service';
@@ -39,7 +38,6 @@ export interface FlattenedTreeNode {
   imports: [
     CommonModule,
     IconComponent,
-    BadgeComponent,
     CustomCheckboxComponent,
     CustomSearchInputComponent,
   ],

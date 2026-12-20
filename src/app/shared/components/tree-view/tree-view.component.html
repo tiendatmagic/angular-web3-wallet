@@ -78,14 +78,16 @@
           </span>
 
           @if (row.node.badge) {
-            <app-badge
-              [variant]="isSelected(row.node) ? 'primary' : 'neutral'"
-              size="sm"
-              rounded="full"
-              class="shrink-0"
+            <span
+              class="shrink-0 text-[11px] font-mono font-semibold tabular-nums select-none"
+              [ngClass]="
+                isSelected(row.node)
+                  ? 'text-[var(--color-primary)]/80'
+                  : 'text-slate-400 dark:text-slate-500'
+              "
             >
               {{ row.node.badge }}
-            </app-badge>
+            </span>
           }
         </div>
       }
