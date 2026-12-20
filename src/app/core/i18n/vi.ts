@@ -259,7 +259,7 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
     },
     modal_demo: {
       title: 'Hệ Thống Hộp Thoại Modal Động & Xác Nhận Xóa',
-      subtitle: 'Kiến trúc Modal động qua ModalService, bo góc 15px, kiểm tra an toàn và kết quả trả về rõ kiểu.',
+      subtitle: 'Kiến trúc Modal động qua ModalService, bo góc 12px, kiểm tra an toàn và kết quả trả về rõ kiểu.',
       open_btn: 'Mở Modal Demo Form',
       card_delete_title: 'Modal Xác Nhận Xóa',
       card_form_title: 'Modal Form Cấu Hình',
@@ -1024,7 +1024,7 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
       action_btn: 'Xem chi tiết',
       grid_title: 'Bố cục lưới nhiều thẻ',
       grid_item_title: 'Module ví',
-      grid_item_desc: 'Tái sử dụng app-card trên layout responsive 1–3 cột đồng bộ bo góc tối đa 15px.'
+      grid_item_desc: 'Tái sử dụng app-card trên layout responsive 1–3 cột đồng bộ bo góc tối đa 12px.'
     },
     kbd_demo: {
       single_title: 'Phím đơn lẻ',
@@ -1068,7 +1068,7 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
     feature2_title: 'Tích hợp ví Web3',
     feature2_desc: 'Hỗ trợ kết nối MetaMask, WalletConnect, chuyển mạng và gọi smart contract.',
     feature3_title: 'Hệ token đồng nhất',
-    feature3_desc: 'Bảng màu thương hiệu động, bo góc tối đa 15px, hỗ trợ sáng/tối và bố cục responsive.'
+    feature3_desc: 'Bảng màu thương hiệu động, bo góc tối đa 12px, hỗ trợ sáng/tối và bố cục responsive.'
   },
   contact: {
     title: 'Liên Hệ Với Chúng Tôi',

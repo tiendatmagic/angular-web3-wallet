@@ -75,7 +75,7 @@ export class DrawerComponent implements OnChanges, OnDestroy {
   get panelPositionClass(): string {
     if (this.position === 'bottom') {
       const anim = this.isClosing ? 'animate-drawer-bottom-out' : 'animate-drawer-bottom';
-      return `w-full max-w-2xl border-t rounded-t-[15px] max-h-[85vh] ${anim}`;
+      return `w-full max-w-2xl border-t rounded-t-xl max-h-[85vh] ${anim}`;
     }
 
     const border = this.position === 'left' ? 'border-r' : 'border-l';

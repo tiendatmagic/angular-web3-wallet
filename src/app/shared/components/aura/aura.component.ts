@@ -13,7 +13,7 @@ export class AuraComponent {
   @Input() size: 'xs' | 'sm' | 'md' | 'lg' | 'xl' = 'md';
   @Input() glow = true;
   @Input() speed = '4s';
-  @Input() radius = '15px';
+  @Input() radius = 'var(--radius-xl)';
   @Input() paused = false;
 
   get sizeStyles() {

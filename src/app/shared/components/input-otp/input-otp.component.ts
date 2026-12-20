@@ -517,8 +517,8 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
       this.size === 'sm'
         ? 'w-7.5 h-7.5 text-xs xs:w-8 xs:h-8 sm:w-9 sm:h-9 sm:text-sm rounded-[7px] xs:rounded-[8px] sm:rounded-[10px]'
         : this.size === 'lg'
-          ? 'w-9.5 h-9.5 text-sm xs:w-11 xs:h-11 sm:w-13 sm:h-13 md:w-14 md:h-14 sm:text-xl rounded-[10px] xs:rounded-[12px] sm:rounded-[14px]'
-          : 'w-8.5 h-8.5 text-xs xs:w-9.5 xs:h-9.5 sm:w-11 sm:h-11 md:w-12 md:h-12 sm:text-base rounded-[9px] xs:rounded-[10px] sm:rounded-[12px]';
+          ? 'w-9.5 h-9.5 text-sm xs:w-11 xs:h-11 sm:w-13 sm:h-13 md:w-14 md:h-14 sm:text-xl rounded-[10px] xs:rounded-xl'
+          : 'w-8.5 h-8.5 text-xs xs:w-9.5 xs:h-9.5 sm:w-11 sm:h-11 md:w-12 md:h-12 sm:text-base rounded-[9px] xs:rounded-[10px] sm:rounded-xl';
 
     if (this.disabled) {
       return `${sizeClasses} border-slate-200/60 dark:border-slate-800/60 opacity-50 bg-slate-100 dark:bg-slate-950/20 text-slate-400 dark:text-slate-500 shadow-none`;

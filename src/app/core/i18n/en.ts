@@ -259,7 +259,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     },
     modal_demo: {
       title: 'Dynamic Modal System & Delete Confirmation',
-      subtitle: 'Dynamic modal manager via ModalService with 15px border radius, confirmation guard, and typed return payloads.',
+      subtitle: 'Dynamic modal manager via ModalService with 12px border radius, confirmation guard, and typed return payloads.',
       open_btn: 'Open Demo Form Modal',
       card_delete_title: 'Delete Confirmation Modal',
       card_form_title: 'Config Form Modal',
@@ -1024,7 +1024,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
       action_btn: 'View details',
       grid_title: 'Multi-Card Responsive Grid',
       grid_item_title: 'Wallet Module',
-      grid_item_desc: 'Reuse app-card across responsive 1–3 column grids with consistent 15px max radius.'
+      grid_item_desc: 'Reuse app-card across responsive 1–3 column grids with consistent 12px max radius.'
     },
     kbd_demo: {
       single_title: 'Single Keys',
@@ -1068,7 +1068,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     feature2_title: 'Web3 wallet integration',
     feature2_desc: 'Supports MetaMask, WalletConnect, chain switching, and smart contract calls.',
     feature3_title: 'Consistent design tokens',
-    feature3_desc: 'Dynamic primary/secondary palette, 15px capped border radius, light/dark modes, and responsive layout.'
+    feature3_desc: 'Dynamic primary/secondary palette, 12px capped border radius, light/dark modes, and responsive layout.'
   },
   contact: {
     title: 'Contact Us',

@@ -11,10 +11,10 @@
   --color-primary: var(--dynamic-primary, #ff00dd);
   --color-secondary: var(--dynamic-secondary, #8000ff);
 
-  --radius-xl: 15px;
-  --radius-2xl: 15px;
-  --radius-3xl: 15px;
-  --radius-4xl: 15px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
 
   --animate-toast-in: toastSlideIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-toast-out: toastSlideOut 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
@@ -894,7 +894,7 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 .btn-lg {
-  @apply px-6 py-3.5 text-base rounded-[12px] gap-2 font-extrabold;
+  @apply px-6 py-3.5 text-base rounded-xl gap-2 font-extrabold;
 }
 
 .btn-group-attached-h {
@@ -915,14 +915,14 @@ body.dark ::-webkit-scrollbar-thumb {
 .btn-group-attached-h > *:first-child > .btn,
 .btn-group-attached-h > *:first-child > button,
 .btn-group-attached-h > *:first-child > a {
-  @apply rounded-l-[12px];
+  @apply rounded-l-xl;
 }
 
 .btn-group-attached-h > *:last-child,
 .btn-group-attached-h > *:last-child > .btn,
 .btn-group-attached-h > *:last-child > button,
 .btn-group-attached-h > *:last-child > a {
-  @apply rounded-r-[12px];
+  @apply rounded-r-xl;
 }
 
 .btn-group-attached-h > *:hover,
@@ -945,11 +945,11 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 .btn-group-attached-v > *:first-child {
-  @apply rounded-t-[12px];
+  @apply rounded-t-xl;
 }
 
 .btn-group-attached-v > *:last-child {
-  @apply rounded-b-[12px];
+  @apply rounded-b-xl;
 }
 
 .btn-group-attached-v > *:hover,
@@ -1024,7 +1024,7 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 @utility tab-group-lg {
-  @apply h-[50px] p-1.5 rounded-[14px] gap-1.5;
+  @apply h-[50px] p-1.5 rounded-xl gap-1.5;
 }
 
 @utility tab-item {
@@ -1048,11 +1048,11 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 @utility app-card {
-  @apply bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 shadow-lg shadow-slate-200/50 dark:shadow-slate-900/30 rounded-[15px] p-4 sm:p-6;
+  @apply bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 shadow-lg shadow-slate-200/50 dark:shadow-slate-900/30 rounded-xl p-4 sm:p-6;
 }
 
 @utility app-card-interactive {
-  @apply bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 shadow-sm shadow-slate-200/40 dark:shadow-slate-900/30 rounded-[15px] p-4 sm:p-6 transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary/35 cursor-pointer;
+  @apply bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 shadow-sm shadow-slate-200/40 dark:shadow-slate-900/30 rounded-xl p-4 sm:p-6 transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-primary/35 cursor-pointer;
 }
 
 @utility glass-popover {
@@ -1081,7 +1081,7 @@ body.dark ::-webkit-scrollbar-thumb {
 
 @utility aura-wrapper {
   @apply relative w-full h-full;
-  border-radius: var(--aura-radius, 15px);
+  border-radius: var(--aura-radius, var(--radius-xl));
 
   &.is-paused .aura-glow,
   &.is-paused .aura-border {
@@ -1143,7 +1143,7 @@ body.dark ::-webkit-scrollbar-thumb {
 @utility aura-border {
   @apply absolute -z-10 pointer-events-none;
   inset: var(--border-inset, -1.5px);
-  border-radius: calc(var(--aura-radius, 15px) + var(--border-offset, 1.5px));
+  border-radius: calc(var(--aura-radius, var(--radius-xl)) + var(--border-offset, 1.5px));
   animation: aura-spin var(--aura-speed, 4s) linear infinite;
 }
 

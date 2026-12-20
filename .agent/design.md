@@ -51,10 +51,10 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
   --color-primary: var(--dynamic-primary, #ff00dd);
   --color-secondary: var(--dynamic-secondary, #8000ff);
 
-  --radius-xl: 15px;
-  --radius-2xl: 15px;
-  --radius-3xl: 15px;
-  --radius-4xl: 15px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
 
   --animate-toast-in: toastSlideIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-popover-in: popoverIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -169,15 +169,15 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
 
 ## 4. Bo góc & Đường viền (Border Radius & Borders)
 
-- **Giới hạn Bo góc tối đa (Border Radius Constraint)**: Cap tối đa độ bo góc của các thẻ, ô nhập liệu và khung chứa là **`15px`**.
+- **Giới hạn Bo góc tối đa (Border Radius Constraint)**: Cap tối đa độ bo góc của các thẻ, ô nhập liệu và khung chứa là **`12px`**.
   - **CSS Variable Overrides**:
     ```css
-    --radius-xl: 15px;
-    --radius-2xl: 15px;
-    --radius-3xl: 15px;
-    --radius-4xl: 15px;
+    --radius-xl: 12px;
+    --radius-2xl: 12px;
+    --radius-3xl: 12px;
+    --radius-4xl: 12px;
     ```
-  - Nút bấm, ô nhập liệu sử dụng `rounded-xl` hoặc `rounded-2xl` (tương đương tối đa `15px`).
+  - Nút bấm, ô nhập liệu, thẻ, modal và popover sử dụng token chuẩn `rounded-xl` (hoặc `rounded-2xl` / `var(--radius-xl)` trong CSS) — **không** gắn cứng `rounded-[12px]` để chỉ cần sửa 1 chỗ trong `@theme` khi thay đổi bo góc toàn dự án.
 - **Đường viền (Borders)**:
   - Đường viền 1px mảnh mờ hiện đại theo phong cách Glassmorphism:
     - Chế độ Sáng: `border border-slate-200/60` hoặc `border-slate-200/50`.
@@ -325,7 +325,7 @@ Tất cả các nút đều kế thừa `.btn` cơ sở với `select-none`, `cu
 **Modifiers Kích cỡ Nút**:
 - `.btn-sm`: `px-3 py-1.5 text-xs rounded-lg gap-1`
 - `.btn-md`: `px-4 py-2.5 text-sm rounded-xl gap-1.5`
-- `.btn-lg`: `px-6 py-3.5 text-base rounded-[12px] gap-2 font-extrabold`
+- `.btn-lg`: `px-6 py-3.5 text-base rounded-xl gap-2 font-extrabold`
 - Nút trải dài toàn chiều rộng: dùng trực tiếp utility Tailwind `w-full justify-center`.
 
 ### 6.5. Biểu Tượng Vector SVG & Logo (100% NO Raw Emojis)
@@ -422,7 +422,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
    - **Slide Animations**:
      - Right: `animate-drawer-right` (trượt vào từ phải qua) / `animate-drawer-right-out`.
      - Left: `animate-drawer-left` (trượt vào từ trái qua) / `animate-drawer-left-out`.
-     - Bottom: `animate-drawer-bottom` (trượt lên từ đáy) / `animate-drawer-bottom-out` (bo góc đỉnh `rounded-t-[15px] max-h-[85vh]`).
+     - Bottom: `animate-drawer-bottom` (trượt lên từ đáy) / `animate-drawer-bottom-out` (bo góc đỉnh `rounded-t-xl max-h-[85vh]`).
 
 ---
 
@@ -451,7 +451,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
   - Hỗ trợ tham số `@Input() size: 'sm' | 'md' | 'lg' = 'md'`:
     - **`sm` (Small)**: Container cao `h-[34px] p-0.5 rounded-lg gap-1`, pill `top-0.5 bottom-0.5 rounded-md`, tab item `h-7 px-2.5 rounded-md text-xs gap-1`, icon `w-3.5 h-3.5`, badge `text-[10px]`.
     - **`md` (Medium - Mặc định)**: Container cao `h-[42px] p-1 rounded-xl gap-1`, pill `top-1 bottom-1 rounded-lg`, tab item `h-8 px-3.5 rounded-lg text-xs gap-1.5`, icon `w-4 h-4`, badge `text-[11px]`.
-    - **`lg` (Large)**: Container cao `h-[50px] p-1.5 rounded-[14px] gap-1.5`, pill `top-1.5 bottom-1.5 rounded-[10px]`, tab item `h-[38px] px-4.5 rounded-[10px] text-sm font-bold gap-2`, icon `w-4.5 h-4.5`, badge `text-xs`.
+    - **`lg` (Large)**: Container cao `h-[50px] p-1.5 rounded-xl gap-1.5`, pill `top-1.5 bottom-1.5 rounded-[10px]`, tab item `h-[38px] px-4.5 rounded-[10px] text-sm font-bold gap-2`, icon `w-4.5 h-4.5`, badge `text-xs`.
 
 ---
 
@@ -459,7 +459,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 
 - **Kiến trúc Portal**: Render khung nổi bằng `ViewContainerRef.createEmbeddedView` gắn trực tiếp vào `document.body` với `fixed z-[75]` để tránh bị cắt bởi `overflow-hidden` của thẻ/bảng và tránh lỗi lồng `backdrop-filter`.
 - **Đồng bộ hệ thống**: Phối hợp trạng thái mở duy nhất qua `DropdownService` (mở Popover/Popconfirm sẽ tự động đóng Dropdown/Popover khác đang mở).
-- **Bề mặt & Hoạt ảnh**: Dùng `glass-popover`, `animate-popover-in`, `rounded-[15px]`, `border border-slate-200/80 dark:border-slate-800/80` (mũi tên đồng bộ `bg-white/90 dark:bg-slate-900/85`). Hỗ trợ auto-flip theo viewport (`top`, `bottom`, `left`, `right`), mũi tên căn động theo tâm trigger, `trigger: 'click' | 'hover'` (độ trễ rời chuột 120ms), đóng bằng `Esc` hoặc click ra ngoài.
+- **Bề mặt & Hoạt ảnh**: Dùng `glass-popover`, `animate-popover-in`, `rounded-xl`, `border border-slate-200/80 dark:border-slate-800/80` (mũi tên đồng bộ `bg-white/90 dark:bg-slate-900/85`). Hỗ trợ auto-flip theo viewport (`top`, `bottom`, `left`, `right`), mũi tên căn động theo tâm trigger, `trigger: 'click' | 'hover'` (độ trễ rời chuột 120ms), đóng bằng `Esc` hoặc click ra ngoài.
 - **Popconfirm**: Bọc trực tiếp `<app-popover>` (không nhân đôi logic positioning), tái sử dụng `<button app-button size="sm">` và `<app-icon>`, hỗ trợ `variant: 'danger' | 'warning' | 'primary'` và fallback nhãn `common.confirm` / `common.cancel`.
 
 ---
@@ -475,7 +475,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 ### 6.16. Command Palette (`CommandPaletteComponent`, `CommandPaletteService`)
 
 - **Mục đích & Tích hợp**: Bảng tìm kiếm nhanh và thực thi lệnh bằng bàn phím (`Ctrl+K` / `Cmd+K`), hỗ trợ đồng thời chế độ điều khiển độc lập (`[isOpen]` / `(isOpenChange)`) và chế độ toàn cục (`[useGlobalService]="true"` qua `CommandPaletteService`, gắn sẵn tại `app.html` và nút mở nhanh trên `HeaderComponent`).
-- **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`), bề mặt dùng **`glass-dialog rounded-[15px] border border-slate-200/50 dark:border-slate-800/50`** (đồng bộ độ đục kính 98% Light / 95% Dark, `blur(24px)`, `shadow-xl` và viền mảnh giống `modal`, `modal-wrapper`, `delete-confirm-modal`, `drawer`) kết hợp `animate-modal-in`/`out`.
+- **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`), bề mặt dùng **`glass-dialog rounded-xl border border-slate-200/50 dark:border-slate-800/50`** (đồng bộ độ đục kính 98% Light / 95% Dark, `blur(24px)`, `shadow-xl` và viền mảnh giống `modal`, `modal-wrapper`, `delete-confirm-modal`, `drawer`) kết hợp `animate-modal-in`/`out`.
 - **Kế thừa & Tương tác**: Tái sử dụng `<app-icon>`, `<app-kbd>`, `<app-empty-state>`; hỗ trợ lọc theo `title`/`subtitle`/`group`/`keywords`, điều hướng bằng `↑`/`↓`, chọn bằng `Enter`, đóng bằng `Esc`. Nhãn phụ `entry.item.badge` (như tên danh mục) hiển thị dạng text mờ căn phải (`text-[11px] font-semibold`), **không** bọc `<app-badge>` pill để danh sách gọn gàng. Tuân thủ chuẩn placeholder toàn cục (14px, `font-normal`, không ghi đè class kích thước).
 
 ---
@@ -492,7 +492,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 ### 6.18. Autocomplete / Combobox (`AutocompleteComponent`)
 
 - **Phân biệt với `CustomSelectComponent`**: Cho phép vừa gõ tự do (`allowCustomValue`) vừa chọn gợi ý, hỗ trợ tìm kiếm async API (`filterLocally="false"`, `debounceMs`, `loading` spinner) và hiển thị option giàu thông tin (`icon`, `label`, `subtitle`, `meta`, `badge`).
-- **Kiến trúc Portal & Đồng bộ**: Render dropdown bằng `ViewContainerRef.createEmbeddedView` gắn `document.body` (`fixed z-[75]`, `glass-popover`, `border border-slate-200/80 dark:border-slate-800/80`, `animate-popover-in`, `rounded-[15px]`), tự đảo lên trên khi sát đáy viewport, phối hợp đóng/mở với `DropdownService`.
+- **Kiến trúc Portal & Đồng bộ**: Render dropdown bằng `ViewContainerRef.createEmbeddedView` gắn `document.body` (`fixed z-[75]`, `glass-popover`, `border border-slate-200/80 dark:border-slate-800/80`, `animate-popover-in`, `rounded-xl`), tự đảo lên trên khi sát đáy viewport, phối hợp đóng/mở với `DropdownService`.
 - **Tương tác & Form Integration**: Tích hợp `ControlValueAccessor` và `FORM_FIELD_CONTEXT`, dùng `.form-input` chuẩn, hỗ trợ `↑`/`↓`/`Enter`/`Esc`, nút xóa nhanh `btn-close-sm`.
 
 ---
@@ -530,7 +530,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 ### 6.23. Image Lightbox / Gallery (`ImageLightboxComponent`)
 
 - **Tái sử dụng trong `FileUploadComponent`**: Thay thế modal xem trước viết cứng trong `file-upload.component.html` bằng `<app-image-lightbox>` để loại bỏ trùng lặp và bổ sung trải nghiệm gallery đầy đủ.
-- **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`, hộp thoại `glass-dialog rounded-[15px] border border-slate-200/80 dark:border-slate-800/80` + `animate-modal-in`/`out`). Nút chuyển ảnh trái/phải dùng `glass-popover`.
+- **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`, hộp thoại `glass-dialog rounded-xl border border-slate-200/80 dark:border-slate-800/80` + `animate-modal-in`/`out`). Nút chuyển ảnh trái/phải dùng `glass-popover`.
 - **Tính năng**: Chuyển ảnh `←`/`→`, zoom (`0.5×`–`3×` bằng nút hoặc con lăn chuột), xoay ±90° (`R`), reset (`0`), dải thumbnail, tải ảnh, đóng bằng `Esc` hoặc click nền. Bộ đếm `activeIndex + 1 / images.length` hiển thị dạng text phẳng `text-xs font-mono font-semibold tabular-nums` (không bọc hộp pill).
 
 ---
@@ -563,7 +563,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 
 ### 6.27. Carousel / Slider Banner (`CarouselComponent`)
 
-- **Hoạt ảnh GPU**: Track `translateX(-index * 100%)` với `transform-gpu transition-[transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`, khung `rounded-[15px] border border-slate-200/80 dark:border-slate-800/80`.
+- **Hoạt ảnh GPU**: Track `translateX(-index * 100%)` với `transform-gpu transition-[transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`, khung `rounded-xl border border-slate-200/80 dark:border-slate-800/80`.
 - **Điều khiển**: Nút mũi tên dùng `glass-popover`, dots chỉ báo ở đáy, hỗ trợ vuốt ngang (pointer swipe), phím `←`/`→`, và `autoplay` tự tạm dừng khi rê chuột (`pauseOnHover`). Nhãn `slide.badge` hiển thị dạng eyebrow text (`text-[11px] font-bold uppercase tracking-widest text-white/80`) thay vì pill kính mờ.
 
 ---

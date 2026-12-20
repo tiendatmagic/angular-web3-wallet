@@ -13,7 +13,7 @@
   @if (type === 'bar') {
     <div class="flex items-center gap-3">
       <div
-        class="progress-track relative w-full bg-slate-100 dark:bg-slate-800/80 rounded-[15px] overflow-hidden shadow-inner flex"
+        class="progress-track relative w-full bg-slate-100 dark:bg-slate-800/80 rounded-xl overflow-hidden shadow-inner flex"
         [ngClass]="getBarHeightClass()"
       >
         @if (segments.length > 0) {
@@ -39,13 +39,13 @@
         @else {
           @if (indeterminate) {
             <div
-              class="progress-fill-indeterminate h-full w-full rounded-[15px]"
+              class="progress-fill-indeterminate h-full w-full rounded-xl"
               [ngClass]="getVariantClasses()"
             ></div>
           }
           @else {
             <div
-              class="progress-fill h-full transition-[width] duration-500 ease-out rounded-[15px] flex items-center justify-end pr-2 text-[10px] font-bold text-white leading-none"
+              class="progress-fill h-full transition-[width] duration-500 ease-out rounded-xl flex items-center justify-end pr-2 text-[10px] font-bold text-white leading-none"
               [style.width.%]="percentage()"
               [ngClass]="[
                 getVariantClasses(),

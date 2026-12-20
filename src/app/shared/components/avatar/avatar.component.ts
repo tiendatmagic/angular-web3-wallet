@@ -31,9 +31,9 @@ const COUNTER_SIZE_CLASSES: Record<AvatarSize, string> = {
 const SQUARE_RADIUS_CLASSES: Record<AvatarSize, string> = {
   xs: 'rounded-[8px]',
   sm: 'rounded-[10px]',
-  md: 'rounded-[12px]',
-  lg: 'rounded-[13px]',
-  xl: 'rounded-[15px]',
+  md: 'rounded-xl',
+  lg: 'rounded-xl',
+  xl: 'rounded-xl',
 };
 
 const STATUS_SIZE_CLASSES: Record<AvatarSize, string> = {

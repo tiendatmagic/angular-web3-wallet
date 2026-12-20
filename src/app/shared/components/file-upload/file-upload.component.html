@@ -11,7 +11,7 @@
 
   @if (effectiveVariant() === 'horizontal') {
     <div
-      class="relative group cursor-pointer transition-[transform,scale,background-color,box-shadow] duration-200 select-none rounded-[15px] p-4 border border-dashed"
+      class="relative group cursor-pointer transition-[transform,scale,background-color,box-shadow] duration-200 select-none rounded-xl p-4 border border-dashed"
       [ngClass]="{
         'border-slate-200/60 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-950/40 hover:border-[var(--color-primary)] hover:bg-slate-100/90 dark:hover:bg-slate-950/60 shadow-sm':
           !isDragging() && !disabled,
@@ -28,7 +28,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-[12px] flex items-center justify-center shrink-0 transition-transform"
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 transition-transform"
             [ngClass]="{
               'bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/20':
                 !isDragging(),
@@ -82,7 +82,7 @@
 
   @if (effectiveVariant() === 'dropzone') {
     <div
-      class="relative group cursor-pointer transition-[transform,scale,background-color,box-shadow] duration-200 select-none rounded-[15px] p-6 text-center border border-dashed"
+      class="relative group cursor-pointer transition-[transform,scale,background-color,box-shadow] duration-200 select-none rounded-xl p-6 text-center border border-dashed"
       [ngClass]="{
         'border-slate-200/60 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-950/40 hover:border-[var(--color-primary)] hover:bg-slate-100/90 dark:hover:bg-slate-950/60':
           !isDragging() && !disabled,
@@ -112,7 +112,7 @@
 
   @if (effectiveVariant() === 'avatar') {
     <div
-      class="relative group cursor-pointer transition-[background-color,box-shadow] duration-200 select-none rounded-[15px] p-4 flex flex-col items-center justify-center text-center border border-dashed border-slate-200/60 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-950/40 hover:border-[var(--color-primary)]"
+      class="relative group cursor-pointer transition-[background-color,box-shadow] duration-200 select-none rounded-xl p-4 flex flex-col items-center justify-center text-center border border-dashed border-slate-200/60 dark:border-slate-800/60 bg-slate-100 dark:bg-slate-950/40 hover:border-[var(--color-primary)]"
       (click)="triggerFileInput()"
     >
       @if (files().length > 0 && files()[0].previewUrl) {
@@ -184,7 +184,7 @@
       <div class="space-y-2">
         @for (file of files(); track file.id) {
           <div
-            class="relative flex items-center gap-3 p-2.5 rounded-[12px] border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 shadow-sm hover:shadow transition-[background-color,box-shadow] duration-200 group/item animate-fade-up-in"
+            class="relative flex items-center gap-3 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 shadow-sm hover:shadow transition-[background-color,box-shadow] duration-200 group/item animate-fade-up-in"
             [ngClass]="{
               'border-red-500/40 bg-red-50/20 dark:bg-red-950/10': file.status === 'error',
               'border-emerald-500/30 bg-emerald-50/20 dark:bg-emerald-950/10':

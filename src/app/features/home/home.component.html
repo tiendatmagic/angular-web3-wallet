@@ -34,7 +34,7 @@
       @for (item of filteredComponents(); track item.slug) {
         <a
           [routerLink]="item.route"
-          class="group flex flex-col rounded-[15px] bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800/70 shadow-xs hover:border-[var(--color-primary)]/45 dark:hover:border-[var(--color-primary)]/45 transition-[border-color,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden select-none"
+          class="group flex flex-col rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800/70 shadow-xs hover:border-[var(--color-primary)]/45 dark:hover:border-[var(--color-primary)]/45 transition-[border-color,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden select-none"
         >
           <app-component-preview [slug]="item.slug" />
 
@@ -71,7 +71,7 @@
       }
     </section>
   } @else {
-    <div class="rounded-[15px] bg-white/80 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70 p-8 sm:p-12">
+    <div class="rounded-xl bg-white/80 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800/70 p-8 sm:p-12">
       <app-empty-state
         iconName="search"
         [title]="'catalog.empty_title' | translate"

@@ -31,5 +31,5 @@ export class AuraPageComponent {
   public demoAuraGlow = signal(true);
   public demoAuraPaused = signal(false);
   public demoAuraSpeed = signal('4s');
-  public demoAuraRadius = signal('15px');
+  public demoAuraRadius = signal('12px');
 }

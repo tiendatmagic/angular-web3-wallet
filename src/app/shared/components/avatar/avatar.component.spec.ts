@@ -58,7 +58,7 @@ describe('AvatarComponent', () => {
     component.status = 'online';
     fixture.detectChanges();
 
-    expect(component.shapeClass).toBe('rounded-[15px]');
+    expect(component.shapeClass).toBe('rounded-xl');
     const statusDot = fixture.nativeElement.querySelector('span.bg-emerald-500');
     expect(statusDot).toBeTruthy();
     expect(statusDot.classList.contains('-bottom-0.5')).toBe(true);
