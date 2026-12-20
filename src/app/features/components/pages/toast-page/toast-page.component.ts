@@ -10,7 +10,6 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 import { FormFieldComponent } from '@shared/components/form-field/form-field.component';
 import { CustomInputComponent } from '@shared/components/custom-input/custom-input.component';
 import { TabGroupComponent, TabOption } from '@shared/components/tab-group/tab-group.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 @Component({
@@ -27,7 +26,6 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
     FormFieldComponent,
     CustomInputComponent,
     TabGroupComponent,
-    BadgeComponent,
     TranslatePipe
   ],
   templateUrl: './toast-page.component.html'

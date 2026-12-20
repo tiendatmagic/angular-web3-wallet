@@ -28,11 +28,11 @@ export class ToastComponent {
   getIconBgClass(type: ToastItem['type']): string {
     switch (type) {
       case 'error':
-        return 'bg-rose-500 shadow-rose-500/20';
+        return 'bg-rose-500';
       case 'warning':
-        return 'bg-amber-500 shadow-amber-500/20';
+        return 'bg-amber-500';
       default:
-        return 'bg-emerald-500 shadow-emerald-500/20';
+        return 'bg-emerald-500';
     }
   }
 

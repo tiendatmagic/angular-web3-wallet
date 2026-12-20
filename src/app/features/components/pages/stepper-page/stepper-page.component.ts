@@ -34,7 +34,7 @@ export class StepperPageComponent {
     return [
       { label: this.translationService.t('showcase.step_approve'), subtitle: this.translationService.t('showcase.step_approve_description'), icon: 'key' },
       { label: this.translationService.t('showcase.step_deposit'), subtitle: this.translationService.t('showcase.step_deposit_description'), icon: 'wallet' },
-      { label: this.translationService.t('showcase.step_mint'), subtitle: this.translationService.t('showcase.step_mint_description'), icon: 'sparkles' },
+      { label: this.translationService.t('showcase.step_mint'), subtitle: this.translationService.t('showcase.step_mint_description'), icon: 'layers' },
       { label: this.translationService.t('showcase.step_complete'), subtitle: this.translationService.t('showcase.step_complete_description') }
     ];
   });

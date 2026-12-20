@@ -43,7 +43,7 @@ export class ModalPageComponent {
   itemName: 'Cyber Samurai #9821',
   itemType: 'ERC-721 Token',
   itemDetails: [
-    { label: 'Network', value: 'Arbitrum One', isBadge: true },
+    { label: 'Network', value: 'Arbitrum One' },
     { label: 'Tx Hash', value: '0x71C7...9821', isMono: true }
   ],
   requireConfirmationText: true,
@@ -65,7 +65,7 @@ modalRef.afterClosed$.subscribe(result => {
       itemName: this.translationService.t('delete_modal.sample_item_name'),
       itemType: this.translationService.t('delete_modal.sample_item_type'),
       itemDetails: [
-        { label: this.translationService.t('delete_modal.detail_network'), value: 'Arbitrum One', isBadge: true, badgeVariant: 'primary' },
+        { label: this.translationService.t('delete_modal.detail_network'), value: 'Arbitrum One' },
         { label: this.translationService.t('delete_modal.detail_token_id'), value: '0x71C7...9821', isMono: true },
         { label: this.translationService.t('delete_modal.detail_created_at'), value: '2026-08-15 14:20' },
         { label: this.translationService.t('delete_modal.detail_estimated_gas'), value: '0.00042 ETH ($1.25)', isMono: true }

@@ -12,7 +12,6 @@ import {
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { MODAL_DATA, ModalRef } from '@core/services/modal-ref';
 import { TranslationService } from '@core/services/translation.service';
@@ -23,7 +22,7 @@ import { TxSuccessModalData } from './tx-success-modal.types';
   selector: 'app-tx-success-modal',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, ButtonComponent, BadgeComponent, TranslatePipe],
+  imports: [CommonModule, IconComponent, ButtonComponent, TranslatePipe],
   templateUrl: './tx-success-modal.component.html',
   host: { class: 'block' }
 })

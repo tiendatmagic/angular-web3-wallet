@@ -9,7 +9,6 @@ import {
 import { CommandPaletteService } from '@shared/components/command-palette/command-palette.service';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { CardComponent } from '@shared/components/card/card.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { KbdComponent } from '@shared/components/kbd/kbd.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { AlertComponent } from '@shared/components/alert/alert.component';
@@ -28,7 +27,6 @@ import { StateService } from '@core/services/state.service';
     CommandPaletteComponent,
     ButtonComponent,
     CardComponent,
-    BadgeComponent,
     KbdComponent,
     IconComponent,
     AlertComponent,
@@ -69,7 +67,6 @@ export class CommandPalettePageComponent {
         group: actionsGroup,
         icon: 'send',
         shortcut: ['N'],
-        badge: 'Web3',
         keywords: ['send', 'tx', 'transaction', 'transfer', 'giao dich'],
         action: () => this.notifyExecuted(this.translationService.t('cards.command_palette.demo_create_tx')),
       },

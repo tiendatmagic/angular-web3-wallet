@@ -101,8 +101,7 @@ export class DemoModalComponent {
     return {
       title: this.translationService.t('cards.dropdown.demo_user_name'),
       subtitle: '0x71C...39A2 • tiendat.eth',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
-      statusBadge: 'PRO'
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80'
     };
   });
 
@@ -111,7 +110,7 @@ export class DemoModalComponent {
     return [
       { type: 'header', label: this.translationService.t('cards.dropdown.header_dapp') },
       { id: 'profile', label: this.translationService.t('cards.dropdown.profile'), icon: 'user' },
-      { id: 'wallet', label: this.translationService.t('cards.dropdown.connected_wallet'), icon: 'wallet', badge: this.translationService.t('showcase.active'), badgeVariant: 'success' },
+      { id: 'wallet', label: this.translationService.t('cards.dropdown.connected_wallet'), icon: 'wallet' },
       { id: 'settings', label: this.translationService.t('cards.dropdown.system_settings'), icon: 'settings' },
       { type: 'separator' },
       { id: 'logout', label: this.translationService.t('cards.dropdown.logout'), icon: 'logout', variant: 'danger' }

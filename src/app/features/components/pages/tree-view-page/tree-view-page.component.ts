@@ -4,7 +4,6 @@ import { ComponentDocShellComponent } from '@features/components/shared/componen
 import { TreeViewComponent, TreeNode } from '@shared/components/tree-view/tree-view.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { CardComponent } from '@shared/components/card/card.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { TranslationService } from '@core/services/translation.service';
 
@@ -18,7 +17,6 @@ import { TranslationService } from '@core/services/translation.service';
     TreeViewComponent,
     ButtonComponent,
     CardComponent,
-    BadgeComponent,
     TranslatePipe,
   ],
   templateUrl: './tree-view-page.component.html',
@@ -61,7 +59,7 @@ export class TreeViewPageComponent {
         label: this.translationService.t('cards.tree_view.node_settings'),
         icon: 'settings',
         children: [
-          { id: 'settings-theme', label: this.translationService.t('cards.tree_view.node_settings_theme'), icon: 'sparkles' },
+          { id: 'settings-theme', label: this.translationService.t('cards.tree_view.node_settings_theme'), icon: 'sun' },
           { id: 'settings-rpc', label: this.translationService.t('cards.tree_view.node_settings_rpc'), icon: 'globe', disabled: true },
         ],
       },

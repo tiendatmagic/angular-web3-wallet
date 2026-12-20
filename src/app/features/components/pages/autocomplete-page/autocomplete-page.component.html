@@ -27,7 +27,7 @@
       <div class="flex items-center flex-wrap gap-2 text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2">
         <span>{{ 'cards.autocomplete.selected_label' | translate }}:</span>
         @if (selectedToken(); as tok) {
-          <app-badge variant="primary" size="sm" rounded="full">{{ tok.value }} ({{ tok.meta }})</app-badge>
+          <span class="font-bold text-slate-800 dark:text-slate-100">{{ tok.value }} ({{ tok.meta }})</span>
         } @else {
           <span>{{ tokenValue() || '—' }}</span>
         }
@@ -66,7 +66,7 @@
       <div class="flex items-center flex-wrap gap-2 text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2">
         <span>{{ 'cards.autocomplete.selected_label' | translate }}:</span>
         @if (selectedDirectory(); as dir) {
-          <app-badge variant="secondary" size="sm" rounded="full">{{ dir.label }}</app-badge>
+          <span class="font-bold text-slate-800 dark:text-slate-100">{{ dir.label }}</span>
         } @else {
           <span>{{ asyncValue() || '—' }}</span>
         }

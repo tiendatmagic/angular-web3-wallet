@@ -4,14 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { StateService } from '@core/services/state.service';
 import { TranslationService } from '@core/services/translation.service';
 import { TabGroupComponent, TabOption } from '@shared/components/tab-group/tab-group.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 @Component({
   selector: 'app-tx-speed-selector',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, TabGroupComponent, BadgeComponent, TranslatePipe],
+  imports: [CommonModule, FormsModule, TabGroupComponent, TranslatePipe],
   templateUrl: './tx-speed-selector.component.html',
   host: { 'class': 'block' },
 })

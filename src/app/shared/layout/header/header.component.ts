@@ -10,7 +10,6 @@ import { LogoComponent } from '@shared/components/logo/logo.component';
 import { LanguageSelectorComponent } from '@shared/components/language-selector/language-selector.component';
 import { NetworkSelectorComponent } from '@shared/components/network-selector/network-selector.component';
 import { AccountDropdownComponent } from '@shared/components/account-dropdown/account-dropdown.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { KbdComponent } from '@shared/components/kbd/kbd.component';
 import { CommandPaletteService } from '@shared/components/command-palette/command-palette.service';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
@@ -22,7 +21,6 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
   imports: [
     CommonModule,
     IconComponent,
-    BadgeComponent,
     KbdComponent,
     RouterModule,
     FormsModule,

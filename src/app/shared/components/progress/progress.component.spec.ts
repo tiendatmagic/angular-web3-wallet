@@ -29,7 +29,7 @@ describe('ProgressComponent', () => {
     const topHeaders = compiled.querySelectorAll('.progress-wrapper > .flex.items-center.justify-between');
     expect(topHeaders.length).toBe(0);
 
-    const innerLabel = compiled.querySelector('.absolute span.uppercase');
+    const innerLabel = compiled.querySelector('.absolute span.text-slate-500');
     expect(innerLabel?.textContent?.trim()).toBe('Circular Ring');
   });
 

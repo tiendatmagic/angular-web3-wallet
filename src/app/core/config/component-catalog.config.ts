@@ -143,7 +143,7 @@ const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     title: 'Badge',
     descKey: 'catalog.items.badge',
     category: 'data',
-    icon: 'sparkles',
+    icon: 'tag',
     keywords: ['badge', 'tag', 'chip', 'status', 'nhan', 'tooltip']
   },
   {
@@ -296,7 +296,7 @@ const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     title: 'Ripple Effect',
     descKey: 'catalog.items.ripple',
     category: 'utility',
-    icon: 'sparkles',
+    icon: 'waveform',
     keywords: ['ripple', 'wave', 'touch', 'effect', 'gon song']
   },
   {
@@ -305,7 +305,7 @@ const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     title: 'Aura Glow',
     descKey: 'catalog.items.aura',
     category: 'web3',
-    icon: 'sparkles',
+    icon: 'layers',
     keywords: ['aura', 'glow', 'gradient', 'border', 'neon', 'phat sang']
   },
   {
@@ -377,7 +377,7 @@ const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     title: 'Color Picker',
     descKey: 'catalog.items.color_picker',
     category: 'web3',
-    icon: 'sparkles',
+    icon: 'sliders-horizontal',
     keywords: ['color', 'picker', 'theme', 'hex', 'hsv', 'primary', 'mau sac', 'dynamic']
   },
   {
@@ -449,7 +449,7 @@ const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     title: 'Icon Gallery',
     descKey: 'catalog.items.icon',
     category: 'utility',
-    icon: 'sparkles',
+    icon: 'grid',
     keywords: ['icon', 'svg', 'gallery', 'symbol', 'search', 'bieu tuong']
   },
   {

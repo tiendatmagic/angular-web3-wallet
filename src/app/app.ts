@@ -106,7 +106,6 @@ export class App {
           : this.translationService.t('cards.command_palette.action_connect_wallet'),
         group: actionGroup,
         icon: this.stateService.isConnected() ? 'logout' : 'wallet',
-        badge: 'Web3',
         keywords: ['wallet', 'connect', 'disconnect', 'metamask', 'vi'],
         action: () => {
           if (this.stateService.isConnected()) {

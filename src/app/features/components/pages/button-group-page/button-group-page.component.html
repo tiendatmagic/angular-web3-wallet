@@ -12,7 +12,9 @@
         </div>
 
         @if (lastAction()) {
-          <app-badge variant="primary" size="sm" rounded="full">{{ lastAction() }}</app-badge>
+          <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
+            {{ lastAction() }}
+          </span>
         }
       </div>
 

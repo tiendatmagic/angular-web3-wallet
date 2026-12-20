@@ -1,7 +1,7 @@
 <app-component-doc-shell slug="card">
   <div class="space-y-6">
     <div class="space-y-3">
-      <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+      <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 flex items-center gap-2">
         <app-icon name="grid" class="w-3.5 h-3.5 text-primary" />
         {{ 'cards.card_demo.variants_title' | translate }}
       </h4>
@@ -17,9 +17,9 @@
                 {{ 'cards.card_demo.static_title' | translate }}
               </h5>
             </div>
-            <app-badge variant="neutral" size="sm">
+            <span class="text-xs font-bold text-slate-400 dark:text-slate-500 select-none">
               {{ 'cards.card_demo.static_badge' | translate }}
-            </app-badge>
+            </span>
           </div>
 
           <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
@@ -52,9 +52,9 @@
                 {{ 'cards.card_demo.interactive_title' | translate }}
               </h5>
             </div>
-            <app-badge variant="success" size="sm">
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 select-none">
               {{ 'cards.card_demo.interactive_badge' | translate }}
-            </app-badge>
+            </span>
           </div>
 
           <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
@@ -70,7 +70,7 @@
     </div>
 
     <div class="space-y-3">
-      <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+      <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 flex items-center gap-2">
         <app-icon name="dashboard" class="w-3.5 h-3.5 text-primary" />
         {{ 'cards.card_demo.grid_title' | translate }}
       </h4>
@@ -90,7 +90,9 @@
               <span class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/70 text-primary flex items-center justify-center">
                 <app-icon [name]="item.icon" class="w-4.5 h-4.5" />
               </span>
-              <app-badge [variant]="item.variant" size="sm">{{ item.badge }}</app-badge>
+              <span class="text-xs font-bold text-slate-400 dark:text-slate-500 select-none">
+                {{ item.badge }}
+              </span>
             </div>
             <div class="space-y-1">
               <h5 class="text-sm font-extrabold text-slate-900 dark:text-white">

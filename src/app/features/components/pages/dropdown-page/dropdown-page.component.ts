@@ -45,8 +45,7 @@ export class DropdownPageComponent {
     return {
       title: this.translationService.t('cards.dropdown.demo_user_name'),
       subtitle: '0x71C...39A2 • tiendat.eth',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
-      statusBadge: 'PRO'
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80'
     };
   });
 
@@ -55,12 +54,12 @@ export class DropdownPageComponent {
     return [
       { type: 'header', label: this.translationService.t('cards.dropdown.header_dapp') },
       { id: 'profile', label: this.translationService.t('cards.dropdown.profile'), icon: 'user' },
-      { id: 'wallet', label: this.translationService.t('cards.dropdown.connected_wallet'), icon: 'wallet', badge: this.translationService.t('showcase.active'), badgeVariant: 'success' },
+      { id: 'wallet', label: this.translationService.t('cards.dropdown.connected_wallet'), icon: 'wallet' },
       { id: 'settings', label: this.translationService.t('cards.dropdown.system_settings'), icon: 'settings' },
       { id: 'keyboard', label: this.translationService.t('cards.dropdown.keyboard_shortcuts'), icon: 'keyboard' },
       { type: 'separator' },
       { type: 'header', label: this.translationService.t('cards.dropdown.header_services') },
-      { id: 'pro', label: this.translationService.t('cards.dropdown.upgrade_vip'), icon: 'sparkles', iconColor: 'text-amber-500', badge: 'PRO', badgeVariant: 'warning' },
+      { id: 'pro', label: this.translationService.t('cards.dropdown.upgrade_vip'), icon: 'bolt', iconColor: 'text-amber-500' },
       { id: 'team', label: this.translationService.t('cards.dropdown.manage_members'), icon: 'user-plus' },
       { id: 'referral', label: this.translationService.t('cards.dropdown.invite_friends'), icon: 'gift' },
       { type: 'separator' },

@@ -7,7 +7,6 @@ import {
 } from '@shared/components/speed-dial/speed-dial.component';
 import { CustomSwitchComponent } from '@shared/components/custom-switch/custom-switch.component';
 import { CardComponent } from '@shared/components/card/card.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { TranslationService } from '@core/services/translation.service';
 import { ToastService } from '@core/services/toast.service';
@@ -22,7 +21,6 @@ import { ToastService } from '@core/services/toast.service';
     SpeedDialComponent,
     CustomSwitchComponent,
     CardComponent,
-    BadgeComponent,
     TranslatePipe,
   ],
   templateUrl: './speed-dial-page.component.html',

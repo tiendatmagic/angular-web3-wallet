@@ -5,7 +5,6 @@ import { PopoverComponent } from '@shared/components/popover/popover.component';
 import { PopconfirmComponent } from '@shared/components/popover/popconfirm.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { CardComponent } from '@shared/components/card/card.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { ToastService } from '@core/services/toast.service';
@@ -22,7 +21,6 @@ import { TranslationService } from '@core/services/translation.service';
     PopconfirmComponent,
     ButtonComponent,
     CardComponent,
-    BadgeComponent,
     IconComponent,
     TranslatePipe,
   ],

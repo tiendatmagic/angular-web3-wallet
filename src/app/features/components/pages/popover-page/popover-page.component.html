@@ -149,9 +149,9 @@
         </div>
 
         @if (lastAction()) {
-          <app-badge variant="info" size="md" rounded="full">
+          <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
             {{ 'cards.popover.last_action' | translate }}: {{ lastAction() }}
-          </app-badge>
+          </span>
         }
       </div>
 

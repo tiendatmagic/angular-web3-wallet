@@ -10,7 +10,6 @@ import { DropdownMenuItem } from '@shared/components/dropdown-menu/dropdown-menu
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { CardComponent } from '@shared/components/card/card.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { TranslationService } from '@core/services/translation.service';
 import { ToastService } from '@core/services/toast.service';
@@ -27,7 +26,6 @@ import { ToastService } from '@core/services/toast.service';
     ButtonComponent,
     CardComponent,
     IconComponent,
-    BadgeComponent,
     TranslatePipe,
   ],
   templateUrl: './button-group-page.component.html',

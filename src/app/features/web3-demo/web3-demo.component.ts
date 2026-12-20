@@ -7,7 +7,6 @@ import { getExplorerTxUrl } from '@core/utils/blockchain.utils';
 import { CardComponent } from '@shared/components/card/card.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { CustomInputComponent } from '@shared/components/custom-input/custom-input.component';
 import { CopyToClipboardComponent } from '@shared/components/copy-to-clipboard/copy-to-clipboard.component';
 import { AlertComponent } from '@shared/components/alert/alert.component';
@@ -24,7 +23,6 @@ import { ComponentDocShellComponent } from '@features/components/shared/componen
     CardComponent,
     IconComponent,
     ButtonComponent,
-    BadgeComponent,
     CustomInputComponent,
     CopyToClipboardComponent,
     AlertComponent,

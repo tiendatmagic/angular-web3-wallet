@@ -30,7 +30,7 @@ export class BreadcrumbPageComponent {
     return [
       { label: this.translationService.t('showcase.breadcrumb_dashboard'), url: '/home' },
       { label: this.translationService.t('showcase.breadcrumb_ui_kit'), url: '/home' },
-      { label: this.translationService.t('showcase.breadcrumb_new_components'), icon: 'sparkles' }
+      { label: this.translationService.t('showcase.breadcrumb_new_components'), icon: 'layers' }
     ];
   });
 }

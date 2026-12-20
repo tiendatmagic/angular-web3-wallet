@@ -2,9 +2,9 @@
   <div class="flex items-center justify-between mb-2 h-5 select-none">
     <span class="form-label !mb-0">{{ 'tx_speed.label' | translate }}</span>
     @if (stateService.txSpeed() === 'fast') {
-      <app-badge variant="primary" size="sm" rounded="md">1.5x</app-badge>
+      <span class="text-xs font-mono font-bold text-primary">1.5x</span>
     } @else if (stateService.txSpeed() === 'custom') {
-      <app-badge variant="primary" size="sm" rounded="md">{{ stateService.gasMultiplier() }}x</app-badge>
+      <span class="text-xs font-mono font-bold text-primary">{{ stateService.gasMultiplier() }}x</span>
     }
   </div>
 

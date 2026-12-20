@@ -80,9 +80,12 @@
                 >
                   {{ 'showcase.network' | translate }}
                 </span>
-                <app-badge variant="success" rounded="full" size="md">
-                  {{ stateService.networkName() }}
-                </app-badge>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span class="text-base font-extrabold text-slate-800 dark:text-slate-100 truncate">
+                    {{ stateService.networkName() }}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

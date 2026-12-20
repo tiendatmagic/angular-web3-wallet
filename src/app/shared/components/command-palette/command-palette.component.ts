@@ -20,7 +20,6 @@ import {
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { KbdComponent } from '../kbd/kbd.component';
-import { BadgeComponent } from '../badge/badge.component';
 import { EmptyStateComponent } from '../empty-state/empty-state.component';
 import { CommandPaletteService } from './command-palette.service';
 import { TranslationService } from '@core/services/translation.service';
@@ -50,7 +49,7 @@ const PALETTE_EXIT_DURATION_MS = 150;
   selector: 'app-command-palette',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, KbdComponent, BadgeComponent, EmptyStateComponent, TranslatePipe],
+  imports: [CommonModule, IconComponent, KbdComponent, EmptyStateComponent, TranslatePipe],
   templateUrl: './command-palette.component.html',
   host: {
     class: 'block',

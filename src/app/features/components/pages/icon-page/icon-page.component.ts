@@ -9,7 +9,6 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 import { CustomSearchInputComponent } from '@shared/components/custom-search-input/custom-search-input.component';
 import { CustomSliderComponent } from '@shared/components/custom-slider/custom-slider.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 const ALL_ICONS: readonly string[] = [
@@ -178,7 +177,6 @@ const ALL_ICONS: readonly string[] = [
     CustomSearchInputComponent,
     CustomSliderComponent,
     EmptyStateComponent,
-    BadgeComponent,
     TranslatePipe
   ],
   templateUrl: './icon-page.component.html'

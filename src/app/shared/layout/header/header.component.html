@@ -37,16 +37,18 @@
 
     <div class="hidden md:block">
       @if (stateService.isWeb3Enabled && stateService.isConnected()) {
-        <app-badge
-          [variant]="stateService.isWrongChain() ? 'danger' : 'primary'"
-          rounded="full"
-          size="md"
-          class="gap-1.5 py-1.5 px-3"
+        <div
+          class="inline-flex items-center gap-2 text-xs font-bold select-none"
+          [class]="
+            stateService.isWrongChain()
+              ? 'text-rose-600 dark:text-rose-400'
+              : 'text-slate-600 dark:text-slate-300'
+          "
         >
           <span
-            [class.bg-[var(--color-primary)]]="!stateService.isWrongChain()"
+            [class.bg-emerald-500]="!stateService.isWrongChain()"
             [class.bg-rose-500]="stateService.isWrongChain()"
-            class="w-1.5 h-1.5 rounded-full inline-block shrink-0"
+            class="w-2 h-2 rounded-full inline-block shrink-0"
           ></span>
           <span>
             {{
@@ -55,7 +57,7 @@
                 : stateService.networkName()
             }}
           </span>
-        </app-badge>
+        </div>
       }
     </div>
 

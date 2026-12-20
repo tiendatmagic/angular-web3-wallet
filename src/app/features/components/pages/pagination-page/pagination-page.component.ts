@@ -8,7 +8,6 @@ import { CustomSliderComponent } from '@shared/components/custom-slider/custom-s
 import { CustomSwitchComponent } from '@shared/components/custom-switch/custom-switch.component';
 import { CustomCheckboxComponent } from '@shared/components/custom-checkbox/custom-checkbox.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 @Component({
@@ -25,7 +24,6 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
     CustomSwitchComponent,
     CustomCheckboxComponent,
     ButtonComponent,
-    BadgeComponent,
     TranslatePipe
   ],
   templateUrl: './pagination-page.component.html'

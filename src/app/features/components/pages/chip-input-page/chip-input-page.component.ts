@@ -35,12 +35,12 @@ export class ChipInputPageComponent {
   public readonly emailError = signal<string>('');
 
   public readonly tokenSuggestions: readonly ChipSuggestion[] = [
-    { value: 'ETH', label: 'Ethereum (ETH)', subtitle: 'Ethereum Mainnet', icon: 'ethereum', badge: 'Native' },
-    { value: 'ARB', label: 'Arbitrum (ARB)', subtitle: 'Arbitrum One L2', icon: 'layers', badge: 'L2' },
+    { value: 'ETH', label: 'Ethereum (ETH)', subtitle: 'Ethereum Mainnet', icon: 'ethereum' },
+    { value: 'ARB', label: 'Arbitrum (ARB)', subtitle: 'Arbitrum One L2', icon: 'layers' },
     { value: 'AVAX', label: 'Avalanche (AVAX)', subtitle: 'C-Chain Network', icon: 'avalanche' },
     { value: 'USDC', label: 'USD Coin (USDC)', subtitle: 'Stablecoin ERC-20', icon: 'credit-card' },
     { value: 'WBTC', label: 'Wrapped Bitcoin (WBTC)', subtitle: 'ERC-20 Bridged', icon: 'shield' },
-    { value: 'BNB', label: 'BNB Chain (BNB)', subtitle: 'BSC Mainnet / Testnet', icon: 'bolt', badge: 'Gas' },
+    { value: 'BNB', label: 'BNB Chain (BNB)', subtitle: 'BSC Mainnet / Testnet', icon: 'bolt' },
   ];
 
   public readonly isValidEmail = (value: string): boolean => {

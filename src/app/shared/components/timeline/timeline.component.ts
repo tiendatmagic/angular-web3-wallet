@@ -79,13 +79,13 @@ export class TimelineComponent {
       case 'primary':
         return 'bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white shadow-sm shadow-[var(--color-primary)]/25';
       case 'success':
-        return 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/25';
+        return 'bg-emerald-500 text-white shadow-xs';
       case 'warning':
-        return 'bg-amber-500 text-white shadow-sm shadow-amber-500/25';
+        return 'bg-amber-500 text-white shadow-xs';
       case 'danger':
-        return 'bg-rose-500 text-white shadow-sm shadow-rose-500/25';
+        return 'bg-rose-500 text-white shadow-xs';
       case 'info':
-        return 'bg-sky-500 text-white shadow-sm shadow-sky-500/25';
+        return 'bg-sky-500 text-white shadow-xs';
       case 'default':
       default:
         return 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-300/70 dark:border-slate-700/70';

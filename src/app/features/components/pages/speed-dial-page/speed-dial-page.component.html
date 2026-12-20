@@ -12,9 +12,9 @@
         </div>
 
         @if (lastAction()) {
-          <app-badge variant="primary" size="sm" rounded="full">
+          <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
             {{ 'cards.speed_dial.last_action' | translate }}: {{ lastAction() }}
-          </app-badge>
+          </span>
         }
       </div>
 
