@@ -39,11 +39,13 @@ describe('ComponentDocShellComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should lazy-load doc sources when clicking View source button', async () => {
+  it('should render Preview / Code mode tabs and lazy-load sources when switching to Code', async () => {
+    expect(component.activeView()).toBe('preview');
+    expect(fixture.nativeElement.querySelector('app-tab-group')).toBeTruthy();
     expect(loadSpy).not.toHaveBeenCalled();
 
-    component.toggleSource();
-    expect(component.sourceOpen()).toBe(true);
+    component.onViewModeChange('code');
+    expect(component.activeView()).toBe('code');
     expect(loadSpy).toHaveBeenCalledWith('form-inputs');
 
     await fixture.whenStable();
@@ -54,7 +56,7 @@ describe('ComponentDocShellComponent', () => {
   });
 
   it('should switch between demo and component source tabs', async () => {
-    component.toggleSource();
+    component.onViewModeChange('code');
     await fixture.whenStable();
     fixture.detectChanges();
 
@@ -67,7 +69,7 @@ describe('ComponentDocShellComponent', () => {
   it('should show error alert when doc source loading fails', async () => {
     loadSpy.mockRejectedValueOnce(new Error('Network error'));
 
-    component.toggleSource();
+    component.onViewModeChange('code');
     await fixture.whenStable();
     fixture.detectChanges();
 
@@ -77,7 +79,7 @@ describe('ComponentDocShellComponent', () => {
 });
 
 describe('ComponentDocShellComponent (disabled)', () => {
-  it('should hide View source button and ignore toggleSource when disabled', async () => {
+  it('should hide Preview / Code tabs and ignore switching to code when disabled', async () => {
     const loadSpy = vi.fn();
 
     await TestBed.configureTestingModule({
@@ -100,9 +102,9 @@ describe('ComponentDocShellComponent (disabled)', () => {
     component.slug = 'form-inputs';
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('button[app-button]')).toBeNull();
-    component.toggleSource();
-    expect(component.sourceOpen()).toBe(false);
+    expect(fixture.nativeElement.querySelector('app-tab-group')).toBeNull();
+    component.onViewModeChange('code');
+    expect(component.activeView()).toBe('preview');
     expect(loadSpy).not.toHaveBeenCalled();
   });
 });

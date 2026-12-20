@@ -27,29 +27,28 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
           <span class="text-xs font-mono text-slate-400 dark:text-slate-500 select-all">
             {{ item.route }}
           </span>
           @if (sourceViewerEnabled) {
-            <button
-              app-button
-              type="button"
-              variant="outline"
+            <app-tab-group
               size="sm"
-              [attr.aria-expanded]="sourceOpen()"
-              (click)="toggleSource()"
-            >
-              <app-icon name="code" class="w-3.5 h-3.5 shrink-0" strokeWidth="2.5" />
-              <span>{{ (sourceOpen() ? 'catalog.hide_source' : 'catalog.view_source') | translate }}</span>
-            </button>
+              [options]="viewModeTabs()"
+              [activeValue]="activeView()"
+              (valueChange)="onViewModeChange($event)"
+            />
           }
         </div>
       </div>
     }
   </div>
 
-  @if (sourceViewerEnabled && sourceOpen()) {
+  <div class="w-full" [class.hidden]="sourceViewerEnabled && activeView() === 'code'">
+    <ng-content></ng-content>
+  </div>
+
+  @if (sourceViewerEnabled && activeView() === 'code') {
     <section
       class="rounded-[15px] bg-white/80 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 p-4 sm:p-5 space-y-4 animate-fade-in"
     >
@@ -63,7 +62,7 @@
       </div>
 
       @if (sourceLoading()) {
-        <div class="flex items-center justify-center gap-2 py-10 text-sm font-semibold text-slate-400 dark:text-slate-500">
+        <div class="flex items-center justify-center gap-2 py-12 text-sm font-semibold text-slate-400 dark:text-slate-500">
           <app-icon name="spinner" class="w-4 h-4 animate-spin" />
           <span>{{ 'catalog.source_loading' | translate }}</span>
         </div>
@@ -80,10 +79,10 @@
             [files]="demoFiles()"
             [showCopyButton]="true"
             [showLineNumbers]="true"
-            maxHeight="480px"
+            maxHeight="560px"
           />
         } @else {
-          <p class="text-sm text-slate-400 dark:text-slate-500 py-4 text-center">
+          <p class="text-sm text-slate-400 dark:text-slate-500 py-6 text-center">
             {{ 'catalog.source_empty' | translate }}
           </p>
         }
@@ -93,20 +92,16 @@
             [files]="componentFiles()"
             [showCopyButton]="true"
             [showLineNumbers]="true"
-            maxHeight="480px"
+            maxHeight="560px"
           />
         } @else {
-          <p class="text-sm text-slate-400 dark:text-slate-500 py-4 text-center">
+          <p class="text-sm text-slate-400 dark:text-slate-500 py-6 text-center">
             {{ 'catalog.source_empty' | translate }}
           </p>
         }
       }
     </section>
   }
-
-  <div class="w-full">
-    <ng-content></ng-content>
-  </div>
 
   @if (prevItem() || nextItem()) {
     <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">

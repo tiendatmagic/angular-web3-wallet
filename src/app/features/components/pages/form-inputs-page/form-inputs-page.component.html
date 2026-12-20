@@ -1,10 +1,13 @@
 <app-component-doc-shell slug="form-inputs">
   <div class="space-y-6">
-    <app-doc-example
-      [title]="'cards.inputs.login_demo_title' | translate"
-      icon="lock"
-      [files]="loginCodeFiles"
-    >
+    <div app-card>
+      <h4
+        class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+      >
+        <app-icon name="lock" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+        {{ 'cards.inputs.login_demo_title' | translate }}
+      </h4>
+
       <form class="space-y-4 max-w-md" (ngSubmit)="onLoginSubmit()" novalidate>
         <app-form-field
           [label]="'cards.inputs.email_label' | translate"
@@ -66,13 +69,16 @@
           />
         }
       </form>
-    </app-doc-example>
+    </div>
 
-    <app-doc-example
-      [title]="'showcase.demo_form_components' | translate"
-      icon="list-bullet"
-      [files]="profileCodeFiles"
-    >
+    <div app-card>
+      <h4
+        class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+      >
+        <app-icon name="list-bullet" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+        {{ 'showcase.demo_form_components' | translate }}
+      </h4>
+
       <div class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <app-form-field [label]="'cards.inputs.birthday' | translate">
@@ -113,6 +119,6 @@
           </div>
         </div>
       </div>
-    </app-doc-example>
+    </div>
   </div>
 </app-component-doc-shell>

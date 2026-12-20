@@ -16,7 +16,6 @@ import { TranslationService } from '@core/services/translation.service';
 import { DocSourceBundle, DocSourceService } from '@core/services/doc-source.service';
 import { BreadcrumbComponent, BreadcrumbItem } from '@shared/components/breadcrumb/breadcrumb.component';
 import { BadgeComponent } from '@shared/components/badge/badge.component';
-import { ButtonComponent } from '@shared/components/button/button.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { TabGroupComponent, TabOption } from '@shared/components/tab-group/tab-group.component';
 import { CodeBlockComponent } from '@shared/components/code-block/code-block.component';
@@ -32,7 +31,6 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
     RouterModule,
     BreadcrumbComponent,
     BadgeComponent,
-    ButtonComponent,
     IconComponent,
     TabGroupComponent,
     CodeBlockComponent,
@@ -51,7 +49,7 @@ export class ComponentDocShellComponent {
   @Input({ required: true }) set slug(value: string) {
     if (value !== this.slugSignal()) {
       this.slugSignal.set(value);
-      this.sourceOpen.set(false);
+      this.activeView.set('preview');
       this.activeSourceTab.set('demo');
       this.sourceBundle.set(this.docSourceService.getCached(value) ?? null);
       this.sourceError.set(false);
@@ -63,7 +61,7 @@ export class ComponentDocShellComponent {
   }
 
   public readonly sourceViewerEnabled = this.docSourceService.isEnabled;
-  public readonly sourceOpen = signal<boolean>(false);
+  public readonly activeView = signal<'preview' | 'code'>('preview');
   public readonly sourceLoading = signal<boolean>(false);
   public readonly sourceError = signal<boolean>(false);
   public readonly sourceBundle = signal<DocSourceBundle | null>(null);
@@ -91,6 +89,14 @@ export class ComponentDocShellComponent {
     ];
   });
 
+  public readonly viewModeTabs = computed<TabOption[]>(() => {
+    this.translationService.currentLang();
+    return [
+      { value: 'preview', label: this.translationService.t('catalog.example_preview'), icon: 'eye' },
+      { value: 'code', label: this.translationService.t('catalog.example_code'), icon: 'code' }
+    ];
+  });
+
   public readonly sourceTabs = computed<TabOption[]>(() => {
     this.translationService.currentLang();
     const bundle = this.sourceBundle();
@@ -113,11 +119,12 @@ export class ComponentDocShellComponent {
   public readonly demoFiles = computed(() => this.sourceBundle()?.demo ?? []);
   public readonly componentFiles = computed(() => this.sourceBundle()?.component ?? []);
 
-  public toggleSource(): void {
+  public onViewModeChange(mode: string): void {
     if (!this.sourceViewerEnabled) return;
-    const nextOpen = !this.sourceOpen();
-    this.sourceOpen.set(nextOpen);
-    if (nextOpen && !this.sourceBundle() && !this.sourceLoading()) {
+    if (mode !== 'preview' && mode !== 'code') return;
+
+    this.activeView.set(mode);
+    if (mode === 'code' && !this.sourceBundle() && !this.sourceLoading()) {
       void this.fetchSources(this.slugSignal());
     }
   }
