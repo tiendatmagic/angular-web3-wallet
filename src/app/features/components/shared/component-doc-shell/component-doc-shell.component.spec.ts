@@ -11,8 +11,10 @@ describe('ComponentDocShellComponent', () => {
 
   const mockBundle: DocSourceBundle = {
     slug: 'form-inputs',
-    demo: [{ name: 'form-inputs-page.component.html', language: 'html', code: '<form></form>' }],
-    component: [{ name: 'form-field.component.ts', language: 'typescript', code: 'export class FormFieldComponent {}' }]
+    demo: [
+      { name: 'form-inputs-page.component.html', language: 'html', code: '<form></form>' },
+      { name: 'form-inputs-page.component.ts', language: 'typescript', code: 'export class FormInputsPageComponent {}' }
+    ]
   };
 
   beforeEach(async () => {
@@ -39,7 +41,7 @@ describe('ComponentDocShellComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should render Preview / Code mode tabs and lazy-load sources when switching to Code', async () => {
+  it('should render Preview / Code mode tabs and lazy-load demo sources when switching to Code', async () => {
     expect(component.activeView()).toBe('preview');
     expect(fixture.nativeElement.querySelector('app-tab-group')).toBeTruthy();
     expect(loadSpy).not.toHaveBeenCalled();
@@ -53,17 +55,7 @@ describe('ComponentDocShellComponent', () => {
 
     expect(fixture.nativeElement.querySelector('app-code-block')).toBeTruthy();
     expect(fixture.nativeElement.textContent).toContain('form-inputs-page.component.html');
-  });
-
-  it('should switch between demo and component source tabs', async () => {
-    component.onViewModeChange('code');
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    component.onSourceTabChange('component');
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.textContent).toContain('form-field.component.ts');
+    expect(fixture.nativeElement.textContent).toContain('form-inputs-page.component.ts');
   });
 
   it('should show error alert when doc source loading fails', async () => {

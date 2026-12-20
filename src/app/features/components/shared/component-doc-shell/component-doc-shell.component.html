@@ -49,20 +49,11 @@
   </div>
 
   @if (sourceViewerEnabled && activeView() === 'code') {
-    <section
-      class="rounded-[15px] bg-white/80 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 p-4 sm:p-5 space-y-4 animate-fade-in"
-    >
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <app-tab-group
-          size="sm"
-          [options]="sourceTabs()"
-          [activeValue]="activeSourceTab()"
-          (valueChange)="onSourceTabChange($event)"
-        />
-      </div>
-
+    <section class="animate-fade-in">
       @if (sourceLoading()) {
-        <div class="flex items-center justify-center gap-2 py-12 text-sm font-semibold text-slate-400 dark:text-slate-500">
+        <div
+          class="flex items-center justify-center gap-2 py-12 rounded-[15px] bg-white/80 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 text-sm font-semibold text-slate-400 dark:text-slate-500"
+        >
           <app-icon name="spinner" class="w-4 h-4 animate-spin" />
           <span>{{ 'catalog.source_loading' | translate }}</span>
         </div>
@@ -73,32 +64,19 @@
           [dismissible]="false"
           [message]="'catalog.source_error' | translate"
         />
-      } @else if (activeSourceTab() === 'demo') {
-        @if (demoFiles().length > 0) {
-          <app-code-block
-            [files]="demoFiles()"
-            [showCopyButton]="true"
-            [showLineNumbers]="true"
-            maxHeight="560px"
-          />
-        } @else {
-          <p class="text-sm text-slate-400 dark:text-slate-500 py-6 text-center">
-            {{ 'catalog.source_empty' | translate }}
-          </p>
-        }
+      } @else if (demoFiles().length > 0) {
+        <app-code-block
+          [files]="demoFiles()"
+          [showCopyButton]="true"
+          [showLineNumbers]="true"
+          maxHeight="560px"
+        />
       } @else {
-        @if (componentFiles().length > 0) {
-          <app-code-block
-            [files]="componentFiles()"
-            [showCopyButton]="true"
-            [showLineNumbers]="true"
-            maxHeight="560px"
-          />
-        } @else {
-          <p class="text-sm text-slate-400 dark:text-slate-500 py-6 text-center">
-            {{ 'catalog.source_empty' | translate }}
-          </p>
-        }
+        <div
+          class="rounded-[15px] bg-white/80 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/60 py-8 text-center text-sm text-slate-400 dark:text-slate-500"
+        >
+          {{ 'catalog.source_empty' | translate }}
+        </div>
       }
     </section>
   }

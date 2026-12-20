@@ -50,7 +50,6 @@ export class ComponentDocShellComponent {
     if (value !== this.slugSignal()) {
       this.slugSignal.set(value);
       this.activeView.set('preview');
-      this.activeSourceTab.set('demo');
       this.sourceBundle.set(this.docSourceService.getCached(value) ?? null);
       this.sourceError.set(false);
       this.sourceLoading.set(false);
@@ -65,7 +64,6 @@ export class ComponentDocShellComponent {
   public readonly sourceLoading = signal<boolean>(false);
   public readonly sourceError = signal<boolean>(false);
   public readonly sourceBundle = signal<DocSourceBundle | null>(null);
-  public readonly activeSourceTab = signal<'demo' | 'component'>('demo');
 
   public readonly neighbors = computed(() => getCatalogNeighbors(this.slugSignal()));
   public readonly current = computed<ComponentCatalogItem | undefined>(() => this.neighbors().current);
@@ -97,27 +95,7 @@ export class ComponentDocShellComponent {
     ];
   });
 
-  public readonly sourceTabs = computed<TabOption[]>(() => {
-    this.translationService.currentLang();
-    const bundle = this.sourceBundle();
-    const demoCount = bundle?.demo.length ?? 0;
-    const compCount = bundle?.component.length ?? 0;
-    return [
-      {
-        value: 'demo',
-        label: this.translationService.t('catalog.source_tab_demo'),
-        badge: bundle ? String(demoCount) : undefined
-      },
-      {
-        value: 'component',
-        label: this.translationService.t('catalog.source_tab_component'),
-        badge: bundle ? String(compCount) : undefined
-      }
-    ];
-  });
-
   public readonly demoFiles = computed(() => this.sourceBundle()?.demo ?? []);
-  public readonly componentFiles = computed(() => this.sourceBundle()?.component ?? []);
 
   public onViewModeChange(mode: string): void {
     if (!this.sourceViewerEnabled) return;
@@ -126,12 +104,6 @@ export class ComponentDocShellComponent {
     this.activeView.set(mode);
     if (mode === 'code' && !this.sourceBundle() && !this.sourceLoading()) {
       void this.fetchSources(this.slugSignal());
-    }
-  }
-
-  public onSourceTabChange(tab: string): void {
-    if (tab === 'demo' || tab === 'component') {
-      this.activeSourceTab.set(tab);
     }
   }
 

@@ -1,6 +1,7 @@
 import { Component, Input, computed, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
+import { TabGroupComponent, TabOption } from '../tab-group/tab-group.component';
 import { RippleDirective } from '../ripple/ripple.directive';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { TranslationService } from '../../../core/services/translation.service';
@@ -17,7 +18,7 @@ export interface CodeFile {
   selector: 'app-code-block',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, RippleDirective, TooltipDirective, TranslatePipe],
+  imports: [CommonModule, IconComponent, TabGroupComponent, RippleDirective, TooltipDirective, TranslatePipe],
   templateUrl: './code-block.component.html',
   host: { 'class': 'block' }
 })
@@ -26,7 +27,13 @@ export class CodeBlockComponent {
   @Input() code: string = '';
   @Input() language: string = 'typescript';
   @Input() fileName: string = '';
-  @Input() files: CodeFile[] = [];
+  private readonly filesSignal = signal<CodeFile[]>([]);
+  @Input() set files(value: CodeFile[]) {
+    this.filesSignal.set(value || []);
+  }
+  get files(): CodeFile[] {
+    return this.filesSignal();
+  }
   @Input() showLineNumbers: boolean = true;
   @Input() highlightLines: number[] = [];
   @Input() showCopyButton: boolean = true;
@@ -41,10 +48,19 @@ export class CodeBlockComponent {
   readonly isWrapped = signal<boolean>(false);
   readonly isCollapsed = signal<boolean>(false);
 
+  readonly fileTabs = computed<TabOption[]>(() =>
+    this.filesSignal().map((file, index) => ({
+      value: index,
+      label: file.name,
+      icon: 'file-code'
+    }))
+  );
+
   readonly currentFile = computed(() => {
-    if (this.files && this.files.length > 0) {
-      const idx = Math.min(this.activeIndex(), this.files.length - 1);
-      return this.files[idx];
+    const fileList = this.filesSignal();
+    if (fileList.length > 0) {
+      const idx = Math.min(this.activeIndex(), fileList.length - 1);
+      return fileList[idx];
     }
     return {
       name: this.fileName,

@@ -5,7 +5,6 @@ import { CodeFile } from '@shared/components/code-block/code-block.component';
 export interface DocSourceBundle {
   readonly slug: string;
   readonly demo: CodeFile[];
-  readonly component: CodeFile[];
 }
 
 @Injectable({
