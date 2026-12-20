@@ -15,7 +15,6 @@ import {
 import { TranslationService } from '@core/services/translation.service';
 import { DocSourceBundle, DocSourceService } from '@core/services/doc-source.service';
 import { BreadcrumbComponent, BreadcrumbItem } from '@shared/components/breadcrumb/breadcrumb.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { TabGroupComponent, TabOption } from '@shared/components/tab-group/tab-group.component';
 import { CodeBlockComponent } from '@shared/components/code-block/code-block.component';
@@ -30,7 +29,6 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
     CommonModule,
     RouterModule,
     BreadcrumbComponent,
-    BadgeComponent,
     IconComponent,
     TabGroupComponent,
     CodeBlockComponent,

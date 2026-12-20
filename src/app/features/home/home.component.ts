@@ -11,7 +11,6 @@ import {
 import { TranslationService } from '@core/services/translation.service';
 import { CustomSearchInputComponent } from '@shared/components/custom-search-input/custom-search-input.component';
 import { TabGroupComponent, TabOption } from '@shared/components/tab-group/tab-group.component';
-import { BadgeComponent } from '@shared/components/badge/badge.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
@@ -28,7 +27,6 @@ import { ComponentPreviewComponent } from './components/component-preview/compon
     FormsModule,
     CustomSearchInputComponent,
     TabGroupComponent,
-    BadgeComponent,
     EmptyStateComponent,
     ButtonComponent,
     IconComponent,

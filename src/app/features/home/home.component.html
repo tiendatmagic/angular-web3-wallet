@@ -2,14 +2,9 @@
   <section class="space-y-5">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div class="space-y-2">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
-            {{ 'catalog.title' | translate }}
-          </h1>
-          <app-badge variant="primary" rounded="full" size="md">
-            {{ 'catalog.count_label' | translate: { count: filteredComponents().length } }}
-          </app-badge>
-        </div>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+          {{ 'catalog.title' | translate }}
+        </h1>
         <p class="text-sm sm:text-base font-medium text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
           {{ 'catalog.subtitle' | translate }}
         </p>
@@ -49,9 +44,10 @@
                 {{ item.title }}
               </h2>
               @if (item.isFeatured) {
-                <app-badge variant="primary" rounded="full" size="sm" class="shrink-0">
-                  {{ 'catalog.featured_badge' | translate }}
-                </app-badge>
+                <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 pt-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span>{{ 'catalog.featured_badge' | translate }}</span>
+                </span>
               } @else {
                 <span class="shrink-0 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 pt-1">
                   {{ getCategoryLabel(item.category) }}

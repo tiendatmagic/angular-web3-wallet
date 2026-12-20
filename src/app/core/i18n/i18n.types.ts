@@ -139,7 +139,6 @@ export interface TranslationDictionary {
     open_account_btn: string;
   };
   home: {
-    hero_badge: string;
     hero_title: string;
     hero_desc: string;
     explore_btn: string;
@@ -361,8 +360,6 @@ export interface TranslationDictionary {
       demo4_title: string;
       avatar_title: string;
       avatar_desc: string;
-      badge_sql: string;
-      badge_max_20mb: string;
     };
     input_otp: {
       title: string;
@@ -729,46 +726,23 @@ export interface TranslationDictionary {
     reset: string;
     table_empty_simulated: string;
     table_empty_filtered: string;
-    typescript_badge: string;
-    multi_tab: string;
-    collapsible: string;
-    dropzone_mode: string;
-    avatar_mode: string;
-    standard_grouping: string;
-    pin_mask: string;
-    alphanumeric: string;
-    invalid_disabled: string;
-    dropdown_style: string;
-    profile_menu: string;
-    config_items: string;
-    nested_submenu: string;
-    icon_placements: string;
     custom_trigger: string;
     voice_demo_title: string;
-    morphing_animation: string;
-    voice_exact: string;
-    progress_style: string;
-    five_sizes: string;
     size_xs: string;
     size_sm: string;
     size_md: string;
     size_lg: string;
     size_xl: string;
-    variants: string;
     progress_primary: string;
     progress_success: string;
     progress_warning: string;
     progress_danger: string;
     progress_info: string;
     progress_gradient: string;
-    animations: string;
     striped_static: string;
-    steps_segments: string;
     dapps_segment: string;
     tokens_segment: string;
     nfts_segment: string;
-    interactive: string;
-    svg_gauges: string;
     compact_mode_header: string;
     i18n_architecture: string;
     signals_state: string;
@@ -781,7 +755,6 @@ export interface TranslationDictionary {
     to: string;
     amount: string;
     gas_fee: string;
-    new_badge: string;
     tip_press: string;
     tip_close: string;
     escape_key_tooltip: string;
@@ -852,7 +825,6 @@ export interface TranslationDictionary {
   catalog: {
     title: string;
     subtitle: string;
-    count_label: string;
     search_placeholder: string;
     all_categories: string;
     empty_title: string;

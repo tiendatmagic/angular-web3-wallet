@@ -14,14 +14,9 @@
     @if (current(); as item) {
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div class="space-y-1.5 min-w-0">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-              {{ item.title }}
-            </h1>
-            <app-badge variant="primary" rounded="full" size="sm">
-              {{ categoryLabel() }}
-            </app-badge>
-          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+            {{ item.title }}
+          </h1>
           <p class="text-sm font-medium text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed">
             {{ item.descKey | translate }}
           </p>
