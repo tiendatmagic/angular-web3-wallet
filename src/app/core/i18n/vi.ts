@@ -369,6 +369,7 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
       input_val: 'Giá trị nhập',
       empty_val: '(trống)',
       resend_code: 'Gửi lại mã',
+      resend_in: 'Gửi lại ({seconds}s)',
       demo2_title: '2. Mã PIN An Toàn (Mask Mode - 4 số)',
       demo2_desc: 'Ẩn ký tự bằng ký tự bảo mật',
       hide_pin: 'Ẩn mã PIN',

@@ -1,5 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, DestroyRef, ViewChild, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ComponentDocShellComponent } from '@features/components/shared/component-doc-shell/component-doc-shell.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
@@ -26,16 +25,47 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './input-otp-page.component.html'
 })
 export class InputOtpPageComponent {
+  @ViewChild('standardOtpInput') standardOtpInput?: InputOtpComponent;
+
+  private readonly destroyRef = inject(DestroyRef);
+  private countdownTimer: ReturnType<typeof setInterval> | null = null;
+
   public readonly demoOtpStandard = signal<string>('582910');
   public readonly demoOtpPin = signal<string>('1234');
   public readonly demoOtpAlpha = signal<string>('WEB3W7');
   public readonly demoOtpError = signal<string>('888');
   public readonly demoOtpDisabled = signal<string>('999111');
   public readonly demoOtpMaskToggle = signal<boolean>(false);
-  public readonly demoOtpCountdown = signal<number>(45);
+  public readonly demoOtpCountdown = signal<number>(0);
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.countdownTimer) {
+        clearInterval(this.countdownTimer);
+        this.countdownTimer = null;
+      }
+    });
+  }
 
   public resendOtpDemo(): void {
+    if (this.demoOtpCountdown() > 0) return;
+
     this.demoOtpStandard.set('');
     this.demoOtpCountdown.set(60);
+    this.standardOtpInput?.focusInput();
+
+    if (this.countdownTimer) clearInterval(this.countdownTimer);
+    this.countdownTimer = setInterval(() => {
+      const next = this.demoOtpCountdown() - 1;
+      if (next <= 0) {
+        this.demoOtpCountdown.set(0);
+        if (this.countdownTimer) {
+          clearInterval(this.countdownTimer);
+          this.countdownTimer = null;
+        }
+      } else {
+        this.demoOtpCountdown.set(next);
+      }
+    }, 1000);
   }
 }

@@ -40,9 +40,9 @@
   --animate-ring-burst: ringBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-scale-up: scaleUp 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   --animate-otp-caret: otp-caret-blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-otp-char-in: otp-char-in 150ms cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+  --animate-otp-char-in: otp-char-in 420ms cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
   --animate-otp-shake: otp-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
-  --animate-otp-success-wave: otp-success-wave 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-otp-success-wave: otp-success-wave 560ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --animate-fade-in: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-wave-1: voiceWave 0.5s ease-in-out infinite;
   --animate-wave-2: voiceWave 0.5s ease-in-out infinite 0.1s;
@@ -295,14 +295,28 @@ html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill):
 }
 
 @keyframes otp-char-in {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(6px) scale(0.76);
+    transform: translateY(10px) scale(0.72, 0.72);
     filter: blur(2px);
   }
-  to {
+  32% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(-4.5px) scale(0.94, 1.12);
+    filter: blur(0);
+  }
+  56% {
+    transform: translateY(1.8px) scale(1.07, 0.92);
+  }
+  76% {
+    transform: translateY(-1px) scale(0.985, 1.025);
+  }
+  90% {
+    transform: translateY(0.3px) scale(1.01, 0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
     filter: blur(0);
   }
 }
@@ -330,12 +344,23 @@ html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill):
 }
 
 @keyframes otp-success-wave {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
+  0% {
+    transform: translateY(0) scale(1, 1);
   }
-  45% {
-    transform: translateY(-4px) scale(1.06);
+  24% {
+    transform: translateY(-6px) scale(0.97, 1.06);
+  }
+  50% {
+    transform: translateY(2px) scale(1.05, 0.95);
+  }
+  72% {
+    transform: translateY(-1.5px) scale(0.99, 1.02);
+  }
+  88% {
+    transform: translateY(0.4px) scale(1.005, 0.995);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
   }
 }
 
@@ -609,6 +634,7 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 @utility otp-char-in {
   animation: var(--animate-otp-char-in);
+  transform-origin: center 70%;
   will-change: transform, opacity;
 }
 @utility otp-shake {

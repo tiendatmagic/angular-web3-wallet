@@ -376,6 +376,7 @@ export interface TranslationDictionary {
       input_val: string;
       empty_val: string;
       resend_code: string;
+      resend_in: string;
       demo2_title: string;
       demo2_desc: string;
       hide_pin: string;

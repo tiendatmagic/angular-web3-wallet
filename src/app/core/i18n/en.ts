@@ -369,6 +369,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
       input_val: 'Input value',
       empty_val: '(empty)',
       resend_code: 'Resend code',
+      resend_in: 'Resend ({seconds}s)',
       demo2_title: '2. Secure PIN Code (Mask Mode - 4 digits)',
       demo2_desc: 'Hide characters using security mask',
       hide_pin: 'Hide PIN',

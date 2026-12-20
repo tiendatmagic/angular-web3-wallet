@@ -24,13 +24,14 @@
 
             <div class="flex flex-col items-start gap-3 pt-1">
               <app-input-otp
+                #standardOtpInput
                 [ngModel]="demoOtpStandard()"
                 (ngModelChange)="demoOtpStandard.set($event)"
                 [length]="6"
                 [groupSize]="3"
                 type="numeric"
                 size="md"
-                placeholder="•"
+                placeholder="·"
               ></app-input-otp>
 
               <div class="flex flex-wrap items-center justify-between gap-2 w-full pt-1">
@@ -45,11 +46,16 @@
                   app-button
                   variant="secondary"
                   size="sm"
+                  [disabled]="demoOtpCountdown() > 0"
                   (click)="resendOtpDemo()"
                   class="text-xs"
                 >
                   <app-icon name="refresh" class="w-3 h-3 mr-1" />
-                  {{ 'cards.input_otp.resend_code' | translate }}
+                  @if (demoOtpCountdown() > 0) {
+                    {{ 'cards.input_otp.resend_in' | translate: { seconds: demoOtpCountdown() } }}
+                  } @else {
+                    {{ 'cards.input_otp.resend_code' | translate }}
+                  }
                 </button>
               </div>
             </div>
@@ -125,6 +131,7 @@
                 [length]="6"
                 [groupSize]="3"
                 type="alphanumeric"
+                [uppercase]="true"
                 size="md"
               ></app-input-otp>
 
