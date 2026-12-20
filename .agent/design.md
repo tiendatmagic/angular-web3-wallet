@@ -45,8 +45,10 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
 
 ```css
 @theme {
-  --font-sans: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans:
+    'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display:
+    'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   --color-primary: var(--dynamic-primary, #ff00dd);
   --color-secondary: var(--dynamic-secondary, #8000ff);
@@ -66,7 +68,8 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
   --animate-otp-caret: otp-caret-blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-fade-in: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-progress-striped: progress-stripe-move 1s linear infinite;
-  --animate-progress-indeterminate: progress-indeterminate 1.8s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+  --animate-progress-indeterminate: progress-indeterminate 1.8s
+    cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
 }
 ```
 
@@ -94,8 +97,12 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
 - **Quy Chuẩn Nhãn Trường Nhập Liệu (Form Label & Form Field Standardization)**:
   - **Utility `.form-label` Toàn Cục**:
     ```scss
+    @mixin form-label-base {
+      @apply block text-xs font-semibold text-slate-500 dark:text-slate-400 normal-case tracking-normal select-none;
+    }
+
     @utility form-label {
-      @apply block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider select-none;
+      @include form-label-base;
     }
     ```
   - **Quy tắc Selector `.form-field`**:
@@ -104,9 +111,9 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
       @apply flex flex-col gap-2 w-full;
 
       & > label,
-      & > div > label:not(.group):not([class*="custom-"]):not(.sr-only),
+      & > div > label:not(.group):not([class*='custom-']):not(.sr-only),
       .form-label {
-        @apply block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider select-none;
+        @include form-label-base;
       }
     }
     ```
@@ -120,14 +127,28 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
   @mixin form-control-base {
     @apply w-full text-sm font-semibold rounded-xl bg-slate-100 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40 text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 placeholder:text-sm placeholder:font-normal placeholder:font-sans focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20;
   }
-  @utility form-input { @include form-control-base; @apply h-[42px] px-4; }
-  @utility form-input-password { @apply pr-11; }
-  @utility form-textarea { @include form-control-base; @apply py-3 px-4 transition-[background-color,box-shadow] duration-200 resize-none; }
-  @utility search-input { @include form-control-base; @apply h-[42px] pl-9 pr-4 transition-[background-color,box-shadow] duration-200; }
-  @utility tab-group { @apply h-[42px] flex items-center gap-1 bg-slate-100 dark:bg-slate-950/40 p-1 rounded-xl border border-slate-200/40 dark:border-slate-800/40 overflow-x-auto flex-nowrap shrink-0 max-w-full select-none; }
+  @utility form-input {
+    @include form-control-base;
+    @apply h-[42px] px-4;
+  }
+  @utility form-input-password {
+    @apply pr-11;
+  }
+  @utility form-textarea {
+    @include form-control-base;
+    @apply py-3 px-4 transition-[background-color,box-shadow] duration-200 resize-none;
+  }
+  @utility search-input {
+    @include form-control-base;
+    @apply h-[42px] pl-9 pr-4 transition-[background-color,box-shadow] duration-200;
+  }
+  @utility tab-group {
+    @apply h-[42px] flex items-center gap-1 bg-slate-100 dark:bg-slate-950/40 p-1 rounded-xl border border-slate-200/40 dark:border-slate-800/40 overflow-x-auto flex-nowrap shrink-0 max-w-full select-none;
+  }
   ```
 
 ### 3.5. Quy Chuẩn Đồng Bộ Giao Diện Placeholder Toàn Cục & Kế Thừa Form Components
+
 - **Kích Thước & Kiểu Chữ Cố Định Cho Placeholder (100% Cấm Lệch Kích Thước)**:
   - Toàn bộ chữ gợi ý (`placeholder`) trên tất cả các trường form, ô nhập liệu (`input`), vùng văn bản (`textarea`) bắt buộc phải tuân theo quy chuẩn cố định:
     - **Cỡ chữ**: Cố định chính xác `0.875rem !important` (14px / `text-sm`) trên 100% các ô nhập liệu.
@@ -193,9 +214,9 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
    - `transition-all` buộc trình duyệt phải theo dõi tất cả các thuộc tính CSS trên từng frame render.
    - `transition-colors` âm thầm kích hoạt chuyển động cho cả `color`, `border-color`, gây reflow và trễ thị giác.
    - **Bắt buộc** khai báo danh sách thuộc tính cụ thể, ví dụ:
-      - Nút bấm: `transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200` (đã loại bỏ thuộc tính `color` để màu chữ phản hồi tức thì, loại bỏ trễ chuyển màu)
-      - Ô nhập liệu / Input: `transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200`
-      - Tooltip: `transition-[opacity,transform] duration-150`
+     - Nút bấm: `transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200` (đã loại bỏ thuộc tính `color` để màu chữ phản hồi tức thì, loại bỏ trễ chuyển màu)
+     - Ô nhập liệu / Input: `transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200`
+     - Tooltip: `transition-[opacity,transform] duration-150`
 2. **CẤM TUYỆT ĐỐI TRANSITION CHO `color`, `border` VÀ `padding`**:
    - Chuyển màu chữ (`color`), màu/độ dày viền (`border`, `border-color`, `border-width`) hoặc đệm lề (`padding`, `padding-*`) tạo ra chi phí reflow & rasterization đắt đỏ và trễ thị giác.
    - Loại bỏ transition cho `color`, `border` và `padding` giúp phản hồi visual của text, nút bấm và thẻ tức thì và sắc nét.
@@ -299,34 +320,38 @@ Các bề mặt nổi sử dụng các utility toàn cục trong `src/styles.scs
     - **Thời lượng & Easing**: `200ms cubic-bezier(0.16, 1, 0.3, 1)` với tâm co giãn `transform-origin: center center`.
     - **Tối ưu phần cứng**: Khai báo `will-change: transform, opacity`, đảm bảo hoạt ảnh hiển thị tức thì, mượt mà 60-120fps không lag giật.
   - **Khung Nền Backdrop (Overlay)**: Gán class `animate-modal-backdrop-in` kết hợp `bg-black/40` với hoạt ảnh fade in mượt mà `opacity: 0` $\rightarrow$ `opacity: 1` (`200ms cubic-bezier(0.16, 1, 0.3, 1)`).
+  - **Padding Vùng Cuộn Modal**: Đặt padding ngang và padding đáy (`px-5 sm:px-6 ... pb-5 sm:pb-6` hoặc `px-6 ... pb-6`) **bên trong** vùng cuộn `overflow-y-auto` (không đặt trên container `.glass-dialog` bên ngoài) để không cắt mất `box-shadow` của các button ở cuối modal.
 
 ### 6.4. Hệ Thống Nút Bấm Toàn Diện (Button System Token Catalog)
 
 Tất cả các nút đều kế thừa `.btn` cơ sở với `select-none`, `cursor-pointer` và GPU-optimized transition:
 
-| Class Nút | Mục đích & Đặc điểm Visual |
-| :--- | :--- |
-| `.btn-primary` | Nút hành động chính: gradient từ `--color-primary` sang `--color-secondary`, text trắng, `shadow-md shadow-primary/15 hover:shadow-primary/25`. |
-| `.btn-secondary` | Nút phụ trợ thương hiệu: nền mờ `bg-primary/[0.08]` (dark: `bg-primary/[0.15]`), viền `border-primary/[0.20]` (dark: `border-primary/[0.35]`), chữ màu thương hiệu `text-primary` đồng bộ cả Light/Dark. |
-| `.btn-danger` | Nút nguy hiểm / Xóa: `bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/15`. |
-| `.btn-danger-light` | Nút cảnh báo nhẹ: `bg-rose-500/[0.08] border border-rose-500/20 text-rose-600 dark:text-rose-300 shadow-xs`. |
-| `.btn-cancel` | Nút hủy / Đóng: `bg-slate-200/90 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/50 dark:border-slate-800/50 shadow-xs`. |
-| `.btn-ghost` | Nút trong suốt không viền: `bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300`. |
-| `.btn-success` | Nút thành công / Xác nhận: `bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/15`. |
-| `.btn-info` | Nút thông tin: `bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/15`. |
-| `.btn-outline` / `.btn-reload` | Nút viền tinh giản: nền trắng / slate-950, viền slate mảnh, hover đổi màu primary, `shadow-2xs`. |
-| `.btn-close` / `.btn-close-sm` | Nút đóng icon (X): kích thước 32px / 28px tròn hoặc bo góc vuông mềm, `active:scale-95`. |
+| Class Nút                      | Mục đích & Đặc điểm Visual                                                                                                                                                                               |
+| :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.btn-primary`                 | Nút hành động chính: gradient từ `--color-primary` sang `--color-secondary`, text trắng, `hover:opacity-90 shadow-xs` (không dùng shadow màu phát sáng).                                                 |
+| `.btn-secondary`               | Nút phụ trợ thương hiệu: nền mờ `bg-primary/[0.08]` (dark: `bg-primary/[0.15]`), viền `border-primary/[0.20]` (dark: `border-primary/[0.35]`), chữ màu thương hiệu `text-primary` đồng bộ cả Light/Dark. |
+| `.btn-danger`                  | Nút nguy hiểm / Xóa: `bg-rose-500 hover:bg-rose-600 text-white shadow-xs`.                                                                                                                               |
+| `.btn-danger-light`            | Nút cảnh báo nhẹ: `bg-rose-500/[0.08] border border-rose-500/20 text-rose-600 dark:text-rose-300 shadow-xs`.                                                                                             |
+| `.btn-cancel`                  | Nút hủy / Đóng: `bg-slate-200/90 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/50 dark:border-slate-800/50 shadow-xs`.                                                    |
+| `.btn-ghost`                   | Nút trong suốt không viền: `bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300`.                                                                            |
+| `.btn-success`                 | Nút thành công / Xác nhận: `bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs`.                                                                                                                   |
+| `.btn-info`                    | Nút thông tin: `bg-blue-600 hover:bg-blue-700 text-white shadow-xs`.                                                                                                                                     |
+| `.btn-outline` / `.btn-reload` | Nút viền tinh giản: nền trắng / slate-950, viền slate mảnh, hover đổi màu primary, `shadow-2xs`.                                                                                                         |
+| `.btn-close` / `.btn-close-sm` | Nút đóng icon (X): kích thước 32px / 28px tròn hoặc bo góc vuông mềm, `active:scale-95`.                                                                                                                 |
 
 **Modifiers Kích cỡ Nút**:
+
 - `.btn-sm`: `px-3 py-1.5 text-xs rounded-lg gap-1`
 - `.btn-md`: `px-4 py-2.5 text-sm rounded-xl gap-1.5`
 - `.btn-lg`: `px-6 py-3.5 text-base rounded-[12px] gap-2 font-extrabold`
 - Nút trải dài toàn chiều rộng: dùng trực tiếp utility Tailwind `w-full justify-center`.
 
-### 6.5. Biểu Tượng Vector SVG (100% NO Raw Emojis)
+### 6.5. Biểu Tượng Vector SVG & Logo (100% NO Raw Emojis)
 
 - **Quy tắc bắt buộc**: Tuyệt đối không dùng Emoji thô trong UI (☕, 🛒, 💵, 🏦...).
-- Sử dụng 100% inline SVG icons tối ưu qua `<app-icon name="...">`.
+- Sử dụng 100% inline SVG icons tối ưu qua `<app-icon name="...">` với độ dày nét mặc định thống nhất **`strokeWidth = '2'`**.
+- Logo (`<app-logo>`) giữ cặp màu thương hiệu `#ff00dd` / `#8000ff`, **không** dùng lớp `blur` glow hay hiệu ứng xoay vô hạn.
+- Không lạm dụng icon trang trí `sparkles` hay `animate-pulse` trên các phần tử không phải trạng thái live.
 
 ### 6.6. Multi-Language Selector (`LanguageSelectorComponent`)
 
@@ -340,7 +365,7 @@ Tất cả các nút đều kế thừa `.btn` cơ sở với `select-none`, `cu
 
 - **Căn chỉnh trục dọc**: Cả `<app-custom-checkbox>` và `<app-custom-radio>` phải sử dụng `items-center` trên thẻ bọc:
   ```html
-  <label class="group flex items-center gap-3 cursor-pointer select-none" ...>
+  <label class="group flex items-center gap-3 cursor-pointer select-none" ...></label>
   ```
 - **Tuyệt đối không dùng**: `items-start` kết hợp đệm lề bù trừ `pt-0.5` (tránh hiện tượng lệch tâm so với văn bản khi đứng cạnh nhau hoặc trong bảng dữ liệu).
 - Hỗ trợ đầy đủ Angular `ControlValueAccessor`, Signal state, disabled state và trạng thái error.
@@ -377,6 +402,7 @@ Hỗ trợ 4 kiểu hiển thị: `bar`, `segmented`, `circle` (vòng tròn), `s
 ### 6.10. Hệ Thống Hộp Thông Báo & Cảnh Báo (Alert System)
 
 Hỗ trợ 4 cấp độ thông điệp: `info`, `success`, `warning`, `error` với 3 phong cách visual:
+
 - `-soft`: Nền nhạt dịu mắt (`bg-*-100 dark:bg-*-950/85`).
 - `-accent`: Viền trái đậm 4px (`border-l-4 border-l-*-600 dark:border-l-*-400`).
 - `-bordered`: Viền nổi bật toàn khung (`border-*-400/60 dark:border-*-600/60`).
@@ -461,7 +487,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 
 - **Mục đích**: Hiển thị lịch sử giao dịch Web3, nhật ký hoạt động và các mốc sự kiện theo thời gian (khác `app-stepper` vốn dùng cho các bước quy trình thao tác).
 - **Biến thể & Bố cục**: Hỗ trợ `mode: 'left' | 'alternate' | 'right'` (`alternate` tự động thu gọn về `left` trên màn hình `< sm`), `lineStyle: 'solid' | 'dashed'`, `size: 'sm' | 'md'`, trạng thái `pending`, tùy chọn `clickable` (`itemClick`), và template tùy biến `[appTimelineItem]`.
-- **Kế thừa Design Tokens**: Dùng `<app-icon>`, `<app-badge>`, hiệu ứng pulse `animate-step-pulse` cho mốc `active`, flat design không dùng `border-t`.
+- **Kế thừa Design Tokens**: Dùng `<app-icon>`, `<app-badge>` (chỉ cho trạng thái mốc qua `item.badge`), hiệu ứng pulse `animate-step-pulse` cho mốc `active`, flat design không dùng `border-t`. Trường `item.meta` (tx hash / block) hiển thị dạng text phẳng `font-mono text-[11px] font-semibold text-slate-400 dark:text-slate-500` (không bọc hộp pill).
 
 ---
 
@@ -469,7 +495,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 
 - **Mục đích & Tích hợp**: Bảng tìm kiếm nhanh và thực thi lệnh bằng bàn phím (`Ctrl+K` / `Cmd+K`), hỗ trợ đồng thời chế độ điều khiển độc lập (`[isOpen]` / `(isOpenChange)`) và chế độ toàn cục (`[useGlobalService]="true"` qua `CommandPaletteService`, gắn sẵn tại `app.html` và nút mở nhanh trên `HeaderComponent`).
 - **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`), bề mặt dùng **`glass-dialog rounded-[15px] border border-slate-200/50 dark:border-slate-800/50`** (đồng bộ độ đục kính 98% Light / 95% Dark, `blur(24px)`, `shadow-xl` và viền mảnh giống `modal`, `modal-wrapper`, `delete-confirm-modal`, `drawer`) kết hợp `animate-modal-in`/`out`.
-- **Kế thừa & Tương tác**: Tái sử dụng `<app-icon>`, `<app-kbd>`, `<app-badge>`, `<app-empty-state>`; hỗ trợ lọc theo `title`/`subtitle`/`group`/`keywords`, điều hướng bằng `↑`/`↓`, chọn bằng `Enter`, đóng bằng `Esc`. Tuân thủ chuẩn placeholder toàn cục (14px, `font-normal`, không ghi đè class kích thước).
+- **Kế thừa & Tương tác**: Tái sử dụng `<app-icon>`, `<app-kbd>`, `<app-empty-state>`; hỗ trợ lọc theo `title`/`subtitle`/`group`/`keywords`, điều hướng bằng `↑`/`↓`, chọn bằng `Enter`, đóng bằng `Esc`. Nhãn phụ `entry.item.badge` (như tên danh mục) hiển thị dạng text mờ căn phải (`text-[11px] font-semibold`), **không** bọc `<app-badge>` pill để danh sách gọn gàng. Tuân thủ chuẩn placeholder toàn cục (14px, `font-normal`, không ghi đè class kích thước).
 
 ---
 
@@ -524,7 +550,7 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 
 - **Tái sử dụng trong `FileUploadComponent`**: Thay thế modal xem trước viết cứng trong `file-upload.component.html` bằng `<app-image-lightbox>` để loại bỏ trùng lặp và bổ sung trải nghiệm gallery đầy đủ.
 - **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`, hộp thoại `glass-dialog rounded-[15px] border border-slate-200/80 dark:border-slate-800/80` + `animate-modal-in`/`out`). Nút chuyển ảnh trái/phải dùng `glass-popover`.
-- **Tính năng**: Chuyển ảnh `←`/`→`, zoom (`0.5×`–`3×` bằng nút hoặc con lăn chuột), xoay ±90° (`R`), reset (`0`), dải thumbnail, tải ảnh, đóng bằng `Esc` hoặc click nền.
+- **Tính năng**: Chuyển ảnh `←`/`→`, zoom (`0.5×`–`3×` bằng nút hoặc con lăn chuột), xoay ±90° (`R`), reset (`0`), dải thumbnail, tải ảnh, đóng bằng `Esc` hoặc click nền. Bộ đếm `activeIndex + 1 / images.length` hiển thị dạng text phẳng `text-xs font-mono font-semibold tabular-nums` (không bọc hộp pill).
 
 ---
 
@@ -557,7 +583,20 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 ### 6.27. Carousel / Slider Banner (`CarouselComponent`)
 
 - **Hoạt ảnh GPU**: Track `translateX(-index * 100%)` với `transform-gpu transition-[transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`, khung `rounded-[15px] border border-slate-200/80 dark:border-slate-800/80`.
-- **Điều khiển**: Nút mũi tên dùng `glass-popover`, dots chỉ báo ở đáy, hỗ trợ vuốt ngang (pointer swipe), phím `←`/`→`, và `autoplay` tự tạm dừng khi rê chuột (`pauseOnHover`).
+- **Điều khiển**: Nút mũi tên dùng `glass-popover`, dots chỉ báo ở đáy, hỗ trợ vuốt ngang (pointer swipe), phím `←`/`→`, và `autoplay` tự tạm dừng khi rê chuột (`pauseOnHover`). Nhãn `slide.badge` hiển thị dạng eyebrow text (`text-[11px] font-bold uppercase tracking-widest text-white/80`) thay vì pill kính mờ.
 
+---
 
+### 6.28. Quy Chuẩn Sử Dụng Badge & Stat Card (Anti-Slop Pill Policy)
 
+- **Chỉ dùng `<app-badge>` khi có ngữ nghĩa rõ ràng**:
+  - Trạng thái thực tế: giao dịch trong bảng (`table-page`), tiến trình upload (`file-upload`), mốc trạng thái dòng thời gian (`timeline`).
+  - Chip/tag nhập liệu có thể xóa (`chip-input`).
+  - Trang showcase của chính badge, màu sắc hoặc tooltip (`badge-page`, `color-picker-page`, `tooltip-page`).
+  - Slot tùy chọn của component dùng chung (`dropdown-menu`, `account-dropdown`, `autocomplete`, `tree-view`, `delete-confirm-modal` với `detail.isBadge`).
+- **Không bọc pill / `<app-badge>` cho thông tin phụ thông thường**:
+  - Tên mạng (`header`, `web3-demo`, `tx-success-modal`, `modal-page`): dùng chấm trạng thái (`emerald-500` / `rose-500`) + text đậm hoặc text thường.
+  - Hệ số phí gas (`tx-speed-selector`), `lastAction` / `lastExecuted`, số lượng icon / toast, giá trị đang chọn trong thanh mono (`autocomplete-page`, `tree-view-page`), nhãn dòng trùng (`pagination-page`): dùng text phẳng hoặc `font-mono`.
+  - Nhãn trang trí góc card (`card-page`), eyebrow trên hero slide (`carousel`), danh mục trong `Ctrl+K` (`command-palette`), và dữ liệu demo `PRO` / `Active` / `Web3`: bỏ pill hoặc chuyển thành text phụ yên tĩnh.
+- **`StatCardComponent`**: Chỉ số biến động (`changeValue`) hiển thị mũi tên + text màu `tabular-nums` (không nền/viền pill); card dùng `transition-[box-shadow]` (không transition `border-color`).
+- **Chế độ bề mặt sạch (Polish Mode)**: Không dùng `backdrop-blur-*` trên card/empty-state, không dùng gradient text trên số liệu ví, không dùng `shadow-primary/*` hay `hover:scale-*` dư thừa trên card/nút.
