@@ -2,7 +2,7 @@
   <div app-card class="max-w-3xl">
     <div class="space-y-1 mb-5">
       <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
-        <app-icon name="check-circle" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+        <app-icon name="check-circle" class="w-3.5 h-3.5 text-primary" />
         {{ 'cards.tx_modal_demo.form_title' | translate }}
       </h4>
       <p class="text-xs text-slate-400 dark:text-slate-500">
@@ -60,7 +60,7 @@
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
       <button app-button variant="primary" (click)="openModal()">
-        <app-icon name="check-circle" class="w-4 h-4" strokeWidth="2.5" />
+        <app-icon name="check-circle" class="w-4 h-4" />
         {{ 'cards.tx_modal_demo.open_btn' | translate }}
       </button>
 

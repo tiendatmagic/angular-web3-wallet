@@ -43,7 +43,7 @@
             getActionButtonClass(action)
           "
         >
-          <app-icon [name]="action.icon" class="w-4.5 h-4.5" strokeWidth="2.2" />
+          <app-icon [name]="action.icon" class="w-4.5 h-4.5" />
         </button>
       </div>
     }
@@ -65,7 +65,7 @@
     >
       @if (canMorphPlusToClose()) {
         <span class="sd-trigger-icon is-morph inline-flex items-center justify-center">
-          <app-icon name="plus" class="w-6 h-6" strokeWidth="2.4" />
+          <app-icon name="plus" class="w-6 h-6" />
         </span>
       } @else {
         <span class="relative w-6 h-6 inline-flex items-center justify-center">
@@ -73,13 +73,13 @@
             class="sd-icon-layer absolute inline-flex items-center justify-center"
             [ngClass]="isOpen() ? 'opacity-0 scale-50 rotate-90' : 'opacity-100 scale-100 rotate-0'"
           >
-            <app-icon [name]="icon" class="w-6 h-6" strokeWidth="2.4" />
+            <app-icon [name]="icon" class="w-6 h-6" />
           </span>
           <span
             class="sd-icon-layer absolute inline-flex items-center justify-center"
             [ngClass]="isOpen() ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 -rotate-90'"
           >
-            <app-icon [name]="openIcon" class="w-6 h-6" strokeWidth="2.4" />
+            <app-icon [name]="openIcon" class="w-6 h-6" />
           </span>
         </span>
       }

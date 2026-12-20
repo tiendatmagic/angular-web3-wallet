@@ -26,7 +26,6 @@
       class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ml-2 origin-center"
       [class.rotate-180]="isOpen()"
       [class.text-primary]="isOpen()"
-      strokeWidth="2.5"
     />
   </button>
 
@@ -42,7 +41,7 @@
         <div
           class="h-9 px-3 mb-1.5 bg-slate-100 dark:bg-slate-950/40 rounded-[11px] border border-slate-200/50 dark:border-slate-800/60 flex items-center gap-2.5 shrink-0 focus-within:!border-primary focus-within:ring-1 focus-within:ring-primary/20 transition-[box-shadow] duration-150"
         >
-          <app-icon name="search" class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" strokeWidth="2.5" />
+          <app-icon name="search" class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
           <input
             #searchInput
             type="text"
@@ -60,7 +59,7 @@
               [attr.aria-label]="'common.clear' | translate"
               class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 cursor-pointer shrink-0"
             >
-              <app-icon name="close" class="w-4 h-4" strokeWidth="2.5" />
+              <app-icon name="close" class="w-4 h-4" />
             </button>
           }
         </div>

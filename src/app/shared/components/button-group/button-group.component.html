@@ -10,7 +10,7 @@
         (click)="onSelect(opt)"
       >
         @if (opt.icon) {
-          <app-icon [name]="opt.icon" [class]="iconSizeClass" strokeWidth="2.2" />
+          <app-icon [name]="opt.icon" [class]="iconSizeClass" />
         }
         @if (opt.label) {
           <span>{{ opt.label }}</span>

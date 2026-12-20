@@ -74,9 +74,9 @@ export class SplitButtonComponent {
       case 'primary':
         return `${base} bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] text-white shadow-sm shadow-[var(--color-primary)]/20`;
       case 'danger':
-        return `${base} bg-rose-500 text-white shadow-sm shadow-rose-500/20`;
+        return `${base} bg-rose-500 text-white shadow-sm`;
       case 'success':
-        return `${base} bg-emerald-500 text-white shadow-sm shadow-emerald-500/20`;
+        return `${base} bg-emerald-500 text-white shadow-sm`;
       case 'secondary':
         return `${base} bg-primary/[0.08] border border-primary/[0.20] text-primary dark:bg-primary/[0.15] dark:border-primary/[0.35] shadow-xs`;
       case 'outline':

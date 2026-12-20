@@ -47,7 +47,7 @@
             (click)="close()"
             [attr.aria-label]="closeLabel()"
           >
-            <app-icon name="close" class="w-4.5 h-4.5" strokeWidth="2.5" />
+            <app-icon name="close" class="w-4.5 h-4.5" />
           </button>
         </div>
       </div>
@@ -63,7 +63,7 @@
             (click)="prev()"
             [attr.aria-label]="labels().prevAria"
           >
-            <app-icon name="chevron-left" class="w-5 h-5" strokeWidth="2.5" />
+            <app-icon name="chevron-left" class="w-5 h-5" />
           </button>
           <button
             type="button"
@@ -71,7 +71,7 @@
             (click)="next()"
             [attr.aria-label]="labels().nextAria"
           >
-            <app-icon name="chevron-right" class="w-5 h-5" strokeWidth="2.5" />
+            <app-icon name="chevron-right" class="w-5 h-5" />
           </button>
         }
 
@@ -117,7 +117,7 @@
               (click)="zoomOut()"
               [attr.aria-label]="labels().zoomOutAria"
             >
-              <app-icon name="minus" class="w-3.5 h-3.5" strokeWidth="2.5" />
+              <app-icon name="minus" class="w-3.5 h-3.5" />
             </button>
             <span class="min-w-[44px] text-center font-mono text-[11px] font-extrabold text-slate-600 dark:text-slate-300 select-none">
               {{ zoomPercent() }}%
@@ -128,7 +128,7 @@
               (click)="zoomIn()"
               [attr.aria-label]="labels().zoomInAria"
             >
-              <app-icon name="plus" class="w-3.5 h-3.5" strokeWidth="2.5" />
+              <app-icon name="plus" class="w-3.5 h-3.5" />
             </button>
           }
 
@@ -164,7 +164,7 @@
               (click)="resetTransform()"
               [attr.aria-label]="labels().resetViewAria"
             >
-              <app-icon name="refresh" class="w-3.5 h-3.5" strokeWidth="2.4" />
+              <app-icon name="refresh" class="w-3.5 h-3.5" />
             </button>
           }
 

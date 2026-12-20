@@ -1,9 +1,9 @@
 <app-component-doc-shell slug="aura">
       <div app-card>
         <h4
-          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
+          class="form-label mb-4 flex items-center gap-2"
         >
-          <app-icon name="sparkles" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          <app-icon name="layers" class="w-3.5 h-3.5 text-primary" />
           {{ 'showcase.custom_aura' | translate }}
         </h4>
 
@@ -22,7 +22,7 @@
               <div
                 class="bg-white dark:bg-slate-900 px-8 py-6 rounded-[inherit] border border-slate-200/50 dark:border-slate-800/50 flex flex-col items-center justify-center text-center max-w-sm select-none"
               >
-                <app-icon name="bolt" class="w-8 h-8 text-primary mb-3 animate-pulse" />
+                <app-icon name="bolt" class="w-8 h-8 text-primary mb-3" />
                 <span class="text-sm font-extrabold text-slate-800 dark:text-white">{{
                   'cards.aura.wrapper_active' | translate
                 }}</span>
@@ -79,7 +79,7 @@
                   (click)="demoAuraVariant.set('rainbow')"
                   class="!px-2 !py-2 text-xs font-bold justify-center"
                 >
-                  <span class="bg-gradient-to-r from-red-700 via-emerald-700 to-blue-700 dark:from-red-400 dark:via-green-400 dark:to-blue-400 bg-clip-text text-transparent">
+                  <span class="text-slate-800 dark:text-slate-100">
                     {{ 'showcase.rainbow' | translate }}
                   </span>
                 </button>

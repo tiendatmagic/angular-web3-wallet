@@ -154,9 +154,9 @@ export class SpeedDialComponent {
       case 'primary':
         return 'bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white border-transparent shadow-md shadow-[var(--color-primary)]/20';
       case 'danger':
-        return 'bg-rose-500 hover:bg-rose-600 text-white border-transparent shadow-md shadow-rose-500/20';
+        return 'bg-rose-500 hover:bg-rose-600 text-white border-transparent shadow-md';
       case 'success':
-        return 'bg-emerald-500 hover:bg-emerald-600 text-white border-transparent shadow-md shadow-emerald-500/20';
+        return 'bg-emerald-500 hover:bg-emerald-600 text-white border-transparent shadow-md';
       case 'default':
       default:
         return 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-700/90 text-slate-700 dark:text-slate-200 hover:text-[var(--color-primary)] shadow-md shadow-slate-900/10 dark:shadow-black/35';

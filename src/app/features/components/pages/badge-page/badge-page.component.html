@@ -3,7 +3,7 @@
         <h4
           class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2"
         >
-          <app-icon name="check-badge" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          <app-icon name="check-badge" class="w-3.5 h-3.5 text-primary" />
           {{ 'cards.badges.title' | translate }}
         </h4>
 
@@ -19,7 +19,7 @@
                 variant="cancel"
                 size="sm"
                 [appTooltip]="'showcase.tooltip_top' | translate"
-                tooltipIcon="sparkles"
+                tooltipIcon="info"
                 tooltipPlacement="top"
               >
                 {{ 'showcase.position_top' | translate }}
@@ -29,7 +29,7 @@
                 variant="cancel"
                 size="sm"
                 [appTooltip]="'showcase.tooltip_bottom' | translate"
-                tooltipIcon="sparkles"
+                tooltipIcon="info"
                 tooltipPlacement="bottom"
               >
                 {{ 'showcase.position_bottom' | translate }}

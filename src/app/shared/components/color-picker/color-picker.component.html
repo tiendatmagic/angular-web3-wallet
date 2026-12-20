@@ -74,7 +74,7 @@
             [disabled]="disabled"
             (click)="selectPreset(preset)"
             [attr.aria-label]="('cards.color_picker.select_color_aria' | translate) + ' ' + preset"
-            class="h-6 rounded-lg border border-slate-200/60 dark:border-slate-800/60 cursor-pointer select-none transition-[transform,scale,box-shadow] duration-150 hover:scale-105 active:scale-95 flex items-center justify-center disabled:cursor-not-allowed"
+            class="h-6 rounded-lg border border-slate-200/60 dark:border-slate-800/60 cursor-pointer select-none transition-[transform,scale,box-shadow] duration-150 active:scale-95 flex items-center justify-center disabled:cursor-not-allowed"
             [style.backgroundColor]="preset"
             [class.ring-2]="isPresetActive(preset)"
             [class.ring-offset-1]="isPresetActive(preset)"
@@ -82,7 +82,7 @@
             [class.dark:ring-offset-slate-900]="isPresetActive(preset)"
           >
             @if (isPresetActive(preset)) {
-              <app-icon name="check" class="w-3.5 h-3.5 text-white drop-shadow-xs" strokeWidth="3" />
+              <app-icon name="check" class="w-3.5 h-3.5 text-white drop-shadow-xs" />
             }
           </button>
         }

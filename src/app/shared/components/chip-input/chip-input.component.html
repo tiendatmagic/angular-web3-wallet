@@ -17,7 +17,7 @@
           [attr.aria-label]="'Remove ' + tag"
           (click)="removeAt($index, $event)"
         >
-          <app-icon name="close" class="w-2.5 h-2.5" strokeWidth="3" />
+          <app-icon name="close" class="w-2.5 h-2.5" />
         </button>
       }
     </app-badge>
@@ -95,7 +95,7 @@
                     : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400'
                 "
               >
-                <app-icon [name]="item.icon" class="w-3.5 h-3.5" strokeWidth="2.2" />
+                <app-icon [name]="item.icon" class="w-3.5 h-3.5" />
               </div>
             }
 

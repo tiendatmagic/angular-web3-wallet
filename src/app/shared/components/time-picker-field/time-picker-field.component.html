@@ -65,7 +65,6 @@
       class="w-3.5 h-3.5 transition-transform duration-200 shrink-0 origin-center"
       [class.rotate-180]="isOpen()"
       [class.text-primary]="isOpen()"
-      strokeWidth="2.5"
     />
   </button>
 </div>
@@ -105,7 +104,6 @@
             [class.text-white]="formattedHour === h"
             [class.font-extrabold]="formattedHour === h"
             [class.shadow-sm]="formattedHour === h"
-            [class.shadow-primary/25]="formattedHour === h"
             [class.font-bold]="formattedHour !== h"
             [class.text-slate-700]="formattedHour !== h"
             [class.dark:text-slate-200]="formattedHour !== h"
@@ -132,7 +130,6 @@
             [class.text-white]="formattedMinute === m"
             [class.font-extrabold]="formattedMinute === m"
             [class.shadow-sm]="formattedMinute === m"
-            [class.shadow-primary/25]="formattedMinute === m"
             [class.font-bold]="formattedMinute !== m"
             [class.text-slate-700]="formattedMinute !== m"
             [class.dark:text-slate-200]="formattedMinute !== m"

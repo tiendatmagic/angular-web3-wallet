@@ -567,10 +567,13 @@ export interface TranslationDictionary {
       subtitle: string;
       tvl_title: string;
       tvl_subtitle: string;
+      tvl_change: string;
       vol_title: string;
       vol_subtitle: string;
+      vol_change: string;
       stakers_title: string;
       stakers_subtitle: string;
+      stakers_change: string;
     };
     breadcrumb: {
       title: string;

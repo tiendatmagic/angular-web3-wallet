@@ -4,7 +4,7 @@
       <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div class="space-y-1">
           <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
-            <app-icon name="info" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+            <app-icon name="info" class="w-3.5 h-3.5 text-primary" />
             {{ 'cards.toast_demo.variants_title' | translate }}
           </h4>
           <p class="text-xs text-slate-400 dark:text-slate-500">
@@ -19,22 +19,22 @@
 
       <div class="flex flex-wrap items-center gap-3">
         <button app-button variant="success" (click)="triggerPreset('success')">
-          <app-icon name="check" class="w-4 h-4" strokeWidth="2.5" />
+          <app-icon name="check" class="w-4 h-4" />
           {{ 'cards.toast_demo.btn_success' | translate }}
         </button>
 
         <button app-button variant="secondary" (click)="triggerPreset('warning')">
-          <app-icon name="warning" class="w-4 h-4" strokeWidth="2.5" />
+          <app-icon name="warning" class="w-4 h-4" />
           {{ 'cards.toast_demo.btn_warning' | translate }}
         </button>
 
         <button app-button variant="danger" (click)="triggerPreset('error')">
-          <app-icon name="close" class="w-4 h-4" strokeWidth="2.5" />
+          <app-icon name="close" class="w-4 h-4" />
           {{ 'cards.toast_demo.btn_error' | translate }}
         </button>
 
         <button app-button variant="outline" (click)="triggerStack()">
-          <app-icon name="layers" class="w-4 h-4" strokeWidth="2.5" />
+          <app-icon name="layers" class="w-4 h-4" />
           {{ 'cards.toast_demo.btn_stack' | translate }}
         </button>
 
@@ -49,7 +49,7 @@
     <div app-card>
       <div class="space-y-1 mb-5">
         <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
-          <app-icon name="sliders-horizontal" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          <app-icon name="sliders-horizontal" class="w-3.5 h-3.5 text-primary" />
           {{ 'cards.toast_demo.custom_title' | translate }}
         </h4>
         <p class="text-xs text-slate-400 dark:text-slate-500">
@@ -94,7 +94,7 @@
 
       <div class="mt-5">
         <button app-button variant="primary" (click)="triggerCustom()">
-          <app-icon name="send" class="w-4 h-4" strokeWidth="2.5" />
+          <app-icon name="send" class="w-4 h-4" />
           {{ 'cards.toast_demo.trigger_btn' | translate }}
         </button>
       </div>

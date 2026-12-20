@@ -3,7 +3,6 @@
     <app-icon
       [name]="prefixIcon"
       class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500"
-      strokeWidth="2.2"
     />
   }
 
@@ -49,7 +48,7 @@
         (click)="clear($event)"
         [attr.aria-label]="'common.clear' | translate"
       >
-        <app-icon name="close" class="w-3.5 h-3.5" strokeWidth="2.5" />
+        <app-icon name="close" class="w-3.5 h-3.5" />
       </button>
     }
   </div>
@@ -103,7 +102,7 @@
                     : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400'
                 "
               >
-                <app-icon [name]="opt.icon" class="w-4 h-4" strokeWidth="2.1" />
+                <app-icon [name]="opt.icon" class="w-4 h-4" />
               </div>
             }
 

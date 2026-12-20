@@ -24,7 +24,7 @@
             class="btn-close"
             [attr.aria-label]="'common.close' | translate"
           >
-            <app-icon name="close" class="h-4.5 w-4.5 flex items-center justify-center" strokeWidth="2.5" />
+            <app-icon name="close" class="h-4.5 w-4.5 flex items-center justify-center" />
           </button>
         </div>
 
@@ -46,7 +46,7 @@
       <div
         class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto mb-3 ring-4 ring-rose-500/5"
       >
-        <app-icon name="trash" class="w-6 h-6" strokeWidth="2" />
+        <app-icon name="trash" class="w-6 h-6" />
       </div>
       <h4 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">
         {{ title() }}
@@ -143,7 +143,7 @@
           </label>
           @if (isKeywordMatched()) {
             <span class="text-[11px] font-extrabold text-emerald-500 flex items-center gap-1">
-              <app-icon name="check" class="w-3.5 h-3.5" strokeWidth="3" />
+              <app-icon name="check" class="w-3.5 h-3.5" />
               {{ 'delete_modal.matched' | translate }}
             </span>
           }
@@ -190,9 +190,9 @@
         (click)="confirm()"
         [disabled]="!isValid() || isDeleting()"
         [loading]="isDeleting()"
-        class="w-full sm:w-auto shadow-md shadow-rose-500/20"
+        class="w-full sm:w-auto shadow-md"
       >
-        <app-icon name="trash" class="w-4 h-4" strokeWidth="2" />
+        <app-icon name="trash" class="w-4 h-4" />
         <span>{{ confirmButtonText() }}</span>
       </button>
     </div>

@@ -28,7 +28,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <div
-            class="w-10 h-10 sm:w-12 sm:h-12 rounded-[12px] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-[12px] flex items-center justify-center shrink-0 transition-transform"
             [ngClass]="{
               'bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:bg-[var(--color-primary)]/20 border border-[var(--color-primary)]/20':
                 !isDragging(),
@@ -96,7 +96,7 @@
       (click)="triggerFileInput()"
     >
       <div
-        class="w-12 h-12 mx-auto mb-3 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center group-hover:scale-110 transition-transform"
+        class="w-12 h-12 mx-auto mb-3 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center transition-transform"
       >
         <app-icon [name]="icon" class="w-6 h-6"></app-icon>
       </div>
@@ -133,7 +133,7 @@
         </div>
       } @else {
         <div
-          class="w-16 h-16 rounded-full bg-slate-200/80 dark:bg-slate-800/80 flex items-center justify-center text-slate-400 dark:text-slate-500 mb-2 group-hover:scale-105 group-hover:text-[var(--color-primary)] transition-[transform,scale,background-color] duration-200"
+          class="w-16 h-16 rounded-full bg-slate-200/80 dark:bg-slate-800/80 flex items-center justify-center text-slate-400 dark:text-slate-500 mb-2 group-hover:text-[var(--color-primary)] transition-[transform,scale,background-color] duration-200"
         >
           <app-icon name="camera" class="w-7 h-7"></app-icon>
         </div>
@@ -184,7 +184,7 @@
       <div class="space-y-2">
         @for (file of files(); track file.id) {
           <div
-            class="relative flex items-center gap-3 p-2.5 rounded-[12px] border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm hover:shadow transition-[background-color,box-shadow] duration-200 group/item animate-fade-up-in"
+            class="relative flex items-center gap-3 p-2.5 rounded-[12px] border border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 shadow-sm hover:shadow transition-[background-color,box-shadow] duration-200 group/item animate-fade-up-in"
             [ngClass]="{
               'border-red-500/40 bg-red-50/20 dark:bg-red-950/10': file.status === 'error',
               'border-emerald-500/30 bg-emerald-50/20 dark:bg-emerald-950/10':
@@ -198,7 +198,7 @@
                 <img
                   [src]="file.previewUrl"
                   [alt]="file.name"
-                  class="w-full h-full object-cover cursor-pointer hover:scale-110 transition-transform"
+                  class="w-full h-full object-cover cursor-pointer transition-transform"
                   (click)="openPreview(file, $event)"
                 />
               } @else {

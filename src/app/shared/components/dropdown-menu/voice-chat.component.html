@@ -5,7 +5,7 @@
   [attr.tabindex]="!isExpanded() ? 0 : null"
   [attr.aria-expanded]="isExpanded()"
   class="relative overflow-hidden border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-lg hover:shadow-xl transition-[width,height,border-radius,box-shadow,background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] select-none max-w-full mx-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40"
-  [ngClass]="{ 'cursor-pointer hover:border-primary/40 dark:hover:border-primary/40 hover:shadow-primary/10': !isExpanded() }"
+  [ngClass]="{ 'cursor-pointer hover:border-primary/40 dark:hover:border-primary/40': !isExpanded() }"
   [style.width.px]="isExpanded() ? currentWidth() : collapsedWidth()"
   [style.height.px]="isExpanded() ? expandedHeight() : 58"
   [style.borderRadius.px]="isExpanded() ? 15 : 999"
@@ -15,7 +15,7 @@
     class="absolute inset-0 flex items-center justify-between px-2.5 sm:px-3 transition-[opacity,transform,scale] pointer-events-none"
     [ngClass]="isExpanded() ? 'opacity-0 scale-90 pointer-events-none duration-100' : 'opacity-100 scale-100 delay-150 duration-200'"
   >
-    <div class="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white shadow-md shadow-primary/30 shrink-0">
+    <div class="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white shrink-0">
       <div class="flex items-center justify-center gap-0.5">
         <span class="w-[2.5px] sm:w-[3px] h-3.5 origin-center transform-gpu rounded-full bg-white animate-wave-1"></span>
         <span class="w-[2.5px] sm:w-[3px] h-3.5 origin-center transform-gpu rounded-full bg-white animate-wave-2"></span>
@@ -99,7 +99,7 @@
         />
 
         <div
-          class="absolute -inset-1 rounded-full border-2 border-primary shadow-[0_0_10px_var(--color-primary)] transition-opacity duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] animate-pulse"
+          class="absolute -inset-1 rounded-full border-2 border-primary transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
           [ngClass]="isExpanded() && p.isSpeaking ? 'opacity-100' : 'opacity-0'"
         ></div>
       </div>
@@ -123,8 +123,8 @@
       (click)="toggleJoin($event)"
       class="w-full flex items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-bold transition-[transform,scale,background-color,background-image,box-shadow] duration-200 cursor-pointer shadow-md active:scale-[0.98]"
       [ngClass]="isJoined()
-        ? 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white shadow-rose-500/25'
-        : 'bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] hover:opacity-95 text-white shadow-primary/25'"
+        ? 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white'
+        : 'bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] hover:opacity-95 text-white'"
     >
       <app-icon [name]="isJoined() ? 'phone-off' : 'mic'" class="h-4 w-4"></app-icon>
       <span>{{ (isJoined() ? 'showcase.leave_voice' : 'showcase.join_now') | translate }}</span>
