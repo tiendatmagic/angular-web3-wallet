@@ -118,7 +118,10 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
   pagination_ui: {
     showing: 'Showing',
     of: 'of',
+    of_short: 'of',
     records: 'records',
+    rows_per_page: 'Rows per page:',
+    rows_selected: 'rows selected',
     prev_aria: 'Previous page',
     next_aria: 'Next page'
   },
@@ -958,7 +961,12 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
       compact_desc: 'When total pages are 5 or fewer, all page buttons render without ellipsis.',
       state_label: 'Current page',
       row_label: 'Record',
-      hidden_notice: 'Pagination is automatically hidden because hideOnSinglePage = true and there is only 1 page.'
+      hidden_notice: 'Pagination is automatically hidden because hideOnSinglePage = true and there is only 1 page.',
+      table_variant_title: 'Variant 2: Data Grid Footer (MUI Style)',
+      table_variant_desc: 'Minimal layout with rows-per-page selector, selected count, and compact arrow controls.',
+      select_rows_label: 'Select sample rows',
+      clear_selection: 'Clear',
+      select_all: 'Select all'
     },
     time_picker_demo: {
       states_title: 'Variants & States',

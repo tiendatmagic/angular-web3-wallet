@@ -118,7 +118,10 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
   pagination_ui: {
     showing: 'Hiển thị',
     of: 'trên tổng số',
+    of_short: 'trên',
     records: 'bản ghi',
+    rows_per_page: 'Số dòng / trang:',
+    rows_selected: 'dòng đã chọn',
     prev_aria: 'Trang trước',
     next_aria: 'Trang sau'
   },
@@ -958,7 +961,12 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
       compact_desc: 'Khi tổng số trang từ 5 trở xuống, toàn bộ số trang hiển thị liền mạch không có dấu "...".',
       state_label: 'Trang hiện tại',
       row_label: 'Bản ghi',
-      hidden_notice: 'Thanh phân trang đang được ẩn tự động vì hideOnSinglePage = true và chỉ có 1 trang.'
+      hidden_notice: 'Thanh phân trang đang được ẩn tự động vì hideOnSinglePage = true và chỉ có 1 trang.',
+      table_variant_title: 'Dạng 2: Bảng dữ liệu (kiểu MUI DataGrid)',
+      table_variant_desc: 'Tối giản với bộ chọn số dòng/trang, hiển thị số dòng đang chọn và điều hướng mũi tên gọn nhẹ.',
+      select_rows_label: 'Chọn dòng mẫu',
+      clear_selection: 'Bỏ chọn',
+      select_all: 'Chọn hết'
     },
     time_picker_demo: {
       states_title: 'Biến thể & trạng thái',

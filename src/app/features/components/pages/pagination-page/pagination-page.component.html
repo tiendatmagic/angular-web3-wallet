@@ -104,5 +104,79 @@
         />
       </div>
     </div>
+
+    <div app-card>
+      <div class="space-y-1 mb-5">
+        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+          <app-icon name="layers" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.pagination_demo.table_variant_title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500">
+          {{ 'cards.pagination_demo.table_variant_desc' | translate }}
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-slate-100/70 dark:bg-slate-950/40 border border-slate-200/50 dark:border-slate-800/50 overflow-hidden">
+        <div class="p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="form-label">{{ 'cards.pagination_demo.select_rows_label' | translate }}</span>
+            <div class="flex items-center gap-1.5">
+              <button
+                app-button
+                variant="ghost"
+                size="sm"
+                type="button"
+                (click)="selectAllVisibleTableRows()"
+              >
+                {{ 'cards.pagination_demo.select_all' | translate }}
+              </button>
+              <button
+                app-button
+                variant="ghost"
+                size="sm"
+                type="button"
+                (click)="clearTableSelection()"
+              >
+                {{ 'cards.pagination_demo.clear_selection' | translate }}
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            @for (rowId of tableVisibleRows(); track rowId) {
+              <div
+                class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl transition-[background-color] duration-150"
+                [class]="
+                  isTableRowSelected(rowId)
+                    ? 'bg-primary/10 dark:bg-primary/15'
+                    : 'bg-white/60 dark:bg-slate-900/50'
+                "
+              >
+                <app-custom-checkbox
+                  [checked]="isTableRowSelected(rowId)"
+                  [label]="('cards.pagination_demo.row_label' | translate) + ' #' + rowId"
+                  (checkedChange)="toggleTableRow(rowId, $event)"
+                />
+                <app-badge [variant]="isTableRowSelected(rowId) ? 'primary' : 'neutral'" size="sm">
+                  #{{ rowId }}
+                </app-badge>
+              </div>
+            }
+          </div>
+        </div>
+
+        <app-pagination
+          variant="table"
+          [currentPage]="tableCurrentPage()"
+          [totalPages]="tableTotalPages()"
+          [totalItems]="tableTotalItems()"
+          [itemsPerPage]="tableItemsPerPage()"
+          [itemsPerPageOptions]="[10, 20, 50, 100]"
+          [selectedCount]="tableSelectedIds().length"
+          (pageChange)="tableCurrentPage.set($event)"
+          (itemsPerPageChange)="onTablePerPageChange($event)"
+        />
+      </div>
+    </div>
   </div>
 </app-component-doc-shell>

@@ -89,6 +89,7 @@ export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
   @Input() multiple: boolean = false;
   @Input() containerClass: string = 'w-full';
   @Input() triggerClass: string = 'w-full form-input';
+  @Input() menuMinWidth: number = 220;
 
   @ViewChild('triggerBtn', { static: false }) triggerBtn!: ElementRef<HTMLButtonElement>;
   @ViewChild('searchInput', { static: false }) searchInput?: ElementRef<HTMLInputElement>;
@@ -238,7 +239,7 @@ export class CustomSelectComponent implements ControlValueAccessor, OnDestroy {
 
     this.resolvedPlacement = placeFinal;
 
-    const minWidth = 220;
+    const minWidth = Math.max(64, this.menuMinWidth || 220);
     const selectWidth = Math.max(rect.width, minWidth);
     let left = rect.left;
     if (left + selectWidth > window.innerWidth - 8) {

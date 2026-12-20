@@ -53,4 +53,53 @@ describe('PaginationComponent', () => {
     nextBtn.click();
     expect(emitted).toEqual([2]);
   });
+
+  it('renders table variant on single page by default and displays selectedCount', () => {
+    fixture.componentRef.setInput('variant', 'table');
+    fixture.componentRef.setInput('currentPage', 1);
+    fixture.componentRef.setInput('totalPages', 1);
+    fixture.componentRef.setInput('totalItems', 20);
+    fixture.componentRef.setInput('itemsPerPage', 20);
+    fixture.componentRef.setInput('selectedCount', 3);
+    fixture.detectChanges();
+
+    expect(component.isVisible).toBe(true);
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('3');
+    expect(text).toContain('1–20');
+    expect(text).toContain('20');
+    expect(fixture.nativeElement.querySelector('app-custom-select')).toBeTruthy();
+  });
+
+  it('merges custom itemsPerPage into sorted options and resets to page 1 on size change', () => {
+    fixture.componentRef.setInput('variant', 'table');
+    fixture.componentRef.setInput('currentPage', 3);
+    fixture.componentRef.setInput('totalPages', 10);
+    fixture.componentRef.setInput('totalItems', 150);
+    fixture.componentRef.setInput('itemsPerPage', 15);
+    fixture.componentRef.setInput('itemsPerPageOptions', [10, 20, 50]);
+    fixture.detectChanges();
+
+    expect(component.resolvedPerPageOptions).toEqual([10, 15, 20, 50]);
+
+    const sizeEvents: number[] = [];
+    const pageEvents: number[] = [];
+    component.itemsPerPageChange.subscribe((s) => sizeEvents.push(s));
+    component.pageChange.subscribe((p) => pageEvents.push(p));
+
+    component.onItemsPerPageSelect(50);
+    expect(sizeEvents).toEqual([50]);
+    expect(pageEvents).toEqual([1]);
+
+    component.onItemsPerPageSelect(15);
+    expect(sizeEvents).toEqual([50]);
+  });
+
+  it('hides rows-per-page select when itemsPerPageOptions is empty', () => {
+    fixture.componentRef.setInput('variant', 'table');
+    fixture.componentRef.setInput('itemsPerPageOptions', []);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('app-custom-select')).toBeNull();
+  });
 });

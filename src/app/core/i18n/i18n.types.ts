@@ -125,7 +125,10 @@ export interface TranslationDictionary {
   pagination_ui: {
     showing: string;
     of: string;
+    of_short: string;
     records: string;
+    rows_per_page: string;
+    rows_selected: string;
     prev_aria: string;
     next_aria: string;
   };
@@ -966,6 +969,11 @@ export interface TranslationDictionary {
       state_label: string;
       row_label: string;
       hidden_notice: string;
+      table_variant_title: string;
+      table_variant_desc: string;
+      select_rows_label: string;
+      clear_selection: string;
+      select_all: string;
     };
     time_picker_demo: {
       states_title: string;
