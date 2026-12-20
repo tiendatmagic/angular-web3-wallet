@@ -526,8 +526,14 @@ export interface TranslationDictionary {
       subtitle: string;
       sample_title: string;
       sample_desc: string;
-      action_btn: string;
-      secondary_btn: string;
+      examples_title: string;
+      examples_subtitle: string;
+      search_title: string;
+      search_desc: string;
+      orders_title: string;
+      orders_desc: string;
+      members_title: string;
+      members_desc: string;
     };
     alert: {
       title: string;
@@ -804,6 +810,29 @@ export interface TranslationDictionary {
       more_actions_aria: string;
       clicked_toast: string;
       selected_label: string;
+      variants_title: string;
+      variants_desc: string;
+      variants_group_label: string;
+      sizes_group_label: string;
+      states_group_label: string;
+      split_variants_label: string;
+      split_sizes_label: string;
+      btn_loading: string;
+      btn_disabled: string;
+      btn_close: string;
+      btn_delete: string;
+      btn_delete_soft: string;
+      btn_confirm: string;
+      btn_info: string;
+      btn_cancel: string;
+      btn_ghost: string;
+      btn_outline: string;
+      btn_primary: string;
+      btn_secondary: string;
+      btn_reload: string;
+      btn_small: string;
+      btn_medium: string;
+      btn_large: string;
     };
     image_lightbox: {
       title: string;

@@ -1,34 +1,55 @@
 <app-component-doc-shell slug="empty-state">
-      <div app-card>
-        <h4
-          class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
-        >
-          <app-icon name="search" class="w-3.5 h-3.5 text-primary" />
-          {{ 'cards.empty_state.title' | translate }}
-        </h4>
-        <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
-          {{ 'cards.empty_state.subtitle' | translate }}
-        </p>
+  <div class="space-y-6">
+    <div app-card>
+      <h4
+        class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+      >
+        <app-icon name="inventory" class="w-3.5 h-3.5 text-primary" />
+        {{ 'cards.empty_state.title' | translate }}
+      </h4>
+      <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+        {{ 'cards.empty_state.subtitle' | translate }}
+      </p>
 
+      <app-empty-state
+        iconName="inventory"
+        [title]="'cards.empty_state.sample_title' | translate"
+        [description]="'cards.empty_state.sample_desc' | translate"
+        size="md"
+      />
+    </div>
+
+    <div app-card>
+      <h4
+        class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2"
+      >
+        <app-icon name="layers" class="w-3.5 h-3.5 text-primary" />
+        {{ 'cards.empty_state.examples_title' | translate }}
+      </h4>
+      <p class="text-xs text-slate-400 dark:text-slate-500 mb-5">
+        {{ 'cards.empty_state.examples_subtitle' | translate }}
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <app-empty-state
-          iconName="wallet"
-          [title]="'cards.empty_state.sample_title' | translate"
-          [description]="'cards.empty_state.sample_desc' | translate"
-          [actionText]="'cards.empty_state.action_btn' | translate"
-          [secondaryActionText]="'cards.empty_state.secondary_btn' | translate"
-          size="md"
-          (action)="
-            stateService.showToast(
-              translationService.translate('cards.empty_state.action_btn'),
-              'success'
-            )
-          "
-          (secondaryAction)="
-            stateService.showToast(
-              translationService.translate('cards.empty_state.secondary_btn'),
-              'success'
-            )
-          "
+          iconName="search"
+          [title]="'cards.empty_state.search_title' | translate"
+          [description]="'cards.empty_state.search_desc' | translate"
+          size="sm"
+        />
+        <app-empty-state
+          iconName="orders"
+          [title]="'cards.empty_state.orders_title' | translate"
+          [description]="'cards.empty_state.orders_desc' | translate"
+          size="sm"
+        />
+        <app-empty-state
+          iconName="customers"
+          [title]="'cards.empty_state.members_title' | translate"
+          [description]="'cards.empty_state.members_desc' | translate"
+          size="sm"
         />
       </div>
+    </div>
+  </div>
 </app-component-doc-shell>

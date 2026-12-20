@@ -31,6 +31,8 @@ describe('AvatarComponent', () => {
     expect(motionEl.classList.contains('transition-[transform,translate,scale]')).toBe(true);
     expect(motionEl.classList.contains('group-hover/avatar:scale-110')).toBe(true);
     expect(motionEl.classList.contains('group-hover/avatar:-translate-y-1.5')).toBe(true);
+    expect(fixture.nativeElement.innerHTML).not.toContain('shadow-primary');
+    expect(fixture.nativeElement.innerHTML).not.toContain('shadow-xl');
   });
 
   it('should render image and status dot when provided', () => {
@@ -45,9 +47,49 @@ describe('AvatarComponent', () => {
 
     const statusDot = fixture.nativeElement.querySelector('span.bg-emerald-500');
     expect(statusDot).toBeTruthy();
+    expect(statusDot.classList.contains('bottom-0')).toBe(true);
+    expect(statusDot.classList.contains('right-0')).toBe(true);
   });
 
-  it('should render avatar group stack with correct visible count and +N counter', () => {
+  it('should position status dot on outer corner and scale radius for square avatars', () => {
+    component.name = 'Marcus Vance';
+    component.shape = 'square';
+    component.size = 'xl';
+    component.status = 'online';
+    fixture.detectChanges();
+
+    expect(component.shapeClass).toBe('rounded-[15px]');
+    const statusDot = fixture.nativeElement.querySelector('span.bg-emerald-500');
+    expect(statusDot).toBeTruthy();
+    expect(statusDot.classList.contains('-bottom-0.5')).toBe(true);
+    expect(statusDot.classList.contains('-right-0.5')).toBe(true);
+  });
+
+  it('should fallback to initials when single or stack image fails to load', () => {
+    fixture.componentRef.setInput('name', 'Elena Rostova');
+    fixture.componentRef.setInput('src', 'https://example.com/broken.jpg');
+    fixture.detectChanges();
+
+    component.onSingleImageError();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('ER');
+
+    fixture.componentRef.setInput('src', 'https://example.com/fixed.jpg');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('img')).toBeTruthy();
+
+    fixture.componentRef.setInput('avatars', [
+      { name: 'Alice Smith', src: 'https://example.com/broken-stack.jpg' }
+    ]);
+    fixture.detectChanges();
+    component.onStackImageError(0);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('AS');
+  });
+
+  it('should render avatar group stack with opaque +N counter and hide colliding dots by default', () => {
     const mockList: AvatarItem[] = [
       { name: 'User 1', status: 'online' },
       { name: 'User 2', status: 'offline' },
@@ -63,6 +105,7 @@ describe('AvatarComponent', () => {
 
     expect(component.visibleAvatars.length).toBe(4);
     expect(component.extraCount).toBe(2);
+    expect(fixture.nativeElement.querySelector('span.bg-emerald-500')).toBeNull();
 
     const counterBadge = fixture.nativeElement.querySelector('.group\\/stack-counter');
     expect(counterBadge).toBeTruthy();
@@ -72,9 +115,27 @@ describe('AvatarComponent', () => {
 
     const counterMotion = counterBadge.querySelector('.transform-gpu');
     expect(counterMotion).toBeTruthy();
-    expect(counterMotion.classList.contains('transition-[transform,translate,scale,background-color,box-shadow]')).toBe(true);
+    expect(counterMotion.classList.contains('transition-[transform,translate,scale,background-color]')).toBe(true);
     expect(counterMotion.classList.contains('group-hover/stack-counter:-translate-y-2')).toBe(true);
     expect(counterMotion.classList.contains('group-hover/stack-counter:scale-110')).toBe(true);
+    expect(counterMotion.classList.contains('bg-slate-100')).toBe(true);
+    expect(counterMotion.classList.contains('dark:bg-slate-800')).toBe(true);
+    expect(counterMotion.classList.contains('bg-primary/10')).toBe(false);
+    expect(counterMotion.classList.contains('border')).toBe(false);
+    expect(fixture.nativeElement.innerHTML).not.toContain('shadow-primary');
+    expect(fixture.nativeElement.innerHTML).not.toContain('shadow-xl');
+  });
+
+  it('should render stack status dots when showStatusInStack is true', () => {
+    fixture.componentRef.setInput('avatars', [
+      { name: 'User 1', status: 'online' },
+      { name: 'User 2', status: 'busy' }
+    ]);
+    fixture.componentRef.setInput('showStatusInStack', true);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('span.bg-emerald-500')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('span.bg-rose-500')).toBeTruthy();
   });
 
   it('should not render +N counter when total avatars is less than or equal to max', () => {
@@ -94,10 +155,12 @@ describe('AvatarComponent', () => {
     expect(counterBadge).toBeNull();
   });
 
-  it('should generate accurate initials for single, double, and multi-word names', () => {
+  it('should generate accurate initials for single, double, multi-word, and spaced names', () => {
     expect(component.getInitialsFor('Satoshi Nakamoto')).toBe('SN');
     expect(component.getInitialsFor('Nguyễn Tiến Đạt')).toBe('NĐ');
+    expect(component.getInitialsFor('  John   Doe  ')).toBe('JD');
     expect(component.getInitialsFor('Vitalik')).toBe('VI');
+    expect(component.getInitialsFor('   ')).toBe('?');
     expect(component.getInitialsFor('')).toBe('?');
     expect(component.getInitialsFor(undefined)).toBe('?');
   });

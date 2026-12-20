@@ -1,6 +1,5 @@
-import { Component, Input, Output, EventEmitter, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ButtonComponent } from '../button/button.component';
 import { IconComponent } from '../icon/icon.component';
 import { TranslationService } from '../../../core/services/translation.service';
 
@@ -8,7 +7,7 @@ import { TranslationService } from '../../../core/services/translation.service';
   selector: 'app-empty-state',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, ButtonComponent],
+  imports: [CommonModule, IconComponent],
   templateUrl: './empty-state.component.html',
   host: { 'class': 'block w-full' },
 })
@@ -18,12 +17,7 @@ export class EmptyStateComponent {
   @Input() iconName: string = 'search';
   @Input() title?: string;
   @Input() description?: string;
-  @Input() actionText?: string;
-  @Input() secondaryActionText?: string;
   @Input() size: 'sm' | 'md' | 'lg' = 'md';
-
-  @Output() action = new EventEmitter<void>();
-  @Output() secondaryAction = new EventEmitter<void>();
 
   get displayTitle(): string {
     if (this.title !== undefined) return this.title;

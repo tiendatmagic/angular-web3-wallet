@@ -1,5 +1,122 @@
 <app-component-doc-shell slug="button-group">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div app-card class="lg:col-span-2 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+            {{ 'cards.button_group.variants_title' | translate }}
+          </h3>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+            {{ 'cards.button_group.variants_desc' | translate }}
+          </p>
+        </div>
+
+        @if (lastAction()) {
+          <app-badge variant="primary" size="sm" rounded="full">{{ lastAction() }}</app-badge>
+        }
+      </div>
+
+      <div class="space-y-2.5">
+        <span class="form-label">{{ 'cards.button_group.variants_group_label' | translate }}</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <button app-button variant="primary" type="button" (click)="triggerActionKey('cards.button_group.btn_primary')">
+            {{ 'cards.button_group.btn_primary' | translate }}
+          </button>
+          <button app-button variant="secondary" type="button" (click)="triggerActionKey('cards.button_group.btn_secondary')">
+            {{ 'cards.button_group.btn_secondary' | translate }}
+          </button>
+          <button app-button variant="outline" type="button" (click)="triggerActionKey('cards.button_group.btn_outline')">
+            {{ 'cards.button_group.btn_outline' | translate }}
+          </button>
+          <button app-button variant="cancel" type="button" (click)="triggerActionKey('cards.button_group.btn_cancel')">
+            {{ 'cards.button_group.btn_cancel' | translate }}
+          </button>
+          <button app-button variant="ghost" type="button" (click)="triggerActionKey('cards.button_group.btn_ghost')">
+            {{ 'cards.button_group.btn_ghost' | translate }}
+          </button>
+          <button app-button variant="success" type="button" (click)="triggerActionKey('cards.button_group.btn_confirm')">
+            {{ 'cards.button_group.btn_confirm' | translate }}
+          </button>
+          <button app-button variant="info" type="button" (click)="triggerActionKey('cards.button_group.btn_info')">
+            {{ 'cards.button_group.btn_info' | translate }}
+          </button>
+          <button app-button variant="danger" type="button" (click)="triggerActionKey('cards.button_group.btn_delete')">
+            {{ 'cards.button_group.btn_delete' | translate }}
+          </button>
+          <button app-button variant="danger-light" type="button" (click)="triggerActionKey('cards.button_group.btn_delete_soft')">
+            {{ 'cards.button_group.btn_delete_soft' | translate }}
+          </button>
+          <button app-button variant="reload" type="button" (click)="triggerActionKey('cards.button_group.btn_reload')">
+            <app-icon name="refresh" class="w-4 h-4" />
+            {{ 'cards.button_group.btn_reload' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <span class="form-label">{{ 'cards.button_group.sizes_group_label' | translate }}</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <button app-button variant="primary" size="sm" type="button" (click)="triggerActionKey('cards.button_group.btn_small')">
+            {{ 'cards.button_group.btn_small' | translate }}
+          </button>
+          <button app-button variant="primary" size="md" type="button" (click)="triggerActionKey('cards.button_group.btn_medium')">
+            {{ 'cards.button_group.btn_medium' | translate }}
+          </button>
+          <button app-button variant="primary" size="lg" type="button" (click)="triggerActionKey('cards.button_group.btn_large')">
+            {{ 'cards.button_group.btn_large' | translate }}
+          </button>
+          <button app-button variant="secondary" size="sm" type="button" (click)="triggerActionKey('cards.button_group.btn_small')">
+            {{ 'cards.button_group.btn_small' | translate }}
+          </button>
+          <button app-button variant="secondary" size="md" type="button" (click)="triggerActionKey('cards.button_group.btn_medium')">
+            {{ 'cards.button_group.btn_medium' | translate }}
+          </button>
+          <button app-button variant="secondary" size="lg" type="button" (click)="triggerActionKey('cards.button_group.btn_large')">
+            {{ 'cards.button_group.btn_large' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <span class="form-label">{{ 'cards.button_group.states_group_label' | translate }}</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <button app-button variant="primary" type="button" [loading]="true">
+            {{ 'cards.button_group.btn_loading' | translate }}
+          </button>
+          <button app-button variant="primary" type="button" [disabled]="true">
+            {{ 'cards.button_group.btn_disabled' | translate }}
+          </button>
+          <button app-button variant="outline" type="button" [disabled]="true">
+            {{ 'cards.button_group.btn_disabled' | translate }}
+          </button>
+          <button app-button variant="primary" type="button" (click)="triggerActionKey('cards.button_group.action_send')">
+            <app-icon name="send" class="w-4 h-4" />
+            {{ 'cards.button_group.action_send' | translate }}
+          </button>
+          <button app-button variant="outline" type="button" (click)="triggerActionKey('cards.button_group.action_export')">
+            <app-icon name="download" class="w-4 h-4" />
+            {{ 'cards.button_group.action_export' | translate }}
+          </button>
+          <button
+            type="button"
+            class="btn-close border border-slate-200/60 dark:border-slate-800/60"
+            [attr.aria-label]="'cards.button_group.btn_close' | translate"
+            (click)="triggerActionKey('cards.button_group.btn_close')"
+          >
+            <app-icon name="close" class="w-4 h-4" strokeWidth="2.4" />
+          </button>
+          <button
+            type="button"
+            class="btn-close-sm border border-slate-200/60 dark:border-slate-800/60"
+            [attr.aria-label]="'cards.button_group.btn_close' | translate"
+            (click)="triggerActionKey('cards.button_group.btn_close')"
+          >
+            <app-icon name="close" class="w-3.5 h-3.5" strokeWidth="2.4" />
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div app-card class="space-y-5">
       <div>
         <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
@@ -112,43 +229,104 @@
       </app-button-group>
     </div>
 
-    <div app-card class="space-y-5">
-      <div class="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
-            {{ 'cards.button_group.split_title' | translate }}
-          </h3>
-          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
-            {{ 'cards.button_group.split_desc' | translate }}
-          </p>
-        </div>
-
-        @if (lastAction()) {
-          <app-badge variant="primary" size="sm" rounded="full">{{ lastAction() }}</app-badge>
-        }
+    <div app-card class="lg:col-span-2 space-y-5">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          {{ 'cards.button_group.split_title' | translate }}
+        </h3>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+          {{ 'cards.button_group.split_desc' | translate }}
+        </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <app-split-button
-          variant="primary"
-          size="md"
-          icon="send"
-          [label]="'cards.button_group.action_send' | translate"
-          [items]="sendMenuItems()"
-          (actionClick)="triggerActionKey('cards.button_group.action_send')"
-          (itemClick)="triggerAction($event.label || '')"
-        />
+      <div class="space-y-2.5">
+        <span class="form-label">{{ 'cards.button_group.split_variants_label' | translate }}</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <app-split-button
+            variant="primary"
+            size="md"
+            icon="send"
+            [label]="'cards.button_group.action_send' | translate"
+            [items]="sendMenuItems()"
+            (actionClick)="triggerActionKey('cards.button_group.action_send')"
+            (itemClick)="triggerAction($event.label || '')"
+          />
 
-        <app-split-button
-          variant="outline"
-          size="md"
-          icon="download"
-          [label]="'cards.button_group.action_export' | translate"
-          [items]="exportMenuItems()"
-          placement="bottom-left"
-          (actionClick)="triggerActionKey('cards.button_group.action_export')"
-          (itemClick)="triggerAction($event.label || '')"
-        />
+          <app-split-button
+            variant="secondary"
+            size="md"
+            icon="refresh"
+            [label]="'cards.button_group.btn_secondary' | translate"
+            [items]="exportMenuItems()"
+            (actionClick)="triggerActionKey('cards.button_group.btn_secondary')"
+            (itemClick)="triggerAction($event.label || '')"
+          />
+
+          <app-split-button
+            variant="outline"
+            size="md"
+            icon="download"
+            [label]="'cards.button_group.action_export' | translate"
+            [items]="exportMenuItems()"
+            (actionClick)="triggerActionKey('cards.button_group.action_export')"
+            (itemClick)="triggerAction($event.label || '')"
+          />
+
+          <app-split-button
+            variant="success"
+            size="md"
+            icon="check"
+            [label]="'cards.button_group.btn_confirm' | translate"
+            [items]="sendMenuItems()"
+            (actionClick)="triggerActionKey('cards.button_group.btn_confirm')"
+            (itemClick)="triggerAction($event.label || '')"
+          />
+
+          <app-split-button
+            variant="danger"
+            size="md"
+            icon="trash"
+            [label]="'cards.button_group.btn_delete' | translate"
+            [items]="exportMenuItems()"
+            (actionClick)="triggerActionKey('cards.button_group.btn_delete')"
+            (itemClick)="triggerAction($event.label || '')"
+          />
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <span class="form-label">{{ 'cards.button_group.split_sizes_label' | translate }}</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <app-split-button
+            variant="primary"
+            size="sm"
+            icon="send"
+            [label]="'cards.button_group.btn_small' | translate"
+            [items]="sendMenuItems()"
+            (actionClick)="triggerActionKey('cards.button_group.btn_small')"
+            (itemClick)="triggerAction($event.label || '')"
+          />
+
+          <app-split-button
+            variant="primary"
+            size="md"
+            icon="send"
+            [label]="'cards.button_group.btn_medium' | translate"
+            [items]="sendMenuItems()"
+            (actionClick)="triggerActionKey('cards.button_group.btn_medium')"
+            (itemClick)="triggerAction($event.label || '')"
+          />
+
+          <app-split-button
+            variant="primary"
+            size="lg"
+            icon="send"
+            [label]="'cards.button_group.btn_large' | translate"
+            [items]="sendMenuItems()"
+            (actionClick)="triggerActionKey('cards.button_group.btn_large')"
+            (itemClick)="triggerAction($event.label || '')"
+          />
+        </div>
       </div>
     </div>
   </div>

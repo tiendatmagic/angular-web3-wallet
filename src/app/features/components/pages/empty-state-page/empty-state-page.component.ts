@@ -1,7 +1,4 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { inject } from '@angular/core';
-import { StateService } from '@core/services/state.service';
-import { TranslationService } from '@core/services/translation.service';
 import { CommonModule } from '@angular/common';
 import { ComponentDocShellComponent } from '@features/components/shared/component-doc-shell/component-doc-shell.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
@@ -23,7 +20,4 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
   ],
   templateUrl: './empty-state-page.component.html'
 })
-export class EmptyStatePageComponent {
-  public stateService = inject(StateService);
-  public translationService = inject(TranslationService);
-}
+export class EmptyStatePageComponent {}

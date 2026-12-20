@@ -58,7 +58,7 @@ export function normalizeHex(input: string): string | null {
 }
 
 export function hexToHsv(hex: string): HsvColor {
-  const normalized = normalizeHex(hex) ?? '#7c3aed';
+  const normalized = normalizeHex(hex) ?? '#ff00dd';
   const r = parseInt(normalized.slice(1, 3), 16) / 255;
   const g = parseInt(normalized.slice(3, 5), 16) / 255;
   const b = parseInt(normalized.slice(5, 7), 16) / 255;
@@ -139,9 +139,9 @@ export class ColorPickerComponent implements ControlValueAccessor, OnInit, OnDes
   @ViewChild('svArea') svArea?: ElementRef<HTMLElement>;
   @ViewChild('hueBar') hueBar?: ElementRef<HTMLElement>;
 
-  public readonly hexSignal = signal<string>('#7c3aed');
-  public readonly hsvSignal = signal<HsvColor>(hexToHsv('#7c3aed'));
-  public readonly hexDraft = signal<string>('#7c3aed');
+  public readonly hexSignal = signal<string>('#ff00dd');
+  public readonly hsvSignal = signal<HsvColor>(hexToHsv('#ff00dd'));
+  public readonly hexDraft = signal<string>('#ff00dd');
   public readonly isOpen = signal<boolean>(false);
 
   private readonly disabledSignal = signal<boolean>(false);

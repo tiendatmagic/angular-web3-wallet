@@ -211,7 +211,7 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
 
 - **Kiến Trúc Phân Tách Trigger Container Tĩnh & Motion Canvas**:
   - **Trigger Wrapper (Bên ngoài)**: Thẻ nhận hover (`group/avatar`, `group/stack-item`, `group/stack-counter`) cố định 100% trong luồng layout, không nhận `translate-y` hay `scale`, mở rộng vùng hit-test an toàn `p-1.5 -m-1.5` trên Single Avatar và `hover:z-30` trên Avatar Stack.
-  - **Motion Canvas (Bên trong)**: Thẻ con bên trong đảm nhiệm toàn bộ chuyển động đồ họa với `transform-gpu transition-[transform,translate,scale,box-shadow] duration-500 ease-[cubic-bezier(0.34,1.25,0.64,1)]` (Single Avatar bỏ `box-shadow` ở thẻ ngoài vì bóng nằm ở thẻ ảnh bên trong).
+  - **Motion Canvas (Bên trong)**: Thẻ con bên trong đảm nhiệm toàn bộ chuyển động đồ họa với `transform-gpu transition-[transform,translate,scale] duration-500 ease-[cubic-bezier(0.34,1.25,0.64,1)]` (counter thêm `background-color`).
   - **Lợi ích cốt lõi**: Do Trigger Wrapper đứng yên tuyệt đối, con trỏ chuột không bao giờ bị rơi ra khỏi Hitbox khi avatar bay lên hay phóng to, triệt tiêu 100% hiện tượng mất/nhận hover lặp vô tận (Boundary Jitter/Flicker Loop) mà vẫn giữ trọn vẹn hiệu ứng nảy bồng bềnh siêu mượt.
 - **GPU Acceleration**: Sử dụng `transform-gpu` chống vỡ pixel / răng cưa khi phóng to.
 - **Đường cong đàn hồi cao cấp (Spring Physics 500ms)**:
@@ -219,10 +219,11 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
 - **Single Avatar Motion**:
   - Motion Container: `group-hover/avatar:-translate-y-1.5 group-hover/avatar:scale-110 active:scale-95`
   - Đồng bộ status dot: `group-hover/avatar:scale-110` cùng easing spring.
-  - Bóng mờ: `group-hover/avatar:shadow-xl group-hover/avatar:shadow-primary/25`
+  - Không dùng hover shadow (`shadow-xl` / `shadow-primary/25`) trên avatar để giữ bề mặt phẳng, sạch.
 - **Avatar Group Items & `+N Counter` Motion**:
-  - Motion Container: `group-hover/stack-item:-translate-y-2 group-hover/stack-item:scale-110 group-hover/stack-item:shadow-xl group-hover/stack-item:shadow-primary/25 active:scale-95`
-  - Đệm lề an toàn: `py-2 px-1` tránh bị cắt bóng ở viền ngoài.
+  - Motion Container: `group-hover/stack-item:-translate-y-2 group-hover/stack-item:scale-110 active:scale-95` (không dùng hover shadow)
+  - Bộ đếm `+N` dùng nền đặc 100% (`bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-100`, hover `bg-slate-200 dark:bg-slate-700`), không dùng `bg-primary/10` xuyên thấu và không dùng `border` lồng trong `ring-2`.
+  - Đệm lề an toàn: `py-2 px-1` tránh bị cắt khi nâng/phóng to.
 
 ### 5.3. Hệ Thống Phát Sáng Aura Glow & Gradient Conic
 

@@ -1,5 +1,5 @@
 <div
-  class="flex flex-col items-center justify-center text-center rounded-[15px] p-6 sm:p-8 border border-dashed border-slate-300/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-sm transition-[background-color,box-shadow] duration-300"
+  class="h-full flex flex-col items-center justify-center text-center rounded-[15px] p-6 sm:p-8 border border-dashed border-slate-300/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-sm transition-[background-color,box-shadow] duration-300"
   [ngClass]="{
     'py-6 px-4': size === 'sm',
     'py-10 px-6 sm:px-8': size === 'md',
@@ -48,19 +48,5 @@
     </p>
   }
 
-  <div class="mt-5 flex flex-wrap sm:flex-row flex-col items-center justify-center gap-3">
-    <ng-content></ng-content>
-
-    @if (secondaryActionText) {
-      <button type="button" app-button variant="cancel" [size]="size" (click)="secondaryAction.emit()">
-        {{ secondaryActionText }}
-      </button>
-    }
-
-    @if (actionText) {
-      <button type="button" app-button variant="primary" [size]="size" (click)="action.emit()">
-        {{ actionText }}
-      </button>
-    }
-  </div>
+  <div class="mt-5 empty:hidden flex flex-wrap sm:flex-row flex-col items-center justify-center gap-3"><ng-content></ng-content></div>
 </div>

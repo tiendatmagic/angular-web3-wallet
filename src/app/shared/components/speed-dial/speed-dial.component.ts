@@ -159,7 +159,7 @@ export class SpeedDialComponent {
         return 'bg-emerald-500 hover:bg-emerald-600 text-white border-transparent shadow-md shadow-emerald-500/20';
       case 'default':
       default:
-        return 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-700/90 text-slate-700 dark:text-slate-200 hover:text-[var(--color-primary)] dark:hover:text-[var(--color-secondary)] shadow-md shadow-slate-900/10 dark:shadow-black/35';
+        return 'bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-700/90 text-slate-700 dark:text-slate-200 hover:text-[var(--color-primary)] shadow-md shadow-slate-900/10 dark:shadow-black/35';
     }
   }
 

@@ -78,7 +78,7 @@ export class SplitButtonComponent {
       case 'success':
         return `${base} bg-emerald-500 text-white shadow-sm shadow-emerald-500/20`;
       case 'secondary':
-        return `${base} bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 shadow-xs`;
+        return `${base} bg-primary/[0.08] border border-primary/[0.20] text-primary dark:bg-primary/[0.15] dark:border-primary/[0.35] shadow-xs`;
       case 'outline':
       default:
         return `${base} bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 shadow-xs`;
@@ -92,6 +92,7 @@ export class SplitButtonComponent {
       case 'success':
         return 'w-px self-stretch my-2 shrink-0 bg-white/30';
       case 'secondary':
+        return 'w-px self-stretch my-2 shrink-0 bg-primary/25 dark:bg-primary/40';
       case 'outline':
       default:
         return 'w-px self-stretch my-2 shrink-0 bg-slate-200 dark:bg-slate-700';
@@ -105,7 +106,7 @@ export class SplitButtonComponent {
       case 'success':
         return 'hover:bg-white/12 active:bg-black/10';
       case 'secondary':
-        return 'hover:bg-slate-200/70 dark:hover:bg-slate-700/70 active:bg-slate-200 dark:active:bg-slate-700';
+        return 'hover:bg-primary/[0.15] dark:hover:bg-primary/[0.22] active:bg-primary/[0.20] dark:active:bg-primary/[0.28]';
       case 'outline':
       default:
         return 'hover:bg-slate-50 dark:hover:bg-slate-800/80 active:bg-slate-100 dark:active:bg-slate-800';
@@ -154,7 +155,7 @@ export class SplitButtonComponent {
   }
 
   public get toggleButtonClass(): string {
-    return `inline-flex items-center justify-center rounded-r-[11px] cursor-pointer select-none transition-[background-color,opacity] duration-150 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset ${this.focusRingClass} h-full ${this.togglePaddingClass} ${this.hoverSurfaceClass}`;
+    return `inline-flex items-center justify-center rounded-r-[11px] cursor-pointer select-none transition-[background-color,opacity] duration-150 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset ${this.focusRingClass} self-stretch ${this.togglePaddingClass} ${this.hoverSurfaceClass}`;
   }
 
   public onPrimaryClick(event: MouseEvent): void {
