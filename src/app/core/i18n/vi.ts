@@ -834,7 +834,10 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
       label_4: 'Tốt',
       label_5: 'Xuất sắc',
       rating_aria: 'Đánh giá sao',
-      rate_star_aria: 'Đánh giá'
+      rate_star_aria: 'Đánh giá',
+      preview_label: 'Xem trước',
+      click_to_clear: 'Bấm để bỏ',
+      show_hover_hint_label: 'Hiện tooltip chú thích khi hover'
     },
     tree_view: {
       title: 'Tree View (Cây thư mục / Phân quyền)',

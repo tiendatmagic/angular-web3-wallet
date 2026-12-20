@@ -842,6 +842,9 @@ export interface TranslationDictionary {
       label_5: string;
       rating_aria: string;
       rate_star_aria: string;
+      preview_label: string;
+      click_to_clear: string;
+      show_hover_hint_label: string;
     };
     tree_view: {
       title: string;

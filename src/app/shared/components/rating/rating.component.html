@@ -15,51 +15,112 @@
   (keydown)="onKeydown($event)"
 >
   <div class="inline-flex items-center gap-1">
-    @for (star of stars(); track star) {
-      @let fillPct = getStarFillPercent(star);
+    @for (starState of starStates(); track starState.star) {
       <button
         type="button"
         tabindex="-1"
         [disabled]="disabled"
-        [attr.aria-label]="rateStarAria() + ' ' + star"
-        class="relative inline-flex items-center justify-center p-0.5 transition-[transform,scale] duration-150 ease-out"
+        [attr.aria-label]="rateStarAria() + ' ' + starState.star"
+        [appTooltip]="showHoverHint && starState.isHoveredStar ? hoverHintText() : ''"
+        tooltipPlacement="top"
+        [tooltipDelay]="0"
+        [tooltipDisabled]="!showHoverHint || !starState.isHoveredStar || !hoverHintText()"
+        class="group/star relative inline-flex items-center justify-center p-0.5 rounded-full transition-[background-color] duration-150 ease-out"
+        [ngClass]="starState.isHoveredStar ? starHaloClass : ''"
         [class.cursor-pointer]="isInteractive()"
         [class.cursor-default]="readonly && !disabled"
-        [class.hover:scale-115]="isInteractive()"
-        [class.active:scale-95]="isInteractive()"
-        (pointermove)="onStarPointerMove(star, $event)"
-        (click)="onStarClick(star, $event)"
+        (pointermove)="onStarPointerMove(starState.star, $event)"
+        (click)="onStarClick(starState.star, $event)"
       >
-        <app-icon
-          name="star"
-          [class]="iconSizeClass + ' text-slate-300 dark:text-slate-700'"
-          strokeWidth="1.9"
-        />
+        <span
+          class="relative inline-flex items-center justify-center pointer-events-none transform-gpu transition-transform duration-150 ease-out"
+          [class.scale-115]="starState.isHoveredStar"
+          [class.group-active/star:scale-95]="isInteractive()"
+        >
+          <app-icon
+            name="star"
+            [class]="iconSizeClass + ' text-slate-300 dark:text-slate-700'"
+            strokeWidth="1.9"
+          />
 
-        @if (fillPct > 0) {
-          <span
-            aria-hidden="true"
-            class="pointer-events-none absolute top-0.5 left-0.5 bottom-0.5 overflow-hidden flex items-center justify-start"
-            [style.width]="fillPct === 50 ? 'calc(50% - 2px)' : 'calc(100% - 4px)'"
-          >
-            <app-icon
-              name="star"
-              [solid]="true"
-              [class]="iconSizeClass + ' ' + activeColorClass + ' shrink-0'"
-            />
-          </span>
-        }
+          @if (starState.solidPercent > 0) {
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 left-0 overflow-hidden flex items-center justify-start transition-opacity duration-150"
+              [class.opacity-45]="starState.isClearDimmed"
+              [style.width]="starState.solidPercent === 50 ? '50%' : '100%'"
+            >
+              <app-icon
+                name="star"
+                [solid]="true"
+                [class]="iconSizeClass + ' ' + activeColorClass + ' shrink-0'"
+              />
+            </span>
+          }
+
+          @if (starState.previewAddWidth !== null) {
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 overflow-hidden flex items-center opacity-45"
+              [class.justify-start]="starState.previewAddJustify === 'start'"
+              [class.justify-end]="starState.previewAddJustify === 'end'"
+              [style.left]="starState.previewAddLeft"
+              [style.width]="starState.previewAddWidth"
+            >
+              <app-icon
+                name="star"
+                [solid]="true"
+                [class]="iconSizeClass + ' ' + activeColorClass + ' shrink-0'"
+              />
+            </span>
+          }
+
+          @if (starState.previewRemoveWidth !== null) {
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 overflow-hidden flex items-center opacity-20"
+              [class.justify-start]="starState.previewRemoveJustify === 'start'"
+              [class.justify-end]="starState.previewRemoveJustify === 'end'"
+              [style.left]="starState.previewRemoveLeft"
+              [style.width]="starState.previewRemoveWidth"
+            >
+              <app-icon
+                name="star"
+                [solid]="true"
+                [class]="iconSizeClass + ' ' + activeColorClass + ' shrink-0'"
+              />
+            </span>
+          }
+        </span>
       </button>
     }
   </div>
 
   @if (showValue || activeLabel()) {
-    <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-600 dark:text-slate-300">
+    <div class="inline-flex items-center gap-1.5 text-xs font-extrabold">
       @if (showValue) {
-        <span class="font-mono">{{ displayValue() }} / {{ max }}</span>
+        <span
+          class="font-mono"
+          [ngClass]="
+            isHoverPreviewActive()
+              ? 'italic text-slate-500 dark:text-slate-400'
+              : 'text-slate-700 dark:text-slate-200'
+          "
+        >
+          {{ displayValue() }} / {{ max }}
+        </span>
       }
       @if (activeLabel()) {
-        <span class="text-slate-400 dark:text-slate-500 font-bold">{{ activeLabel() }}</span>
+        <span
+          class="font-bold"
+          [ngClass]="
+            isHoverPreviewActive()
+              ? 'italic text-slate-400/80 dark:text-slate-500/80'
+              : 'text-slate-500 dark:text-slate-400'
+          "
+        >
+          {{ activeLabel() }}
+        </span>
       }
     </div>
   }

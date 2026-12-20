@@ -45,6 +45,7 @@ export class CustomSliderComponent implements ControlValueAccessor {
   public readonly activeThumb = signal<'start' | 'end'>('end');
   public readonly focusedThumb = signal<'start' | 'end' | 'single' | null>(null);
   public readonly hoveredThumb = signal<'start' | 'end' | 'single' | null>(null);
+  public readonly isHovered = signal<boolean>(false);
   public readonly isDragging = signal<boolean>(false);
 
   private readonly minSignal = signal<number>(0);
@@ -54,6 +55,12 @@ export class CustomSliderComponent implements ControlValueAccessor {
   private readonly disabledSignal = signal<boolean>(false);
   private readonly rangeSignal = signal<boolean>(false);
   private readonly minGapSignal = signal<number>(0);
+  private readonly showValueLabelSignal = signal<boolean>(true);
+  private readonly valueLabelDisplaySignal = signal<'auto' | 'always'>('auto');
+  private readonly dragModeSignal = signal<'auto' | 'smooth-snap' | 'step'>('auto');
+  private readonly dragSingleVisual = signal<number | null>(null);
+  private readonly dragStartVisual = signal<number | null>(null);
+  private readonly dragEndVisual = signal<number | null>(null);
 
   private activePointerId: number | null = null;
   private pendingRangeValue: SliderRangeValue | null = null;
@@ -128,7 +135,31 @@ export class CustomSliderComponent implements ControlValueAccessor {
     return this.minGapSignal();
   }
 
-  @Input() showValueLabel = false;
+  @Input() set showValueLabel(val: boolean) {
+    this.showValueLabelSignal.set(Boolean(val));
+  }
+  get showValueLabel(): boolean {
+    return this.showValueLabelSignal();
+  }
+
+  @Input() set valueLabelDisplay(val: 'auto' | 'always') {
+    this.valueLabelDisplaySignal.set(val === 'always' ? 'always' : 'auto');
+  }
+  get valueLabelDisplay(): 'auto' | 'always' {
+    return this.valueLabelDisplaySignal();
+  }
+
+  @Input() set dragMode(val: 'auto' | 'smooth-snap' | 'step') {
+    if (val === 'smooth-snap' || val === 'step') {
+      this.dragModeSignal.set(val);
+    } else {
+      this.dragModeSignal.set('auto');
+    }
+  }
+  get dragMode(): 'auto' | 'smooth-snap' | 'step' {
+    return this.dragModeSignal();
+  }
+
   @Input() color: 'primary' | 'secondary' | 'neutral' = 'primary';
 
   @Input('value') set setValue(val: number) {
@@ -149,16 +180,32 @@ export class CustomSliderComponent implements ControlValueAccessor {
 
   public readonly effectiveMax = computed(() => Math.max(this.minSignal(), this.maxSignal()));
 
+  private readonly effectiveSmoothDrag = computed(() => {
+    const mode = this.dragModeSignal();
+    if (mode === 'smooth-snap') return true;
+    if (mode === 'step') return false;
+    return this.marksSignal() && this.markPositions().length > 0;
+  });
+
   public readonly percentage = computed(() => {
-    return this.toPercent(this.value());
+    const visual = this.dragSingleVisual();
+    return this.toPercent(
+      this.isDragging() && this.effectiveSmoothDrag() && visual !== null ? visual : this.value()
+    );
   });
 
   public readonly startPercentage = computed(() => {
-    return this.toPercent(this.rangeStart());
+    const visual = this.dragStartVisual();
+    return this.toPercent(
+      this.isDragging() && this.effectiveSmoothDrag() && visual !== null ? visual : this.rangeStart()
+    );
   });
 
   public readonly endPercentage = computed(() => {
-    return this.toPercent(this.rangeEnd());
+    const visual = this.dragEndVisual();
+    return this.toPercent(
+      this.isDragging() && this.effectiveSmoothDrag() && visual !== null ? visual : this.rangeEnd()
+    );
   });
 
   public readonly filledLeftPercentage = computed(() => {
@@ -169,6 +216,12 @@ export class CustomSliderComponent implements ControlValueAccessor {
     return this.rangeSignal()
       ? Math.max(0, this.endPercentage() - this.startPercentage())
       : this.percentage();
+  });
+
+  public readonly isTooltipVisible = computed(() => {
+    if (!this.showValueLabelSignal()) return false;
+    if (this.valueLabelDisplaySignal() === 'always') return true;
+    return this.isHovered() || this.isDragging() || this.focusedThumb() !== null;
   });
 
   public readonly shouldMergeTooltips = computed(() => {
@@ -256,37 +309,61 @@ export class CustomSliderComponent implements ControlValueAccessor {
   public onTrackPointerDown(event: PointerEvent): void {
     if (this.disabledSignal()) return;
     if (event.button !== 0 && event.pointerType === 'mouse') return;
-    this.isDragging.set(true);
-
-    if (!this.rangeSignal()) return;
 
     event.preventDefault();
+    this.isDragging.set(true);
     this.activePointerId = event.pointerId;
     const pointerVal = this.getPointerValue(event.clientX);
     if (pointerVal === null) return;
 
+    if (!this.rangeSignal()) {
+      this.hoveredThumb.set('single');
+      this.applySinglePointerValue(pointerVal);
+      return;
+    }
+
     const chosen = this.pickClosestThumb(pointerVal);
     this.activeThumb.set(chosen);
+    this.hoveredThumb.set(chosen);
     this.applyRangePointerValue(chosen, pointerVal);
   }
 
   public onWindowPointerMove(event: PointerEvent): void {
-    if (!this.isDragging() || !this.rangeSignal()) return;
+    if (!this.isDragging()) return;
     if (this.activePointerId !== null && event.pointerId !== this.activePointerId) return;
     const pointerVal = this.getPointerValue(event.clientX);
     if (pointerVal === null) return;
+
+    if (!this.rangeSignal()) {
+      this.applySinglePointerValue(pointerVal);
+      return;
+    }
 
     this.applyRangePointerValue(this.activeThumb(), pointerVal);
   }
 
   public onTrackPointerMove(event: PointerEvent): void {
-    if (this.disabledSignal() || !this.rangeSignal() || this.isDragging()) return;
+    if (this.disabledSignal() || this.isDragging()) return;
+    if (!this.rangeSignal()) {
+      this.hoveredThumb.set('single');
+      return;
+    }
     const pointerVal = this.getPointerValue(event.clientX);
     if (pointerVal === null) return;
     this.hoveredThumb.set(this.pickClosestThumb(pointerVal));
   }
 
+  public onTrackPointerEnter(): void {
+    if (!this.disabledSignal()) {
+      this.isHovered.set(true);
+      if (!this.rangeSignal()) {
+        this.hoveredThumb.set('single');
+      }
+    }
+  }
+
   public onTrackPointerLeave(): void {
+    this.isHovered.set(false);
     if (!this.isDragging()) {
       this.hoveredThumb.set(null);
     }
@@ -296,9 +373,10 @@ export class CustomSliderComponent implements ControlValueAccessor {
     if (this.isDragging()) {
       this.isDragging.set(false);
       this.activePointerId = null;
-      if (this.rangeSignal()) {
-        this.onTouched();
-      }
+      this.dragSingleVisual.set(null);
+      this.dragStartVisual.set(null);
+      this.dragEndVisual.set(null);
+      this.onTouched();
     }
   }
 
@@ -380,13 +458,14 @@ export class CustomSliderComponent implements ControlValueAccessor {
   }
 
   get thumbRingClass(): string {
+    const ringSize = this.isDragging() ? 'ring-[6px]' : 'ring-4';
     switch (this.color) {
       case 'primary':
-        return 'ring-4 ring-[var(--color-primary)]/20';
+        return `${ringSize} ring-[var(--color-primary)]/20`;
       case 'secondary':
-        return 'ring-4 ring-[var(--color-secondary)]/20';
+        return `${ringSize} ring-[var(--color-secondary)]/20`;
       case 'neutral':
-        return 'ring-4 ring-slate-500/20';
+        return `${ringSize} ring-slate-500/20`;
     }
   }
 
@@ -429,16 +508,31 @@ export class CustomSliderComponent implements ControlValueAccessor {
     return this.activeThumb();
   }
 
-  private applyRangePointerValue(thumb: 'start' | 'end', pointerVal: number): void {
+  private applySinglePointerValue(pointerVal: number): void {
+    this.dragSingleVisual.set(this.effectiveSmoothDrag() ? this.clamp(pointerVal) : null);
     const snapped = this.snapToStep(pointerVal);
+    if (snapped !== this.value()) {
+      this.value.set(snapped);
+      this.valueChange.emit(snapped);
+      this.onChange(snapped);
+    }
+  }
+
+  private applyRangePointerValue(thumb: 'start' | 'end', pointerVal: number): void {
+    const gap = this.getEffectiveMinGap();
+    const useSmooth = this.effectiveSmoothDrag();
     if (thumb === 'start') {
-      const nextStart = this.clampRangeStart(snapped);
+      const maxVisual = this.rangeEnd() - gap;
+      this.dragStartVisual.set(useSmooth ? this.clamp(Math.min(pointerVal, maxVisual)) : null);
+      const nextStart = this.clampRangeStart(pointerVal);
       if (nextStart !== this.rangeStart()) {
         this.rangeStart.set(nextStart);
         this.emitRange();
       }
     } else {
-      const nextEnd = this.clampRangeEnd(snapped);
+      const minVisual = this.rangeStart() + gap;
+      this.dragEndVisual.set(useSmooth ? this.clamp(Math.max(pointerVal, minVisual)) : null);
+      const nextEnd = this.clampRangeEnd(pointerVal);
       if (nextEnd !== this.rangeEnd()) {
         this.rangeEnd.set(nextEnd);
         this.emitRange();

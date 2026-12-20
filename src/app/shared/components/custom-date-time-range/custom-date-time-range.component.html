@@ -74,96 +74,191 @@
         <div class="flex items-center justify-between mb-4 select-none">
           <button
             type="button"
-            (click)="prevMonth($event)"
+            (click)="prevHeader($event)"
             class="w-7 h-7 flex items-center justify-center shrink-0 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 hover:text-[var(--color-primary)] active:scale-90 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none"
           >
             <app-icon name="chevron-left" class="w-4 h-4 shrink-0" />
           </button>
-          <span class="text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide select-none">
-            {{ currentMonthName() }}, {{ currentYear() }}
-          </span>
+
+          <div class="flex items-center gap-1 select-none">
+            @if (viewMode() === 'days') {
+              <button
+                type="button"
+                (click)="openMonthView($event)"
+                class="px-2 py-1 rounded-lg text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
+              >
+                {{ currentMonthName() }}
+              </button>
+              <button
+                type="button"
+                (click)="openYearView($event)"
+                class="px-2 py-1 rounded-lg text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
+              >
+                {{ currentYear() }}
+              </button>
+            } @else if (viewMode() === 'months') {
+              <button
+                type="button"
+                (click)="openYearView($event)"
+                class="px-2.5 py-1 rounded-lg text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
+              >
+                {{ currentYear() }}
+              </button>
+            } @else {
+              <span class="px-2.5 py-1 text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide select-none whitespace-nowrap">
+                {{ yearRangeLabel() }}
+              </span>
+            }
+          </div>
+
           <button
             type="button"
-            (click)="nextMonth($event)"
+            (click)="nextHeader($event)"
             class="w-7 h-7 flex items-center justify-center shrink-0 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-500 hover:text-[var(--color-primary)] active:scale-90 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none"
           >
             <app-icon name="chevron-right" class="w-4 h-4 shrink-0" />
           </button>
         </div>
 
-        <div class="grid grid-cols-7 gap-0.5 text-center mb-2 select-none">
-          @for (day of weekdays; track day) {
-            <span class="text-xs font-bold text-[var(--color-primary)]/70 py-1 select-none">
-              {{ day }}
-            </span>
+        @if (viewMode() === 'days') {
+          <div class="grid grid-cols-7 gap-0.5 text-center mb-2 select-none">
+            @for (day of weekdays; track day) {
+              <span class="text-xs font-bold text-[var(--color-primary)]/70 py-1 select-none">
+                {{ day }}
+              </span>
+            }
+          </div>
+
+          @for (animKey of [monthAnimKey()]; track animKey) {
+            <div
+              class="grid grid-cols-7 gap-0.5 select-none"
+              [class.animate-calendar-prev]="monthAnimDir() === 'prev'"
+              [class.animate-calendar-next]="monthAnimDir() === 'next'"
+            >
+              @for (day of calendarDays(); track day.getTime()) {
+              <div class="relative w-full aspect-square flex items-center justify-center select-none">
+                @if (getHighlightClass(day) !== 'hidden') {
+                  <div
+                    class="absolute inset-y-1 bg-[var(--color-primary)]/10 z-0 select-none"
+                    [ngClass]="getHighlightClass(day)"
+                  ></div>
+                }
+
+                <button
+                  type="button"
+                  (click)="selectDate(day, $event)"
+                  (mouseenter)="onDateHover(day)"
+                  [disabled]="isDateDisabled(day)"
+                  class="relative z-10 w-full h-full flex items-center justify-center text-sm font-bold rounded-full transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
+                  [class.text-slate-300]="
+                    !isCurrentMonth(day) && !isStart(day) && !isEnd(day) && !isDateDisabled(day)
+                  "
+                  [class.dark:text-slate-600]="
+                    !isCurrentMonth(day) && !isStart(day) && !isEnd(day) && !isDateDisabled(day)
+                  "
+                  [class.text-slate-700]="
+                    isCurrentMonth(day) && !isStart(day) && !isEnd(day) && !isDateDisabled(day)
+                  "
+                  [class.dark:text-slate-300]="
+                    isCurrentMonth(day) && !isStart(day) && !isEnd(day) && !isDateDisabled(day)
+                  "
+                  [class.hover:bg-slate-100]="
+                    !isStart(day) &&
+                    !isEnd(day) &&
+                    !isInRange(day) &&
+                    !isHoverRange(day) &&
+                    !isDateDisabled(day)
+                  "
+                  [class.dark:hover:bg-slate-800]="
+                    !isStart(day) &&
+                    !isEnd(day) &&
+                    !isInRange(day) &&
+                    !isHoverRange(day) &&
+                    !isDateDisabled(day)
+                  "
+                  [class.cursor-pointer]="!isDateDisabled(day)"
+                  [class.!text-[var(--color-primary)]]="
+                    (isInRange(day) || isHoverRange(day)) && !isStart(day) && !isEnd(day)
+                  "
+                  [class.bg-[var(--color-primary)]]="isStart(day) || isEnd(day)"
+                  [class.!text-white]="isStart(day) || isEnd(day)"
+                  [class.shadow-md]="isStart(day) || isEnd(day)"
+                  [class.shadow-[var(--color-primary)]/30]="isStart(day) || isEnd(day)"
+                  [class.font-extrabold]="isStart(day) || isEnd(day)"
+                  [class.opacity-30]="isDateDisabled(day)"
+                  [class.cursor-not-allowed]="isDateDisabled(day)"
+                  [class.pointer-events-none]="isDateDisabled(day)"
+                >
+                  {{ day.getDate() }}
+                </button>
+              </div>
+            }
+          </div>
           }
-        </div>
-
-        @for (animKey of [monthAnimKey()]; track animKey) {
-          <div
-            class="grid grid-cols-7 gap-0.5 select-none"
-            [class.animate-calendar-prev]="monthAnimDir() === 'prev'"
-            [class.animate-calendar-next]="monthAnimDir() === 'next'"
-          >
-            @for (day of calendarDays(); track day.getTime()) {
-            <div class="relative w-full aspect-square flex items-center justify-center select-none">
-              @if (getHighlightClass(day) !== 'hidden') {
-                <div
-                  class="absolute inset-y-1 bg-[var(--color-primary)]/10 z-0 select-none"
-                  [ngClass]="getHighlightClass(day)"
-                ></div>
+        } @else if (viewMode() === 'months') {
+          @for (animKey of [monthAnimKey()]; track animKey) {
+            <div
+              class="grid grid-cols-3 gap-2 py-2 select-none"
+              [class.animate-calendar-prev]="monthAnimDir() === 'prev'"
+              [class.animate-calendar-next]="monthAnimDir() === 'next'"
+            >
+              @for (m of monthOptions(); track m.index) {
+                <button
+                  type="button"
+                  (click)="selectMonth(m.index, $event)"
+                  [disabled]="isMonthDisabled(m.index)"
+                  class="h-12 px-2 rounded-[12px] text-sm font-bold flex items-center justify-center whitespace-nowrap transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
+                  [class.bg-[var(--color-primary)]]="currentMonth() === m.index"
+                  [class.!text-white]="currentMonth() === m.index"
+                  [class.shadow-md]="currentMonth() === m.index"
+                  [class.shadow-[var(--color-primary)]/30]="currentMonth() === m.index"
+                  [class.font-extrabold]="currentMonth() === m.index"
+                  [class.text-slate-700]="currentMonth() !== m.index && !isMonthDisabled(m.index)"
+                  [class.dark:text-slate-300]="currentMonth() !== m.index && !isMonthDisabled(m.index)"
+                  [class.hover:bg-slate-100]="currentMonth() !== m.index && !isMonthDisabled(m.index)"
+                  [class.dark:hover:bg-slate-800]="currentMonth() !== m.index && !isMonthDisabled(m.index)"
+                  [class.cursor-pointer]="!isMonthDisabled(m.index)"
+                  [class.opacity-30]="isMonthDisabled(m.index)"
+                  [class.cursor-not-allowed]="isMonthDisabled(m.index)"
+                  [class.pointer-events-none]="isMonthDisabled(m.index)"
+                >
+                  {{ m.label }}
+                </button>
               }
-
-              <button
-                type="button"
-                (click)="selectDate(day, $event)"
-                (mouseenter)="onDateHover(day)"
-                [disabled]="isDateDisabled(day)"
-                class="relative z-10 w-full h-full flex items-center justify-center text-sm font-bold rounded-full transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
-                [class.text-slate-300]="
-                  !isCurrentMonth(day) && !isStart(day) && !isEnd(day) && !isDateDisabled(day)
-                "
-                [class.dark:text-slate-600]="
-                  !isCurrentMonth(day) && !isStart(day) && !isEnd(day) && !isDateDisabled(day)
-                "
-                [class.text-slate-700]="
-                  isCurrentMonth(day) && !isStart(day) && !isEnd(day) && !isDateDisabled(day)
-                "
-                [class.dark:text-slate-300]="
-                  isCurrentMonth(day) && !isStart(day) && !isEnd(day) && !isDateDisabled(day)
-                "
-                [class.hover:bg-slate-100]="
-                  !isStart(day) &&
-                  !isEnd(day) &&
-                  !isInRange(day) &&
-                  !isHoverRange(day) &&
-                  !isDateDisabled(day)
-                "
-                [class.dark:hover:bg-slate-800]="
-                  !isStart(day) &&
-                  !isEnd(day) &&
-                  !isInRange(day) &&
-                  !isHoverRange(day) &&
-                  !isDateDisabled(day)
-                "
-                [class.cursor-pointer]="!isDateDisabled(day)"
-                [class.!text-[var(--color-primary)]]="
-                  (isInRange(day) || isHoverRange(day)) && !isStart(day) && !isEnd(day)
-                "
-                [class.bg-[var(--color-primary)]]="isStart(day) || isEnd(day)"
-                [class.!text-white]="isStart(day) || isEnd(day)"
-                [class.shadow-md]="isStart(day) || isEnd(day)"
-                [class.shadow-[var(--color-primary)]/30]="isStart(day) || isEnd(day)"
-                [class.font-extrabold]="isStart(day) || isEnd(day)"
-                [class.opacity-30]="isDateDisabled(day)"
-                [class.cursor-not-allowed]="isDateDisabled(day)"
-                [class.pointer-events-none]="isDateDisabled(day)"
-              >
-                {{ day.getDate() }}
-              </button>
             </div>
           }
-        </div>
+        } @else {
+          @for (animKey of [monthAnimKey()]; track animKey) {
+            <div
+              class="grid grid-cols-3 gap-2 py-2 select-none"
+              [class.animate-calendar-prev]="monthAnimDir() === 'prev'"
+              [class.animate-calendar-next]="monthAnimDir() === 'next'"
+            >
+              @for (year of yearOptions(); track year) {
+                <button
+                  type="button"
+                  (click)="selectYear(year, $event)"
+                  [disabled]="isYearDisabled(year)"
+                  class="h-12 px-2 rounded-[12px] text-sm font-bold flex items-center justify-center whitespace-nowrap transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
+                  [class.bg-[var(--color-primary)]]="currentYear() === year"
+                  [class.!text-white]="currentYear() === year"
+                  [class.shadow-md]="currentYear() === year"
+                  [class.shadow-[var(--color-primary)]/30]="currentYear() === year"
+                  [class.font-extrabold]="currentYear() === year"
+                  [class.text-slate-700]="currentYear() !== year && !isYearDisabled(year)"
+                  [class.dark:text-slate-300]="currentYear() !== year && !isYearDisabled(year)"
+                  [class.hover:bg-slate-100]="currentYear() !== year && !isYearDisabled(year)"
+                  [class.dark:hover:bg-slate-800]="currentYear() !== year && !isYearDisabled(year)"
+                  [class.cursor-pointer]="!isYearDisabled(year)"
+                  [class.opacity-30]="isYearDisabled(year)"
+                  [class.cursor-not-allowed]="isYearDisabled(year)"
+                  [class.pointer-events-none]="isYearDisabled(year)"
+                >
+                  {{ year }}
+                </button>
+              }
+            </div>
+          }
         }
       </div>
 

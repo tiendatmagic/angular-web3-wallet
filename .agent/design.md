@@ -529,8 +529,13 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
 
 ### 6.24. Rating (`RatingComponent`)
 
-- **Kế thừa & Tương thích**: Dùng `<app-icon name="star">` (outline + overlay solid cắt nửa cho `allowHalf`), tích hợp `ControlValueAccessor` và `FORM_FIELD_CONTEXT`.
-- **Tính năng**: Hỗ trợ `max`, `allowHalf`, `allowClear`, `readonly`, `disabled`, `size: 'sm' | 'md' | 'lg'`, `color: 'warning' | 'primary' | 'danger'`, hover preview, `labels`, `showValue`, và bàn phím (`←`/`→`/`Home`/`End`/`0`/`Backspace`/`Delete`).
+- **Kế thừa & Tương thích**: Dùng `<app-icon name="star">` (outline + các lớp overlay solid/preview cắt theo tỷ lệ `0%`/`50%`/`100%` cho `allowHalf`), tích hợp `ControlValueAccessor` và `FORM_FIELD_CONTEXT`.
+- **Tính năng**: Hỗ trợ `max`, `allowHalf`, `allowClear`, `readonly`, `disabled`, `size: 'sm' | 'md' | 'lg'`, `color: 'warning' | 'primary' | 'danger'`, `showHoverHint`, `labels`, `showValue`, và bàn phím (`←`/`→`/`Home`/`End`/`0`/`Backspace`/`Delete`).
+- **Phân biệt Hover Preview và Đã chọn (Committed)**:
+  - Sao đã chọn (`value`) hiển thị màu đặc 100% (`opacity-100`).
+  - Phần hover tăng thêm hiển thị lớp mờ xem trước (`opacity-45`); phần bị giảm khi hover thấp hơn `value` hiển thị vết mờ (`opacity-20`) để vẫn thấy điểm đã chọn trước đó.
+  - Khi rê chuột vào đúng mức đã chọn (sau khi rời chuột rồi quay lại) với `allowClear = true`, sao mờ `opacity-45` kèm gợi ý `Bấm để bỏ`. Ngay sau khi click chọn, trạng thái `justCommitted` đưa sao về màu đặc xác nhận tức thì.
+  - Ngôi sao đang hover có vòng halo mờ tròn trên trigger tĩnh; chú thích hover tái sử dụng directive `[appTooltip]` (`fixed z-[95]`, `tooltipDelay = 0`, tự cập nhật text trực tiếp khi rê giữa nửa trái/phải sao) và được điều khiển qua `@Input() showHoverHint = false` (**mặc định tắt**, không truyền tham số cũng tắt); phần chữ số/nhãn inline đổi sang in nghiêng mờ nhẹ (không gạch chân nét đứt) để không gây nhảy bố cục hay nhầm lẫn.
 
 ---
 

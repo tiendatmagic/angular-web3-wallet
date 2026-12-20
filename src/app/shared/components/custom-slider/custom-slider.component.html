@@ -4,10 +4,11 @@
   [class.pt-8]="showValueLabel"
   [class.pb-4]="showValueLabel"
   [class.opacity-50]="disabled"
-  [class.cursor-pointer]="range && !disabled"
-  [class.cursor-not-allowed]="range && disabled"
-  [class.touch-none]="range && !disabled"
+  [class.cursor-pointer]="!disabled"
+  [class.cursor-not-allowed]="disabled"
+  [class.touch-none]="!disabled"
   (pointerdown)="onTrackPointerDown($event)"
+  (pointerenter)="onTrackPointerEnter()"
   (pointermove)="onTrackPointerMove($event)"
   (pointerleave)="onTrackPointerLeave()"
 >
@@ -66,11 +67,18 @@
         class="absolute -inset-y-3 inset-x-0 w-full opacity-0 pointer-events-none"
       />
 
-      @if (showValueLabel && shouldMergeTooltips()) {
+      @if (showValueLabel) {
         <span
-          class="absolute top-[-31px] px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none z-20"
+          class="absolute top-[-31px] px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none select-none z-20 origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
           [class]="getTooltipPositionClass(mergedTooltipPercentage())"
+          [class.opacity-100]="isTooltipVisible() && shouldMergeTooltips()"
+          [class.scale-100]="isTooltipVisible() && shouldMergeTooltips()"
+          [class.translate-y-0]="isTooltipVisible() && shouldMergeTooltips()"
+          [class.opacity-0]="!(isTooltipVisible() && shouldMergeTooltips())"
+          [class.scale-90]="!(isTooltipVisible() && shouldMergeTooltips())"
+          [class.translate-y-1]="!(isTooltipVisible() && shouldMergeTooltips())"
           [style.left.%]="mergedTooltipPercentage() > 4 && mergedTooltipPercentage() < 96 ? mergedTooltipPercentage() : null"
+          [attr.aria-hidden]="!(isTooltipVisible() && shouldMergeTooltips())"
         >
           {{ mergedTooltipText() }}
         </span>
@@ -85,14 +93,21 @@
         [class.z-20]="activeThumb() === 'start'"
         [class.z-10]="activeThumb() !== 'start'"
         [class.scale-110]="isThumbHighlighted('start') && !isDragging()"
-        [class.scale-95]="isDragging() && activeThumb() === 'start'"
+        [class.scale-105]="isDragging() && activeThumb() === 'start'"
         [style.left.%]="startPercentage()"
         [class]="thumbColorClass + ' ' + (isThumbHighlighted('start') ? thumbRingClass : '')"
       >
-        @if (showValueLabel && !shouldMergeTooltips()) {
+        @if (showValueLabel) {
           <span
-            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs"
+            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
             [class]="getTooltipPositionClass(startPercentage())"
+            [class.opacity-100]="isTooltipVisible() && !shouldMergeTooltips()"
+            [class.scale-100]="isTooltipVisible() && !shouldMergeTooltips()"
+            [class.translate-y-0]="isTooltipVisible() && !shouldMergeTooltips()"
+            [class.opacity-0]="!(isTooltipVisible() && !shouldMergeTooltips())"
+            [class.scale-90]="!(isTooltipVisible() && !shouldMergeTooltips())"
+            [class.translate-y-1]="!(isTooltipVisible() && !shouldMergeTooltips())"
+            [attr.aria-hidden]="!(isTooltipVisible() && !shouldMergeTooltips())"
           >
             {{ rangeStart() }}
           </span>
@@ -108,14 +123,21 @@
         [class.z-20]="activeThumb() === 'end'"
         [class.z-10]="activeThumb() !== 'end'"
         [class.scale-110]="isThumbHighlighted('end') && !isDragging()"
-        [class.scale-95]="isDragging() && activeThumb() === 'end'"
+        [class.scale-105]="isDragging() && activeThumb() === 'end'"
         [style.left.%]="endPercentage()"
         [class]="thumbColorClass + ' ' + (isThumbHighlighted('end') ? thumbRingClass : '')"
       >
-        @if (showValueLabel && !shouldMergeTooltips()) {
+        @if (showValueLabel) {
           <span
-            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs"
+            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
             [class]="getTooltipPositionClass(endPercentage())"
+            [class.opacity-100]="isTooltipVisible() && !shouldMergeTooltips()"
+            [class.scale-100]="isTooltipVisible() && !shouldMergeTooltips()"
+            [class.translate-y-0]="isTooltipVisible() && !shouldMergeTooltips()"
+            [class.opacity-0]="!(isTooltipVisible() && !shouldMergeTooltips())"
+            [class.scale-90]="!(isTooltipVisible() && !shouldMergeTooltips())"
+            [class.translate-y-1]="!(isTooltipVisible() && !shouldMergeTooltips())"
+            [attr.aria-hidden]="!(isTooltipVisible() && !shouldMergeTooltips())"
           >
             {{ rangeEnd() }}
           </span>
@@ -131,11 +153,9 @@
         [value]="value()"
         (input)="onInput($event)"
         (change)="onChangeEvent($event)"
-        (pointerenter)="hoveredThumb.set('single')"
-        (pointerleave)="hoveredThumb.set(null)"
         (focus)="focusedThumb.set('single')"
         (blur)="focusedThumb() === 'single' && focusedThumb.set(null)"
-        class="absolute -inset-y-3 inset-x-0 w-full opacity-0 cursor-pointer disabled:cursor-not-allowed z-10"
+        class="absolute -inset-y-3 inset-x-0 w-full opacity-0 pointer-events-none"
       />
 
       <span
@@ -145,14 +165,21 @@
         [class.duration-150]="!isDragging()"
         [class.ease-out]="!isDragging()"
         [class.scale-110]="isThumbHighlighted('single') && !isDragging()"
-        [class.scale-95]="isDragging()"
+        [class.scale-105]="isDragging()"
         [style.left.%]="percentage()"
         [class]="thumbColorClass + ' ' + (isThumbHighlighted('single') ? thumbRingClass : '')"
       >
         @if (showValueLabel) {
           <span
-            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs"
+            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
             [class]="getTooltipPositionClass(percentage())"
+            [class.opacity-100]="isTooltipVisible()"
+            [class.scale-100]="isTooltipVisible()"
+            [class.translate-y-0]="isTooltipVisible()"
+            [class.opacity-0]="!isTooltipVisible()"
+            [class.scale-90]="!isTooltipVisible()"
+            [class.translate-y-1]="!isTooltipVisible()"
+            [attr.aria-hidden]="!isTooltipVisible()"
           >
             {{ value() }}
           </span>

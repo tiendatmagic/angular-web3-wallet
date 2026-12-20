@@ -90,6 +90,8 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
 
   public readonly currentYear = signal<number>(new Date().getFullYear());
   public readonly currentMonth = signal<number>(new Date().getMonth());
+  public readonly viewMode = signal<'days' | 'months' | 'years'>('days');
+  public readonly yearRangeStart = signal<number>(Math.floor(new Date().getFullYear() / 12) * 12);
   public readonly monthAnimKey = signal<number>(0);
   public readonly monthAnimDir = signal<'prev' | 'next' | null>(null);
   public readonly selectedHour = signal<number>(0);
@@ -162,6 +164,25 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
       .format(new Date(this.currentYear(), this.currentMonth(), 1));
   });
 
+  public readonly monthOptions = computed(() => {
+    const locale = this.lang.currentLang();
+    const formatter = new Intl.DateTimeFormat(locale, { month: 'short' });
+    return Array.from({ length: 12 }, (_, index) => ({
+      index,
+      label: formatter.format(new Date(this.currentYear(), index, 1)),
+    }));
+  });
+
+  public readonly yearOptions = computed(() => {
+    const start = this.yearRangeStart();
+    return Array.from({ length: 12 }, (_, i) => start + i);
+  });
+
+  public readonly yearRangeLabel = computed(() => {
+    const start = this.yearRangeStart();
+    return `${start} – ${start + 11}`;
+  });
+
   private attachListeners(): void {
     if (this.scrollListener || typeof window === 'undefined') return;
     this.ngZone.runOutsideAngular(() => {
@@ -219,6 +240,11 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
       this.timePicker.close();
       return;
     }
+    if (this.viewMode() !== 'days') {
+      this.viewMode.set('days');
+      this.cdr.markForCheck();
+      return;
+    }
     this.isOpen.set(false);
     this.dropdownService.close(this.instanceId);
     this.detachListeners();
@@ -234,6 +260,8 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
       const baseDate = dateVal || new Date();
       this.currentYear.set(baseDate.getFullYear());
       this.currentMonth.set(baseDate.getMonth());
+      this.yearRangeStart.set(Math.floor(baseDate.getFullYear() / 12) * 12);
+      this.viewMode.set('days');
       this.monthAnimDir.set(null);
       if (this.enableTime) {
         if (dateVal) {
@@ -341,6 +369,81 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
         zIndex: '85',
       };
     }
+  }
+
+  public prevHeader(event: Event): void {
+    event.stopPropagation();
+    const mode = this.viewMode();
+    if (mode === 'days') {
+      this.prevMonth(event);
+      return;
+    }
+    if (mode === 'months') {
+      this.currentYear.update(y => y - 1);
+    } else {
+      this.yearRangeStart.update(s => s - 12);
+    }
+    this.monthAnimDir.set('prev');
+    this.monthAnimKey.update(k => k + 1);
+    this.timePicker?.close();
+    this.cdr.markForCheck();
+  }
+
+  public nextHeader(event: Event): void {
+    event.stopPropagation();
+    const mode = this.viewMode();
+    if (mode === 'days') {
+      this.nextMonth(event);
+      return;
+    }
+    if (mode === 'months') {
+      this.currentYear.update(y => y + 1);
+    } else {
+      this.yearRangeStart.update(s => s + 12);
+    }
+    this.monthAnimDir.set('next');
+    this.monthAnimKey.update(k => k + 1);
+    this.timePicker?.close();
+    this.cdr.markForCheck();
+  }
+
+  public openMonthView(event: Event): void {
+    event.stopPropagation();
+    this.viewMode.set(this.viewMode() === 'months' ? 'days' : 'months');
+    this.monthAnimDir.set(null);
+    this.monthAnimKey.update(k => k + 1);
+    this.timePicker?.close();
+    this.cdr.markForCheck();
+  }
+
+  public openYearView(event: Event): void {
+    event.stopPropagation();
+    this.yearRangeStart.set(Math.floor(this.currentYear() / 12) * 12);
+    this.viewMode.set(this.viewMode() === 'years' ? 'days' : 'years');
+    this.monthAnimDir.set(null);
+    this.monthAnimKey.update(k => k + 1);
+    this.timePicker?.close();
+    this.cdr.markForCheck();
+  }
+
+  public selectMonth(monthIndex: number, event: Event): void {
+    event.stopPropagation();
+    if (this.isMonthDisabled(monthIndex)) return;
+    this.currentMonth.set(monthIndex);
+    this.viewMode.set('days');
+    this.monthAnimDir.set(null);
+    this.monthAnimKey.update(k => k + 1);
+    this.cdr.markForCheck();
+  }
+
+  public selectYear(year: number, event: Event): void {
+    event.stopPropagation();
+    if (this.isYearDisabled(year)) return;
+    this.currentYear.set(year);
+    this.viewMode.set('months');
+    this.monthAnimDir.set(null);
+    this.monthAnimKey.update(k => k + 1);
+    this.cdr.markForCheck();
   }
 
   public prevMonth(event: Event): void {
@@ -493,23 +596,37 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
     return date.getMonth() === this.currentMonth();
   }
 
+  private getDateBounds(): { minDay: Date | null; maxDay: Date | null } {
+    const min = this.minDate ? this.parseDate(this.minDate) : null;
+    const max = this.maxDate ? this.parseDate(this.maxDate) : null;
+    return {
+      minDay: min ? new Date(min.getFullYear(), min.getMonth(), min.getDate()) : null,
+      maxDay: max ? new Date(max.getFullYear(), max.getMonth(), max.getDate()) : null,
+    };
+  }
+
+  public isMonthDisabled(monthIndex: number): boolean {
+    const { minDay, maxDay } = this.getDateBounds();
+    const year = this.currentYear();
+    const monthStart = new Date(year, monthIndex, 1);
+    const monthEnd = new Date(year, monthIndex + 1, 0);
+    if (minDay && monthEnd.getTime() < minDay.getTime()) return true;
+    if (maxDay && monthStart.getTime() > maxDay.getTime()) return true;
+    return false;
+  }
+
+  public isYearDisabled(year: number): boolean {
+    const { minDay, maxDay } = this.getDateBounds();
+    if (minDay && year < minDay.getFullYear()) return true;
+    if (maxDay && year > maxDay.getFullYear()) return true;
+    return false;
+  }
+
   public isDateDisabled(date: Date): boolean {
-    if (this.minDate) {
-      const min = this.parseDate(this.minDate);
-      if (min) {
-        const minDay = new Date(min.getFullYear(), min.getMonth(), min.getDate());
-        const checkDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-        if (checkDay.getTime() < minDay.getTime()) return true;
-      }
-    }
-    if (this.maxDate) {
-      const max = this.parseDate(this.maxDate);
-      if (max) {
-        const maxDay = new Date(max.getFullYear(), max.getMonth(), max.getDate());
-        const checkDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-        if (checkDay.getTime() > maxDay.getTime()) return true;
-      }
-    }
+    const { minDay, maxDay } = this.getDateBounds();
+    const checkDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    if (minDay && checkDay.getTime() < minDay.getTime()) return true;
+    if (maxDay && checkDay.getTime() > maxDay.getTime()) return true;
     return false;
   }
 

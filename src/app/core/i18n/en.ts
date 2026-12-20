@@ -834,7 +834,10 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
       label_4: 'Very Good',
       label_5: 'Excellent',
       rating_aria: 'Star rating',
-      rate_star_aria: 'Rate'
+      rate_star_aria: 'Rate',
+      preview_label: 'Preview',
+      click_to_clear: 'Click to clear',
+      show_hover_hint_label: 'Show tooltip hint on hover'
     },
     tree_view: {
       title: 'Tree View',

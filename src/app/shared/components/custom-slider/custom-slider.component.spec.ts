@@ -202,4 +202,133 @@ describe('CustomSliderComponent', () => {
     fixture.componentRef.setInput('color', 'secondary');
     expect(component.activeMarkClass).not.toContain('var(--color-secondary)');
   });
+
+  it('animates tooltip visibility on hover, focus, drag, and supports always mode', () => {
+    fixture.componentRef.setInput('range', true);
+    fixture.componentRef.setInput('showValueLabel', true);
+    fixture.componentRef.setInput('rangeValue', [20, 60]);
+    fixture.detectChanges();
+
+    const container = fixture.nativeElement.firstElementChild as HTMLElement;
+    expect(component.isTooltipVisible()).toBe(false);
+
+    container.dispatchEvent(new PointerEvent('pointerenter'));
+    fixture.detectChanges();
+    expect(component.isTooltipVisible()).toBe(true);
+
+    container.dispatchEvent(new PointerEvent('pointerleave'));
+    fixture.detectChanges();
+    expect(component.isTooltipVisible()).toBe(false);
+
+    component.focusedThumb.set('start');
+    fixture.detectChanges();
+    expect(component.isTooltipVisible()).toBe(true);
+
+    component.focusedThumb.set(null);
+    component.isDragging.set(true);
+    fixture.detectChanges();
+    expect(component.isTooltipVisible()).toBe(true);
+
+    component.isDragging.set(false);
+    fixture.componentRef.setInput('valueLabelDisplay', 'always');
+    fixture.detectChanges();
+    expect(component.isTooltipVisible()).toBe(true);
+  });
+
+  it('tracks pointer continuously while dragging marked sliders and snaps visual position on release', () => {
+    fixture.componentRef.setInput('range', false);
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 100);
+    fixture.componentRef.setInput('step', 10);
+    fixture.componentRef.setInput('marks', true);
+    fixture.componentRef.setInput('value', 20);
+    fixture.detectChanges();
+
+    const trackEl = component.trackBar!.nativeElement;
+    vi.spyOn(trackEl, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      width: 200,
+      top: 0,
+      bottom: 6,
+      right: 200,
+      height: 6,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    const container = fixture.nativeElement.firstElementChild as HTMLElement;
+    container.dispatchEvent(new PointerEvent('pointerdown', { clientX: 68, button: 0, pointerId: 2 }));
+    fixture.detectChanges();
+
+    expect(component.value()).toBe(30);
+    expect(component.percentage()).toBeCloseTo(34, 4);
+
+    window.dispatchEvent(new PointerEvent('pointerup', { pointerId: 2 }));
+    fixture.detectChanges();
+
+    expect(component.isDragging()).toBe(false);
+    expect(component.percentage()).toBe(30);
+  });
+
+  it('keeps visual thumb locked to snapped step when marks are disabled or dragMode is step', () => {
+    fixture.componentRef.setInput('range', false);
+    fixture.componentRef.setInput('min', 0);
+    fixture.componentRef.setInput('max', 100);
+    fixture.componentRef.setInput('step', 5);
+    fixture.componentRef.setInput('marks', false);
+    fixture.componentRef.setInput('value', 30);
+    fixture.detectChanges();
+
+    const trackEl = component.trackBar!.nativeElement;
+    vi.spyOn(trackEl, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      width: 200,
+      top: 0,
+      bottom: 6,
+      right: 200,
+      height: 6,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    const container = fixture.nativeElement.firstElementChild as HTMLElement;
+    container.dispatchEvent(new PointerEvent('pointerdown', { clientX: 64, button: 0, pointerId: 3 }));
+    fixture.detectChanges();
+
+    expect(component.value()).toBe(30);
+    expect(component.percentage()).toBe(30);
+
+    window.dispatchEvent(new PointerEvent('pointerup', { pointerId: 3 }));
+    fixture.detectChanges();
+    expect(component.percentage()).toBe(30);
+
+    fixture.componentRef.setInput('marks', true);
+    fixture.componentRef.setInput('dragMode', 'step');
+    fixture.detectChanges();
+
+    container.dispatchEvent(new PointerEvent('pointerdown', { clientX: 74, button: 0, pointerId: 4 }));
+    fixture.detectChanges();
+
+    expect(component.value()).toBe(35);
+    expect(component.percentage()).toBe(35);
+
+    window.dispatchEvent(new PointerEvent('pointerup', { pointerId: 4 }));
+  });
+
+  it('enables showValueLabel by default and hides tooltips only when explicitly set to false', () => {
+    expect(component.showValueLabel).toBe(true);
+
+    component.isDragging.set(true);
+    fixture.detectChanges();
+    expect(component.isTooltipVisible()).toBe(true);
+
+    fixture.componentRef.setInput('showValueLabel', false);
+    fixture.componentRef.setInput('valueLabelDisplay', 'always');
+    fixture.detectChanges();
+
+    expect(component.showValueLabel).toBe(false);
+    expect(component.isTooltipVisible()).toBe(false);
+  });
 });

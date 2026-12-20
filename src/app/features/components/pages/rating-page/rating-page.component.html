@@ -14,11 +14,19 @@
         <app-rating
           [allowHalf]="true"
           [showValue]="true"
+          [showHoverHint]="showHoverHint()"
           [labels]="ratingLabels()"
           [ngModel]="scoreHalf()"
           (ngModelChange)="scoreHalf.set($event)"
         />
       </app-form-field>
+
+      <app-custom-switch
+        type="compact"
+        [label]="'cards.rating.show_hover_hint_label' | translate"
+        [checked]="showHoverHint()"
+        (checkedChange)="showHoverHint.set($event)"
+      />
 
       <div class="space-y-2.5">
         <span class="form-label">{{ 'cards.rating.color_label' | translate }}</span>

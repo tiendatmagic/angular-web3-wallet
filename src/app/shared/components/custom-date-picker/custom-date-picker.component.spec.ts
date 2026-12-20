@@ -128,4 +128,56 @@ describe('CustomDatePickerComponent', () => {
     expect(component.selectedHour()).toBe(0);
     expect(component.selectedMinute()).toBe(0);
   });
+
+  it('should navigate to year 2000 via year and month drill-down views', () => {
+    component.writeValue('2026-07-10');
+    component.toggleOpen();
+    fixture.detectChanges();
+
+    const mockEvent = new MouseEvent('click');
+    component.openYearView(mockEvent);
+    expect(component.viewMode()).toBe('years');
+    expect(component.yearRangeStart()).toBe(2016);
+
+    component.prevHeader(mockEvent);
+    expect(component.yearRangeStart()).toBe(2004);
+
+    component.prevHeader(mockEvent);
+    expect(component.yearRangeStart()).toBe(1992);
+    expect(component.yearOptions()).toContain(2000);
+
+    component.selectYear(2000, mockEvent);
+    expect(component.currentYear()).toBe(2000);
+    expect(component.viewMode()).toBe('months');
+
+    component.selectMonth(4, mockEvent);
+    expect(component.currentMonth()).toBe(4);
+    expect(component.viewMode()).toBe('days');
+  });
+
+  it('should disable out-of-range years/months and handle Escape from sub-views', () => {
+    fixture.componentRef.setInput('minDate', '2026-05-10');
+    fixture.componentRef.setInput('maxDate', '2026-09-20');
+    component.writeValue('2026-07-10');
+    component.toggleOpen();
+    fixture.detectChanges();
+
+    expect(component.isYearDisabled(2025)).toBe(true);
+    expect(component.isYearDisabled(2026)).toBe(false);
+    expect(component.isYearDisabled(2027)).toBe(true);
+    expect(component.isMonthDisabled(3)).toBe(true);
+    expect(component.isMonthDisabled(4)).toBe(false);
+    expect(component.isMonthDisabled(8)).toBe(false);
+    expect(component.isMonthDisabled(9)).toBe(true);
+
+    component.openMonthView(new MouseEvent('click'));
+    expect(component.viewMode()).toBe('months');
+
+    component.onEscape();
+    expect(component.viewMode()).toBe('days');
+    expect(component.isOpen()).toBe(true);
+
+    component.onEscape();
+    expect(component.isOpen()).toBe(false);
+  });
 });

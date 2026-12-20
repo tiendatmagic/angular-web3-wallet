@@ -16,10 +16,12 @@ export class TooltipDirective implements OnDestroy, OnChanges {
   @Input() tooltipDisabled: boolean = false;
 
   private tooltipEl: HTMLElement | null = null;
+  private textNode: Text | null = null;
   private iconRef: ComponentRef<IconComponent> | null = null;
   private removeListeners: (() => void)[] = [];
   private openTimer: ReturnType<typeof setTimeout> | null = null;
   private rafId: number | null = null;
+  private isPointerInside = false;
   private readonly exitTimers = new Set<ReturnType<typeof setTimeout>>();
 
   constructor(
@@ -30,17 +32,9 @@ export class TooltipDirective implements OnDestroy, OnChanges {
 
   @HostListener('mouseenter')
   onMouseEnter(): void {
+    this.isPointerInside = true;
     if (!this.text || this.tooltipDisabled) return;
-    this.clearOpenTimer();
-    const delay = Math.max(0, this.tooltipDelay);
-    if (delay === 0) {
-      this.createTooltip();
-      return;
-    }
-    this.openTimer = setTimeout(() => {
-      this.openTimer = null;
-      this.createTooltip();
-    }, delay);
+    this.scheduleOpen();
   }
 
   @HostListener('focusin')
@@ -53,12 +47,14 @@ export class TooltipDirective implements OnDestroy, OnChanges {
   @HostListener('mouseleave')
   @HostListener('focusout')
   onMouseLeave(): void {
+    this.isPointerInside = false;
     this.clearOpenTimer();
     this.destroyTooltip();
   }
 
   @HostListener('click')
   onClick(): void {
+    this.isPointerInside = false;
     this.clearOpenTimer();
     this.destroyTooltip(true);
   }
@@ -68,8 +64,34 @@ export class TooltipDirective implements OnDestroy, OnChanges {
       if (!this.text || this.tooltipDisabled) {
         this.clearOpenTimer();
         this.destroyTooltip(true);
+        return;
+      }
+
+      if (this.tooltipEl) {
+        if (changes['text'] && this.textNode) {
+          this.textNode.nodeValue = this.text;
+        }
+        this.updatePosition(true);
+        return;
+      }
+
+      if (this.isPointerInside && this.openTimer === null) {
+        this.scheduleOpen();
       }
     }
+  }
+
+  private scheduleOpen(): void {
+    this.clearOpenTimer();
+    const delay = Math.max(0, this.tooltipDelay);
+    if (delay === 0) {
+      this.createTooltip();
+      return;
+    }
+    this.openTimer = setTimeout(() => {
+      this.openTimer = null;
+      this.createTooltip();
+    }, delay);
   }
 
   ngOnDestroy(): void {
@@ -92,6 +114,7 @@ export class TooltipDirective implements OnDestroy, OnChanges {
     this.tooltipEl = this.renderer.createElement('div');
     
     const textNode = this.renderer.createText(this.text);
+    this.textNode = textNode;
     this.renderer.appendChild(this.tooltipEl, textNode);
 
     if (this.tooltipIcon) {
@@ -234,6 +257,7 @@ export class TooltipDirective implements OnDestroy, OnChanges {
     const el = this.tooltipEl;
     const iconRef = this.iconRef;
     this.tooltipEl = null;
+    this.textNode = null;
     this.iconRef = null;
 
     if (!el) {

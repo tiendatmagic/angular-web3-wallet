@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { TooltipDirective } from './tooltip.directive';
@@ -19,17 +19,18 @@ import { TooltipDirective } from './tooltip.directive';
     <button
       id="custom"
       type="button"
-      appTooltip="Quick tooltip"
+      [appTooltip]="dynamicText()"
       tooltipPlacement="right"
       [tooltipDelay]="60"
-      [tooltipDisabled]="disabled"
+      [tooltipDisabled]="disabled()"
     >
       Quick
     </button>
   `,
 })
 class TooltipHostComponent {
-  disabled = false;
+  disabled = signal(false);
+  dynamicText = signal('Quick tooltip');
 }
 
 describe('TooltipDirective', () => {
@@ -104,10 +105,30 @@ describe('TooltipDirective', () => {
     customBtn.dispatchEvent(new MouseEvent('click'));
     expect(document.querySelector('[data-placement]')).toBeNull();
 
-    fixture.componentInstance.disabled = true;
+    fixture.componentInstance.disabled.set(true);
     fixture.detectChanges();
     customBtn.dispatchEvent(new MouseEvent('mouseenter'));
     vi.advanceTimersByTime(250);
     expect(document.querySelector('[data-placement]')).toBeNull();
+  });
+
+  it('opens when text arrives after mouseenter and updates text live while open', () => {
+    const customBtn = fixture.nativeElement.querySelector('#custom') as HTMLButtonElement;
+    fixture.componentInstance.dynamicText.set('');
+    fixture.detectChanges();
+
+    customBtn.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(60);
+    expect(document.querySelector('[data-placement]')).toBeNull();
+
+    fixture.componentInstance.dynamicText.set('3.5 → 4');
+    fixture.detectChanges();
+    vi.advanceTimersByTime(60);
+    const tip = document.querySelector('[data-placement]') as HTMLElement | null;
+    expect(tip?.textContent).toContain('3.5 → 4');
+
+    fixture.componentInstance.dynamicText.set('3.5 → 4.5');
+    fixture.detectChanges();
+    expect(tip?.textContent).toContain('3.5 → 4.5');
   });
 });

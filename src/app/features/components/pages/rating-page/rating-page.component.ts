@@ -5,6 +5,7 @@ import { ComponentDocShellComponent } from '@features/components/shared/componen
 import { RatingComponent } from '@shared/components/rating/rating.component';
 import { FormFieldComponent } from '@shared/components/form-field/form-field.component';
 import { CardComponent } from '@shared/components/card/card.component';
+import { CustomSwitchComponent } from '@shared/components/custom-switch/custom-switch.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { TranslationService } from '@core/services/translation.service';
 
@@ -19,6 +20,7 @@ import { TranslationService } from '@core/services/translation.service';
     RatingComponent,
     FormFieldComponent,
     CardComponent,
+    CustomSwitchComponent,
     TranslatePipe,
   ],
   templateUrl: './rating-page.component.html',
@@ -30,6 +32,7 @@ export class RatingPageComponent {
   public readonly scorePrimary = signal<number>(4);
   public readonly scoreDanger = signal<number>(3);
   public readonly scoreSize = signal<number>(4);
+  public readonly showHoverHint = signal<boolean>(false);
 
   public readonly ratingLabels = computed<readonly string[]>(() => {
     this.translationService.currentLang();
