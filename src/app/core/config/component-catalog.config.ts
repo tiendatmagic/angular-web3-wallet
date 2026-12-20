@@ -144,7 +144,7 @@ const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     descKey: 'catalog.items.badge',
     category: 'data',
     icon: 'sparkles',
-    keywords: ['badge', 'tag', 'chip', 'status', 'nhan']
+    keywords: ['badge', 'tag', 'chip', 'status', 'nhan', 'tooltip']
   },
   {
     slug: 'avatar',
@@ -316,6 +316,150 @@ const RAW_COMPONENT_CATALOG: readonly ComponentCatalogItem[] = [
     category: 'utility',
     icon: 'globe',
     keywords: ['language', 'i18n', 'vi', 'en', 'ngon ngu']
+  },
+  {
+    slug: 'popover',
+    route: '/components/popover',
+    title: 'Popover & Popconfirm',
+    descKey: 'catalog.items.popover',
+    category: 'feedback',
+    icon: 'message-square',
+    keywords: ['popover', 'popconfirm', 'confirm', 'tooltip', 'overlay', 'floating', 'xac nhan']
+  },
+  {
+    slug: 'timeline',
+    route: '/components/timeline',
+    title: 'Timeline',
+    descKey: 'catalog.items.timeline',
+    category: 'data',
+    icon: 'route',
+    keywords: ['timeline', 'activity', 'history', 'feed', 'log', 'transaction', 'dong thoi gian']
+  },
+  {
+    slug: 'command-palette',
+    route: '/components/command-palette',
+    title: 'Command Palette',
+    descKey: 'catalog.items.command_palette',
+    category: 'navigation',
+    icon: 'keyboard',
+    keywords: ['command', 'palette', 'spotlight', 'ctrl+k', 'cmd+k', 'search', 'shortcut', 'lenh nhanh']
+  },
+  {
+    slug: 'chip-input',
+    route: '/components/chip-input',
+    title: 'Chip / Tag Input',
+    descKey: 'catalog.items.chip_input',
+    category: 'form',
+    icon: 'tag',
+    keywords: ['chip', 'tag', 'input', 'token', 'email', 'multi', 'paste', 'nhap tag']
+  },
+  {
+    slug: 'autocomplete',
+    route: '/components/autocomplete',
+    title: 'Autocomplete',
+    descKey: 'catalog.items.autocomplete',
+    category: 'form',
+    icon: 'search',
+    keywords: ['autocomplete', 'combobox', 'suggest', 'async', 'debounce', 'typeahead', 'goi y']
+  },
+  {
+    slug: 'qr-code',
+    route: '/components/qr-code',
+    title: 'QR Code',
+    descKey: 'catalog.items.qr_code',
+    category: 'web3',
+    icon: 'qr-code',
+    keywords: ['qr', 'qrcode', 'wallet', 'receive', 'scan', 'svg', 'web3', 'ma qr']
+  },
+  {
+    slug: 'color-picker',
+    route: '/components/color-picker',
+    title: 'Color Picker',
+    descKey: 'catalog.items.color_picker',
+    category: 'web3',
+    icon: 'sparkles',
+    keywords: ['color', 'picker', 'theme', 'hex', 'hsv', 'primary', 'mau sac', 'dynamic']
+  },
+  {
+    slug: 'toast',
+    route: '/components/toast',
+    title: 'Toast',
+    descKey: 'catalog.items.toast',
+    category: 'feedback',
+    icon: 'info',
+    keywords: ['toast', 'notification', 'snackbar', 'success', 'error', 'warning', 'thong bao']
+  },
+  {
+    slug: 'skeleton-loader',
+    route: '/components/skeleton-loader',
+    title: 'Skeleton Loader',
+    descKey: 'catalog.items.skeleton_loader',
+    category: 'feedback',
+    icon: 'layers',
+    keywords: ['skeleton', 'loader', 'shimmer', 'loading', 'placeholder', 'khung cho']
+  },
+  {
+    slug: 'tooltip',
+    route: '/components/tooltip',
+    title: 'Tooltip',
+    descKey: 'catalog.items.tooltip',
+    category: 'feedback',
+    icon: 'message-square',
+    keywords: ['tooltip', 'hint', 'hover', 'directive', 'placement', 'chu thich']
+  },
+  {
+    slug: 'pagination',
+    route: '/components/pagination',
+    title: 'Pagination',
+    descKey: 'catalog.items.pagination',
+    category: 'navigation',
+    icon: 'chevron-right',
+    keywords: ['pagination', 'page', 'pager', 'paging', 'phan trang']
+  },
+  {
+    slug: 'time-picker-field',
+    route: '/components/time-picker-field',
+    title: 'Time Picker',
+    descKey: 'catalog.items.time_picker_field',
+    category: 'form',
+    icon: 'clock',
+    keywords: ['time', 'picker', 'hour', 'minute', 'gio', 'phut', 'thoi gian']
+  },
+  {
+    slug: 'card',
+    route: '/components/card',
+    title: 'Card',
+    descKey: 'catalog.items.card',
+    category: 'data',
+    icon: 'grid',
+    keywords: ['card', 'panel', 'surface', 'interactive', 'glass', 'the']
+  },
+  {
+    slug: 'kbd',
+    route: '/components/kbd',
+    title: 'Kbd Shortcut',
+    descKey: 'catalog.items.kbd',
+    category: 'utility',
+    icon: 'keyboard',
+    keywords: ['kbd', 'keyboard', 'shortcut', 'hotkey', 'keycap', 'phim tat']
+  },
+  {
+    slug: 'icon',
+    route: '/components/icon',
+    title: 'Icon Gallery',
+    descKey: 'catalog.items.icon',
+    category: 'utility',
+    icon: 'sparkles',
+    keywords: ['icon', 'svg', 'gallery', 'symbol', 'search', 'bieu tuong']
+  },
+  {
+    slug: 'tx-success-modal',
+    route: '/components/tx-success-modal',
+    title: 'Tx Success Modal',
+    descKey: 'catalog.items.tx_success_modal',
+    category: 'web3',
+    icon: 'check-circle',
+    keywords: ['tx', 'transaction', 'success', 'modal', 'hash', 'explorer', 'web3', 'giao dich']
   }
 ];
 

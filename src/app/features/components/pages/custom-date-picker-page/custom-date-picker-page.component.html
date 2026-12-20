@@ -55,10 +55,24 @@
               (ngModelChange)="demoDatePickerValue.set($event)"
             />
           </div>
+
+          <div class="form-field">
+            <label>{{ 'cards.date_picker.detail_date' | translate }}</label>
+            <app-custom-date-picker
+              [placeholder]="'cards.date_picker.detail_date' | translate"
+              [enableTime]="true"
+              [minDate]="limitDatePicker() ? demoDatePickerMinDate() : ''"
+              [showPresets]="demoDatePickerShowPresets()"
+              [ngModel]="demoDateTimePickerValue()"
+              (ngModelChange)="demoDateTimePickerValue.set($event)"
+            />
+          </div>
+
           <div
-            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2"
+            class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2 space-y-1"
           >
-            selected={{ demoDatePickerValue() || ('showcase.not_selected' | translate) }}
+            <div>date = "{{ demoDatePickerValue() || ('showcase.not_selected' | translate) }}"</div>
+            <div>dateTime = "{{ demoDateTimePickerValue() || ('showcase.not_selected' | translate) }}"</div>
           </div>
         </div>
       </div>

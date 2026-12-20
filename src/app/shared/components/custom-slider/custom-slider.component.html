@@ -1,32 +1,116 @@
-<div class="relative w-full px-2.5 py-4 flex items-center select-none" [class.opacity-50]="disabled">
-    <div class="relative w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-visible">
-        <div class="absolute h-full left-0 top-0 rounded-full transition-[width] duration-75"
-         [style.width.%]="percentage()"
-         [class]="filledTrackClass">
-    </div>
-    
-        @if (marks && markPositions().length > 0) {
+<div
+  #trackContainer
+  class="relative w-full px-2.5 flex items-center select-none"
+  [class.py-4]="!showValueLabel"
+  [class.pt-7]="showValueLabel"
+  [class.pb-4]="showValueLabel"
+  [class.opacity-50]="disabled"
+  (pointerdown)="onTrackPointerDown($event)"
+>
+  <div class="relative w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-visible">
+    <div
+      class="absolute h-full top-0 rounded-full transition-[left,width] duration-75"
+      [style.left.%]="filledLeftPercentage()"
+      [style.width.%]="filledWidthPercentage()"
+      [class]="filledTrackClass"
+    ></div>
+
+    @if (marks && markPositions().length > 0) {
       @for (pos of markPositions(); track pos) {
-        <span class="absolute w-1 h-1 rounded-full top-1/2 -translate-y-1/2 -translate-x-1/2 transition-[background-color] duration-150"
-              [style.left.%]="pos"
-              [class]="pos <= percentage() ? activeMarkClass : inactiveMarkClass">
-        </span>
+        <span
+          class="absolute w-1 h-1 rounded-full top-1/2 -translate-y-1/2 -translate-x-1/2 transition-[background-color] duration-150"
+          [style.left.%]="pos"
+          [class]="isMarkActive(pos) ? activeMarkClass : inactiveMarkClass"
+        ></span>
       }
     }
-  </div>
 
-    <input type="range"
-         [min]="min"
-         [max]="max"
-         [step]="step"
-         [disabled]="disabled"
-         [value]="value()"
-         (input)="onInput($event)"
-         (change)="onChangeEvent($event)"
-         class="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed z-10" />
+    @if (range) {
+      <input
+        type="range"
+        aria-label="Range start"
+        [min]="min"
+        [max]="max"
+        [step]="step"
+        [disabled]="disabled"
+        [value]="rangeStart()"
+        (input)="onRangeStartInput($event)"
+        (change)="onChangeEvent($event)"
+        (focus)="activeThumb.set('start')"
+        class="absolute -inset-y-3 inset-x-0 w-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+        [class.z-20]="activeThumb() === 'start'"
+        [class.z-10]="activeThumb() !== 'start'"
+      />
+      <input
+        type="range"
+        aria-label="Range end"
+        [min]="min"
+        [max]="max"
+        [step]="step"
+        [disabled]="disabled"
+        [value]="rangeEnd()"
+        (input)="onRangeEndInput($event)"
+        (change)="onChangeEvent($event)"
+        (focus)="activeThumb.set('end')"
+        class="absolute -inset-y-3 inset-x-0 w-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+        [class.z-20]="activeThumb() === 'end'"
+        [class.z-10]="activeThumb() !== 'end'"
+      />
 
-    <span class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none transition-[left,transform,scale,box-shadow,background-color] duration-75 -translate-x-1/2 top-1/2 -translate-y-1/2"
+      <span
+        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none transition-[left,transform,scale,box-shadow,background-color] duration-75 -translate-x-1/2 top-1/2 -translate-y-1/2"
+        [style.left.%]="startPercentage()"
+        [class]="thumbClass"
+      >
+        @if (showValueLabel) {
+          <span
+            class="absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs"
+          >
+            {{ rangeStart() }}
+          </span>
+        }
+      </span>
+
+      <span
+        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none transition-[left,transform,scale,box-shadow,background-color] duration-75 -translate-x-1/2 top-1/2 -translate-y-1/2"
+        [style.left.%]="endPercentage()"
+        [class]="thumbClass"
+        [class.scale-110]="activeThumb() === 'end'"
+      >
+        @if (showValueLabel) {
+          <span
+            class="absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs"
+          >
+            {{ rangeEnd() }}
+          </span>
+        }
+      </span>
+    } @else {
+      <input
+        type="range"
+        [min]="min"
+        [max]="max"
+        [step]="step"
+        [disabled]="disabled"
+        [value]="value()"
+        (input)="onInput($event)"
+        (change)="onChangeEvent($event)"
+        class="absolute -inset-y-3 inset-x-0 w-full opacity-0 cursor-pointer disabled:cursor-not-allowed z-10"
+      />
+
+      <span
+        class="absolute w-5 h-5 rounded-full shadow-md border-2 border-white dark:border-slate-900 pointer-events-none transition-[left,transform,scale,box-shadow,background-color] duration-75 -translate-x-1/2 top-1/2 -translate-y-1/2"
         [style.left.%]="percentage()"
-        [class]="thumbClass">
-  </span>
+        [class]="thumbClass"
+      >
+        @if (showValueLabel) {
+          <span
+            class="absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs"
+          >
+            {{ value() }}
+          </span>
+        }
+      </span>
+    }
+  </div>
 </div>

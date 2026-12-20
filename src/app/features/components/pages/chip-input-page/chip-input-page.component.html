@@ -1,0 +1,119 @@
+<app-component-doc-shell slug="chip-input">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div app-card class="space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          {{ 'cards.chip_input.basic_title' | translate }}
+        </h3>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+          {{ 'cards.chip_input.basic_desc' | translate }}
+        </p>
+      </div>
+
+      <app-form-field
+        [label]="'cards.chip_input.basic_label' | translate"
+        [hint]="'cards.chip_input.basic_hint' | translate"
+      >
+        <app-chip-input
+          variant="primary"
+          [placeholder]="'cards.chip_input.basic_placeholder' | translate"
+          [ngModel]="tags()"
+          (ngModelChange)="tags.set($event)"
+        />
+      </app-form-field>
+
+      <div class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2 break-all">
+        tags = {{ tags() | json }}
+      </div>
+    </div>
+
+    <div app-card class="space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          {{ 'cards.chip_input.email_title' | translate }}
+        </h3>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+          {{ 'cards.chip_input.email_desc' | translate }}
+        </p>
+      </div>
+
+      <app-form-field
+        [label]="'cards.chip_input.email_label' | translate"
+        [hint]="'cards.chip_input.email_hint' | translate"
+        [error]="emailError()"
+      >
+        <app-chip-input
+          variant="secondary"
+          [placeholder]="'cards.chip_input.email_placeholder' | translate"
+          [validateFn]="isValidEmail"
+          [ngModel]="emails()"
+          (ngModelChange)="emails.set($event)"
+          (tagAdd)="onEmailAdded()"
+          (tagRejected)="onEmailRejected($event)"
+        />
+      </app-form-field>
+
+      <div class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2 break-all">
+        emails = {{ emails() | json }}
+      </div>
+    </div>
+
+    <div app-card class="space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          {{ 'cards.chip_input.autocomplete_title' | translate }}
+        </h3>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+          {{ 'cards.chip_input.autocomplete_desc' | translate }}
+        </p>
+      </div>
+
+      <app-form-field
+        [label]="'cards.chip_input.autocomplete_label' | translate"
+        [hint]="'cards.chip_input.autocomplete_hint' | translate"
+      >
+        <app-chip-input
+          variant="primary"
+          [suggestions]="tokenSuggestions"
+          [allowCustom]="false"
+          [placeholder]="'cards.chip_input.autocomplete_placeholder' | translate"
+          [ngModel]="watchlist()"
+          (ngModelChange)="watchlist.set($event)"
+        />
+      </app-form-field>
+
+      <div class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2 break-all">
+        watchlist = {{ watchlist() | json }}
+      </div>
+    </div>
+
+    <div app-card class="space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          {{ 'cards.chip_input.limit_title' | translate }}
+        </h3>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+          {{ 'cards.chip_input.limit_desc' | translate }}
+        </p>
+      </div>
+
+      <app-form-field
+        [label]="'cards.chip_input.limit_label' | translate"
+        [hint]="'cards.chip_input.limit_hint' | translate"
+      >
+        <app-chip-input
+          variant="neutral"
+          [maxTags]="3"
+          [placeholder]="'cards.chip_input.limit_placeholder' | translate"
+          [ngModel]="networks()"
+          (ngModelChange)="networks.set($event)"
+          (tagRejected)="onLimitRejected($event)"
+        />
+      </app-form-field>
+
+      <div class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2">
+        networks ({{ networks().length }}/3) = {{ networks() | json }}
+      </div>
+    </div>
+  </div>
+</app-component-doc-shell>

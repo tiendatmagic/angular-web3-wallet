@@ -137,48 +137,25 @@
           class="pt-3.5 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between gap-2 select-none"
         >
           <div
-            class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-bold select-none"
+            class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-bold select-none min-w-0"
           >
-            <app-icon name="clock" class="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
-            <span class="select-none">{{ 'date.hour' | translate }}:</span>
-            <div
-              class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 rounded-lg px-2 py-1 select-none"
-            >
-              <select
-                [ngModel]="selectedHour()"
-                (ngModelChange)="onHourChange($event)"
-                class="bg-transparent text-xs font-black text-slate-800 dark:text-slate-200 outline-none cursor-pointer select-none"
-              >
-                @for (h of hours; track h) {
-                  <option
-                    [value]="h"
-                    class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200"
-                  >
-                    {{ pad2(h) }}
-                  </option>
-                }
-              </select>
-              <span class="font-black text-slate-400 dark:text-slate-500 select-none">:</span>
-              <select
-                [ngModel]="selectedMinute()"
-                (ngModelChange)="onMinuteChange($event)"
-                class="bg-transparent text-xs font-black text-slate-800 dark:text-slate-200 outline-none cursor-pointer select-none"
-              >
-                @for (m of minutes; track m) {
-                  <option
-                    [value]="m"
-                    class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200"
-                  >
-                    {{ pad2(m) }}
-                  </option>
-                }
-              </select>
-            </div>
+            <span class="flex items-center gap-1 whitespace-nowrap shrink-0 select-none">
+              <app-icon name="clock" class="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />
+              <span class="select-none">{{ 'date.hour' | translate }}:</span>
+            </span>
+            <app-time-picker-field
+              class="w-[120px] shrink-0"
+              [compact]="true"
+              [hour]="selectedHour()"
+              [minute]="selectedMinute()"
+              (hourChange)="onHourChange($event)"
+              (minuteChange)="onMinuteChange($event)"
+            />
           </div>
           <button
             type="button"
             (click)="confirmSelection($event)"
-            class="btn-primary btn-sm min-w-[76px] select-none"
+            class="btn-primary btn-sm min-w-[76px] shrink-0 select-none"
           >
             {{ 'action.done' | translate }}
           </button>

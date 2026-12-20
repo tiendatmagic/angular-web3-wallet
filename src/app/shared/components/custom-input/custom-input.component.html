@@ -70,7 +70,7 @@
         [attr.aria-label]="passwordToggleLabel"
         [attr.aria-pressed]="showPassword()"
         (click)="togglePasswordVisibility()"
-        class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-[opacity,transform,background-color] duration-150 active:scale-90"
+        class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-[opacity,transform,scale,background-color] duration-150 active:scale-90"
       >
         <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" class="w-4 h-4 shrink-0" />
       </button>

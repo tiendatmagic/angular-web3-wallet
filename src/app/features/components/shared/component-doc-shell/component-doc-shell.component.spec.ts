@@ -68,6 +68,18 @@ describe('ComponentDocShellComponent', () => {
     expect(component.sourceError()).toBe(true);
     expect(fixture.nativeElement.querySelector('app-alert')).toBeTruthy();
   });
+
+  it('should link the category breadcrumb to its dedicated /home/:category route', () => {
+    const items = component.breadcrumbs();
+    expect(items[0].url).toBe('/home');
+    expect(items[1].url).toBe('/home/form');
+    expect(items[2].url).toBeUndefined();
+
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('app-breadcrumb a')
+    ) as HTMLAnchorElement[];
+    expect(links.some(a => a.getAttribute('href') === '/home/form')).toBe(true);
+  });
 });
 
 describe('ComponentDocShellComponent (disabled)', () => {

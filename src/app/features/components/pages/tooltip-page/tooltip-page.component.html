@@ -1,0 +1,131 @@
+<app-component-doc-shell slug="tooltip">
+  <div class="space-y-6">
+    <div app-card>
+      <div class="space-y-1 mb-5">
+        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+          <app-icon name="message-square" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.tooltip_demo.placements_title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500">
+          {{ 'cards.tooltip_demo.placements_desc' | translate }}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          app-button
+          variant="secondary"
+          [appTooltip]="'showcase.tooltip_top' | translate"
+          tooltipPlacement="top"
+        >
+          <app-icon name="chevron-up" class="w-4 h-4" strokeWidth="2.5" />
+          Top
+        </button>
+
+        <button
+          app-button
+          variant="secondary"
+          [appTooltip]="'showcase.tooltip_bottom' | translate"
+          tooltipPlacement="bottom"
+        >
+          <app-icon name="chevron-down" class="w-4 h-4" strokeWidth="2.5" />
+          Bottom
+        </button>
+
+        <button
+          app-button
+          variant="secondary"
+          [appTooltip]="'showcase.tooltip_left' | translate"
+          tooltipPlacement="left"
+        >
+          <app-icon name="chevron-left" class="w-4 h-4" strokeWidth="2.5" />
+          Left
+        </button>
+
+        <button
+          app-button
+          variant="secondary"
+          [appTooltip]="'showcase.tooltip_right' | translate"
+          tooltipPlacement="right"
+        >
+          <app-icon name="chevron-right" class="w-4 h-4" strokeWidth="2.5" />
+          Right
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div app-card>
+        <div class="space-y-1 mb-5">
+          <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+            <app-icon name="sparkles" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+            {{ 'cards.tooltip_demo.with_icon_title' | translate }}
+          </h4>
+          <p class="text-xs text-slate-400 dark:text-slate-500">
+            {{ 'cards.tooltip_demo.with_icon_desc' | translate }}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            app-button
+            variant="outline"
+            size="sm"
+            [appTooltip]="'cards.tooltip_demo.copy_hint' | translate"
+            tooltipIcon="copy"
+            tooltipPlacement="top"
+          >
+            <app-icon name="copy" class="w-3.5 h-3.5" strokeWidth="2.5" />
+            0x7a52...2222
+          </button>
+
+          <app-badge
+            variant="success"
+            size="md"
+            class="cursor-help"
+            tabindex="0"
+            [appTooltip]="'cards.tooltip_demo.info_hint' | translate"
+            tooltipIcon="info"
+            tooltipPlacement="top"
+          >
+            Live RPC
+          </app-badge>
+
+          <button
+            app-button
+            variant="danger-light"
+            size="sm"
+            [appTooltip]="'cards.tooltip_demo.warning_hint' | translate"
+            tooltipIcon="warning"
+            tooltipPlacement="bottom"
+          >
+            <app-icon name="trash" class="w-3.5 h-3.5" strokeWidth="2.5" />
+            Revoke
+          </button>
+        </div>
+      </div>
+
+      <div app-card>
+        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+          <app-icon name="keyboard" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.tooltip_demo.interactive_title' | translate }}
+        </h4>
+
+        <app-form-field [label]="'cards.tooltip_demo.focus_input_label' | translate">
+          <div
+            [appTooltip]="'cards.tooltip_demo.focus_input_hint' | translate"
+            tooltipIcon="shield-check"
+            tooltipPlacement="top"
+          >
+            <app-custom-input
+              prefixIcon="wallet"
+              [placeholder]="'cards.tooltip_demo.focus_input_placeholder' | translate"
+              [ngModel]="addressInput()"
+              (ngModelChange)="addressInput.set($event)"
+            />
+          </div>
+        </app-form-field>
+      </div>
+    </div>
+  </div>
+</app-component-doc-shell>

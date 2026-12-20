@@ -1,6 +1,7 @@
 import { Component, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {
   COMPONENT_CATALOG,
@@ -16,6 +17,10 @@ import { ButtonComponent } from '@shared/components/button/button.component';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { ComponentPreviewComponent } from './components/component-preview/component-preview.component';
+
+const VALID_CATEGORIES = new Set<string>(
+  COMPONENT_CATEGORIES.filter(cat => cat.id !== 'all').map(cat => cat.id)
+);
 
 @Component({
   selector: 'app-home',
@@ -37,10 +42,30 @@ import { ComponentPreviewComponent } from './components/component-preview/compon
 })
 export class HomeComponent {
   private readonly translationService = inject(TranslationService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   public readonly searchQuery = signal<string>('');
   public readonly activeCategory = signal<'all' | ComponentCategory>('all');
   public readonly totalCount = COMPONENT_CATALOG.length;
+
+  constructor() {
+    this.route.paramMap
+      .pipe(takeUntilDestroyed())
+      .subscribe(params => {
+        const category = params.get('category');
+        if (!category) {
+          this.activeCategory.set('all');
+          return;
+        }
+        if (VALID_CATEGORIES.has(category)) {
+          this.activeCategory.set(category as ComponentCategory);
+          return;
+        }
+        this.activeCategory.set('all');
+        void this.router.navigate(['/home'], { replaceUrl: true });
+      });
+  }
 
   public readonly categoryOptions = computed<TabOption[]>(() => {
     this.translationService.currentLang();
@@ -73,6 +98,20 @@ export class HomeComponent {
     });
   });
 
+  public onCategoryChange(category: string): void {
+    const nextCategory = VALID_CATEGORIES.has(category)
+      ? (category as ComponentCategory)
+      : 'all';
+    if (nextCategory === this.activeCategory()) return;
+
+    this.activeCategory.set(nextCategory);
+    if (nextCategory === 'all') {
+      void this.router.navigate(['/home']);
+    } else {
+      void this.router.navigate(['/home', nextCategory]);
+    }
+  }
+
   public getCategoryLabel(category: ComponentCategory): string {
     return this.translationService.t(`catalog.categories.${category}`);
   }
@@ -80,5 +119,6 @@ export class HomeComponent {
   public resetFilters(): void {
     this.searchQuery.set('');
     this.activeCategory.set('all');
+    void this.router.navigate(['/home']);
   }
 }

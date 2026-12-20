@@ -18,6 +18,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule, NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
+import { TimePickerFieldComponent } from '../time-picker-field/time-picker-field.component';
 import { TranslationService } from '@core/services/translation.service';
 import { DropdownService } from '@core/services/dropdown.service';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
@@ -32,7 +33,7 @@ import { getContainingBlockOffset } from '@core/utils/dom.utils';
     '(document:click)': 'onClickOutside($event)',
     '(document:keydown.escape)': 'onEscape()'
   },
-  imports: [CommonModule, FormsModule, IconComponent, TranslatePipe],
+  imports: [CommonModule, FormsModule, IconComponent, TimePickerFieldComponent, TranslatePipe],
   templateUrl: './custom-date-picker.component.html',
   providers: [
     {
@@ -71,6 +72,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
   @Output() valueChange = new EventEmitter<string>();
 
   @ViewChild('triggerDiv', { static: false }) triggerDiv!: ElementRef<HTMLDivElement>;
+  @ViewChild(TimePickerFieldComponent) private timePicker?: TimePickerFieldComponent;
 
   public readonly value = signal<string>('');
   public readonly isOpen = signal<boolean>(false);
@@ -79,6 +81,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
   private readonly syncOpenState = effect(() => {
     const activeId = this.dropdownService.activeDropdownId();
     if (activeId !== this.instanceId && this.isOpen()) {
+      this.timePicker?.close();
       this.isOpen.set(false);
       this.detachListeners();
       this.cdr.markForCheck();
@@ -194,8 +197,12 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
 
   public onClickOutside(event: MouseEvent): void {
     if (this.isOpen() && !this.elementRef.nativeElement.contains(event.target)) {
+      const targetNode = event.target as Node;
       const popover = document.querySelector('.date-picker-popover');
-      if (popover && popover.contains(event.target as Node)) return;
+      if (popover && popover.contains(targetNode)) return;
+      const timePopover = document.querySelector('.time-picker-popover');
+      if (timePopover && timePopover.contains(targetNode)) return;
+      this.timePicker?.close();
       this.isOpen.set(false);
       this.dropdownService.close(this.instanceId);
       this.detachListeners();
@@ -204,12 +211,15 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
   }
 
   public onEscape(): void {
-    if (this.isOpen()) {
-      this.isOpen.set(false);
-      this.dropdownService.close(this.instanceId);
-      this.detachListeners();
-      this.cdr.markForCheck();
+    if (!this.isOpen()) return;
+    if (this.timePicker?.isOpen()) {
+      this.timePicker.close();
+      return;
     }
+    this.isOpen.set(false);
+    this.dropdownService.close(this.instanceId);
+    this.detachListeners();
+    this.cdr.markForCheck();
   }
 
   public toggleOpen(): void {
@@ -225,12 +235,16 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
         if (dateVal) {
           this.selectedHour.set(dateVal.getHours());
           this.selectedMinute.set(dateVal.getMinutes());
+        } else {
+          this.selectedHour.set(0);
+          this.selectedMinute.set(0);
         }
       }
       this.dropdownService.open(this.instanceId);
       this.attachListeners();
       this.updatePopoverPosition();
     } else {
+      this.timePicker?.close();
       this.dropdownService.close(this.instanceId);
       this.detachListeners();
     }
@@ -240,7 +254,10 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
   public clear(event: Event): void {
     event.stopPropagation();
     if (this.disabled) return;
+    this.timePicker?.close();
     this.value.set('');
+    this.selectedHour.set(0);
+    this.selectedMinute.set(0);
     this.valueChange.emit('');
     this.onChange('');
     this.onTouched();
@@ -331,6 +348,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
     } else {
       this.currentMonth.set(current - 1);
     }
+    this.timePicker?.close();
     this.cdr.markForCheck();
   }
 
@@ -343,6 +361,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
     } else {
       this.currentMonth.set(current + 1);
     }
+    this.timePicker?.close();
     this.cdr.markForCheck();
   }
 
@@ -377,7 +396,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
   public onHourChange(hVal: any): void {
     const h = parseInt(hVal, 10);
     if (!isNaN(h)) {
-      this.selectedHour.set(h);
+      this.selectedHour.set(Math.max(0, Math.min(23, h)));
       this.updateDateTimeValue();
       this.cdr.markForCheck();
     }
@@ -386,7 +405,7 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
   public onMinuteChange(mVal: any): void {
     const m = parseInt(mVal, 10);
     if (!isNaN(m)) {
-      this.selectedMinute.set(m);
+      this.selectedMinute.set(Math.max(0, Math.min(59, m)));
       this.updateDateTimeValue();
       this.cdr.markForCheck();
     }
@@ -394,6 +413,8 @@ export class CustomDatePickerComponent implements ControlValueAccessor, OnDestro
 
   public confirmSelection(event: Event): void {
     event.stopPropagation();
+    this.timePicker?.commitPendingDraft();
+    this.timePicker?.close();
     this.isOpen.set(false);
     this.dropdownService.close(this.instanceId);
     this.detachListeners();

@@ -125,5 +125,69 @@ export const COMPONENTS_ROUTES: Routes = [
   {
     path: 'copy-to-clipboard',
     loadComponent: () => import('./pages/copy-to-clipboard-page/copy-to-clipboard-page.component').then(m => m.CopyToClipboardPageComponent)
+  },
+  {
+    path: 'popover',
+    loadComponent: () => import('./pages/popover-page/popover-page.component').then(m => m.PopoverPageComponent)
+  },
+  {
+    path: 'timeline',
+    loadComponent: () => import('./pages/timeline-page/timeline-page.component').then(m => m.TimelinePageComponent)
+  },
+  {
+    path: 'command-palette',
+    loadComponent: () => import('./pages/command-palette-page/command-palette-page.component').then(m => m.CommandPalettePageComponent)
+  },
+  {
+    path: 'chip-input',
+    loadComponent: () => import('./pages/chip-input-page/chip-input-page.component').then(m => m.ChipInputPageComponent)
+  },
+  {
+    path: 'autocomplete',
+    loadComponent: () => import('./pages/autocomplete-page/autocomplete-page.component').then(m => m.AutocompletePageComponent)
+  },
+  {
+    path: 'qr-code',
+    loadComponent: () => import('./pages/qr-code-page/qr-code-page.component').then(m => m.QrCodePageComponent)
+  },
+  {
+    path: 'color-picker',
+    loadComponent: () => import('./pages/color-picker-page/color-picker-page.component').then(m => m.ColorPickerPageComponent)
+  },
+  {
+    path: 'toast',
+    loadComponent: () => import('./pages/toast-page/toast-page.component').then(m => m.ToastPageComponent)
+  },
+  {
+    path: 'skeleton-loader',
+    loadComponent: () => import('./pages/skeleton-loader-page/skeleton-loader-page.component').then(m => m.SkeletonLoaderPageComponent)
+  },
+  {
+    path: 'tooltip',
+    loadComponent: () => import('./pages/tooltip-page/tooltip-page.component').then(m => m.TooltipPageComponent)
+  },
+  {
+    path: 'pagination',
+    loadComponent: () => import('./pages/pagination-page/pagination-page.component').then(m => m.PaginationPageComponent)
+  },
+  {
+    path: 'time-picker-field',
+    loadComponent: () => import('./pages/time-picker-field-page/time-picker-field-page.component').then(m => m.TimePickerFieldPageComponent)
+  },
+  {
+    path: 'card',
+    loadComponent: () => import('./pages/card-page/card-page.component').then(m => m.CardPageComponent)
+  },
+  {
+    path: 'kbd',
+    loadComponent: () => import('./pages/kbd-page/kbd-page.component').then(m => m.KbdPageComponent)
+  },
+  {
+    path: 'icon',
+    loadComponent: () => import('./pages/icon-page/icon-page.component').then(m => m.IconPageComponent)
+  },
+  {
+    path: 'tx-success-modal',
+    loadComponent: () => import('./pages/tx-success-modal-page/tx-success-modal-page.component').then(m => m.TxSuccessModalPageComponent)
   }
 ];

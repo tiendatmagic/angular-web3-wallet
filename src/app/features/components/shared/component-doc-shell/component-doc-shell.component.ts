@@ -80,7 +80,7 @@ export class ComponentDocShellComponent {
     if (!item) return [];
     return [
       { label: this.translationService.t('catalog.back_to_catalog'), url: '/home' },
-      { label: this.categoryLabel() },
+      { label: this.categoryLabel(), url: `/home/${item.category}` },
       { label: item.title }
     ];
   });

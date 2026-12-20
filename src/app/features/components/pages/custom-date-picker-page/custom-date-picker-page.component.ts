@@ -30,6 +30,7 @@ import { FormsModule } from '@angular/forms';
 export class CustomDatePickerPageComponent {
   public readonly today = CustomDatePickerComponent.todayString();
   public demoDatePickerValue = signal('2026-07-10');
+  public demoDateTimePickerValue = signal('2026-07-10 09:30');
   public limitDatePicker = signal(false);
   public demoDatePickerMinDate = signal('2026-07-20');
   public demoDatePickerShowPresets = signal(true);

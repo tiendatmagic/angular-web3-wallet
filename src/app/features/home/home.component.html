@@ -23,7 +23,7 @@
       <app-tab-group
         [options]="categoryOptions()"
         [activeValue]="activeCategory()"
-        (valueChange)="activeCategory.set($event)"
+        (valueChange)="onCategoryChange($event)"
         size="md"
       />
     </div>
@@ -34,7 +34,7 @@
       @for (item of filteredComponents(); track item.slug) {
         <a
           [routerLink]="item.route"
-          class="group flex flex-col rounded-[15px] bg-white/80 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/70 dark:border-slate-800/70 shadow-xs hover:shadow-lg hover:border-[var(--color-primary)]/45 dark:hover:border-[var(--color-primary)]/45 transform-gpu transition-[transform,box-shadow,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 overflow-hidden select-none"
+          class="group flex flex-col rounded-[15px] bg-white/80 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/70 dark:border-slate-800/70 shadow-xs hover:shadow-lg hover:border-[var(--color-primary)]/45 dark:hover:border-[var(--color-primary)]/45 transform-gpu transition-[transform,translate,box-shadow,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 overflow-hidden select-none"
         >
           <app-component-preview [slug]="item.slug" />
 

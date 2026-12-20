@@ -28,7 +28,7 @@ describe('AvatarComponent', () => {
 
     const motionEl = fixture.nativeElement.querySelector('.transform-gpu');
     expect(motionEl).toBeTruthy();
-    expect(motionEl.classList.contains('transition-[transform,scale,box-shadow]')).toBe(true);
+    expect(motionEl.classList.contains('transition-[transform,translate,scale]')).toBe(true);
     expect(motionEl.classList.contains('group-hover/avatar:scale-110')).toBe(true);
     expect(motionEl.classList.contains('group-hover/avatar:-translate-y-1.5')).toBe(true);
   });
@@ -72,7 +72,7 @@ describe('AvatarComponent', () => {
 
     const counterMotion = counterBadge.querySelector('.transform-gpu');
     expect(counterMotion).toBeTruthy();
-    expect(counterMotion.classList.contains('transition-[transform,scale,background-color,box-shadow]')).toBe(true);
+    expect(counterMotion.classList.contains('transition-[transform,translate,scale,background-color,box-shadow]')).toBe(true);
     expect(counterMotion.classList.contains('group-hover/stack-counter:-translate-y-2')).toBe(true);
     expect(counterMotion.classList.contains('group-hover/stack-counter:scale-110')).toBe(true);
   });

@@ -1,0 +1,76 @@
+<app-component-doc-shell slug="autocomplete">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div app-card class="space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          {{ 'cards.autocomplete.local_title' | translate }}
+        </h3>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+          {{ 'cards.autocomplete.local_desc' | translate }}
+        </p>
+      </div>
+
+      <app-form-field
+        [label]="'cards.autocomplete.token_label' | translate"
+        [hint]="'cards.autocomplete.token_hint' | translate"
+      >
+        <app-autocomplete
+          [options]="tokenOptions"
+          [placeholder]="'cards.autocomplete.token_placeholder' | translate"
+          [ngModel]="tokenValue()"
+          (ngModelChange)="tokenValue.set($event)"
+          (optionSelect)="selectedToken.set($event)"
+          (cleared)="selectedToken.set(null)"
+        />
+      </app-form-field>
+
+      <div class="flex items-center flex-wrap gap-2 text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2">
+        <span>{{ 'cards.autocomplete.selected_label' | translate }}:</span>
+        @if (selectedToken(); as tok) {
+          <app-badge variant="primary" size="sm" rounded="full">{{ tok.value }} ({{ tok.meta }})</app-badge>
+        } @else {
+          <span>{{ tokenValue() || '—' }}</span>
+        }
+      </div>
+    </div>
+
+    <div app-card class="space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          {{ 'cards.autocomplete.async_title' | translate }}
+        </h3>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
+          {{ 'cards.autocomplete.async_desc' | translate }}
+        </p>
+      </div>
+
+      <app-form-field
+        [label]="'cards.autocomplete.async_label' | translate"
+        [hint]="'cards.autocomplete.async_hint' | translate"
+      >
+        <app-autocomplete
+          [options]="asyncResults()"
+          [loading]="asyncLoading()"
+          [filterLocally]="false"
+          [debounceMs]="300"
+          prefixIcon="globe"
+          [placeholder]="'cards.autocomplete.async_placeholder' | translate"
+          [ngModel]="asyncValue()"
+          (ngModelChange)="asyncValue.set($event)"
+          (searchChange)="onAsyncSearch($event)"
+          (optionSelect)="selectedDirectory.set($event)"
+          (cleared)="selectedDirectory.set(null)"
+        />
+      </app-form-field>
+
+      <div class="flex items-center flex-wrap gap-2 text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2">
+        <span>{{ 'cards.autocomplete.selected_label' | translate }}:</span>
+        @if (selectedDirectory(); as dir) {
+          <app-badge variant="secondary" size="sm" rounded="full">{{ dir.label }}</app-badge>
+        } @else {
+          <span>{{ asyncValue() || '—' }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</app-component-doc-shell>

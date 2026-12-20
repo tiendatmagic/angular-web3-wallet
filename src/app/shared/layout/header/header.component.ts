@@ -11,6 +11,8 @@ import { LanguageSelectorComponent } from '@shared/components/language-selector/
 import { NetworkSelectorComponent } from '@shared/components/network-selector/network-selector.component';
 import { AccountDropdownComponent } from '@shared/components/account-dropdown/account-dropdown.component';
 import { BadgeComponent } from '@shared/components/badge/badge.component';
+import { KbdComponent } from '@shared/components/kbd/kbd.component';
+import { CommandPaletteService } from '@shared/components/command-palette/command-palette.service';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
 @Component({
@@ -21,6 +23,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
     CommonModule,
     IconComponent,
     BadgeComponent,
+    KbdComponent,
     RouterModule,
     FormsModule,
     LogoComponent,
@@ -37,4 +40,5 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
 export class HeaderComponent {
   public stateService = inject(StateService);
   public translationService = inject(TranslationService);
+  public commandPaletteService = inject(CommandPaletteService);
 }

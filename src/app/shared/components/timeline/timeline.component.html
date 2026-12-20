@@ -1,0 +1,218 @@
+<ng-template #timelineNode let-item>
+  <div [class]="'relative z-10 shrink-0 flex items-center justify-center ' + nodeSizeClass">
+    @if (item.active) {
+      <span
+        aria-hidden="true"
+        [class]="'absolute inset-0 rounded-full animate-step-pulse pointer-events-none ' + getPulseClass(item)"
+      ></span>
+    }
+
+    @if (item.icon) {
+      <div
+        [class]="
+          'relative z-10 w-full h-full rounded-full flex items-center justify-center select-none transform-gpu ' +
+          getNodeClass(item)
+        "
+      >
+        <app-icon [name]="item.icon" [class]="iconSizeClass" strokeWidth="2.2" />
+      </div>
+    } @else {
+      <div
+        [class]="
+          'relative z-10 w-3.5 h-3.5 rounded-full ring-4 ring-white dark:ring-slate-900 ' +
+          getDotColorClass(item)
+        "
+      ></div>
+    }
+  </div>
+</ng-template>
+
+<ng-template #timelineContent let-item let-index="index" let-alignRight="alignRight">
+  @if (customItemTemplate) {
+    <ng-container
+      *ngTemplateOutlet="customItemTemplate; context: { $implicit: item, index: index }"
+    ></ng-container>
+  } @else {
+    <div
+      class="rounded-xl transition-[transform,scale,background-color,box-shadow] duration-200 min-w-0"
+      [class.cursor-pointer]="clickable"
+      [class.hover:bg-slate-100/80]="clickable"
+      [class.dark:hover:bg-slate-800/50]="clickable"
+      [class.p-2.5]="clickable"
+      [class.-m-2.5]="clickable"
+      [class.active:scale-[0.99]]="clickable"
+      [class.text-right]="alignRight"
+      (click)="onItemClick(item)"
+    >
+      <div
+        class="flex items-center flex-wrap gap-2"
+        [class.justify-end]="alignRight"
+      >
+        <h4
+          class="font-extrabold text-slate-900 dark:text-white leading-snug tracking-tight"
+          [class.text-xs]="size === 'sm'"
+          [class.text-sm]="size === 'md'"
+        >
+          {{ item.title }}
+        </h4>
+        @if (item.badge) {
+          <app-badge [variant]="item.badgeVariant || 'neutral'" size="sm" rounded="full">
+            {{ item.badge }}
+          </app-badge>
+        }
+      </div>
+
+      @if (item.description) {
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 leading-relaxed break-words">
+          {{ item.description }}
+        </p>
+      }
+
+      @if (item.time || item.meta) {
+        <div
+          class="flex items-center flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500"
+          [class.justify-end]="alignRight"
+        >
+          @if (item.time) {
+            <span class="inline-flex items-center gap-1">
+              <app-icon name="clock" class="w-3 h-3 opacity-80" />
+              {{ item.time }}
+            </span>
+          }
+          @if (item.meta) {
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400">
+              {{ item.meta }}
+            </span>
+          }
+        </div>
+      }
+    </div>
+  }
+</ng-template>
+
+<ol class="w-full list-none m-0 p-0">
+  @for (item of items; track item.id ?? $index; let isLast = $last) {
+    @let hasNext = !isLast || pending;
+
+    @if (mode === 'alternate') {
+      <li class="relative grid grid-cols-[auto_1fr] sm:grid-cols-[1fr_auto_1fr] gap-x-4 items-start">
+        <div
+          class="hidden sm:block min-w-0"
+          [class.pb-6]="hasNext && size === 'md'"
+          [class.pb-4]="hasNext && size === 'sm'"
+        >
+          @if ($index % 2 === 1) {
+            <ng-container
+              *ngTemplateOutlet="timelineContent; context: { $implicit: item, index: $index, alignRight: true }"
+            ></ng-container>
+          }
+        </div>
+
+        <div class="relative flex flex-col items-center self-stretch">
+          <ng-container *ngTemplateOutlet="timelineNode; context: { $implicit: item }"></ng-container>
+          @if (hasNext) {
+            <span
+              aria-hidden="true"
+              [class]="'flex-1 min-h-6 mt-1.5 mb-1.5 ' + getConnectorClass()"
+            ></span>
+          }
+        </div>
+
+        <div
+          class="min-w-0"
+          [class.pb-6]="hasNext && size === 'md'"
+          [class.pb-4]="hasNext && size === 'sm'"
+        >
+          <div class="sm:hidden">
+            <ng-container
+              *ngTemplateOutlet="timelineContent; context: { $implicit: item, index: $index, alignRight: false }"
+            ></ng-container>
+          </div>
+          @if ($index % 2 === 0) {
+            <div class="hidden sm:block">
+              <ng-container
+                *ngTemplateOutlet="timelineContent; context: { $implicit: item, index: $index, alignRight: false }"
+              ></ng-container>
+            </div>
+          }
+        </div>
+      </li>
+    } @else if (mode === 'right') {
+      <li class="relative flex items-start gap-4">
+        <div
+          class="flex-1 min-w-0"
+          [class.pb-6]="hasNext && size === 'md'"
+          [class.pb-4]="hasNext && size === 'sm'"
+        >
+          <ng-container
+            *ngTemplateOutlet="timelineContent; context: { $implicit: item, index: $index, alignRight: true }"
+          ></ng-container>
+        </div>
+
+        <div class="relative flex flex-col items-center self-stretch">
+          <ng-container *ngTemplateOutlet="timelineNode; context: { $implicit: item }"></ng-container>
+          @if (hasNext) {
+            <span
+              aria-hidden="true"
+              [class]="'flex-1 min-h-6 mt-1.5 mb-1.5 ' + getConnectorClass()"
+            ></span>
+          }
+        </div>
+      </li>
+    } @else {
+      <li class="relative flex items-start gap-4">
+        <div class="relative flex flex-col items-center self-stretch">
+          <ng-container *ngTemplateOutlet="timelineNode; context: { $implicit: item }"></ng-container>
+          @if (hasNext) {
+            <span
+              aria-hidden="true"
+              [class]="'flex-1 min-h-6 mt-1.5 mb-1.5 ' + getConnectorClass()"
+            ></span>
+          }
+        </div>
+
+        <div
+          class="flex-1 min-w-0 pt-0.5"
+          [class.pb-6]="hasNext && size === 'md'"
+          [class.pb-4]="hasNext && size === 'sm'"
+        >
+          <ng-container
+            *ngTemplateOutlet="timelineContent; context: { $implicit: item, index: $index, alignRight: false }"
+          ></ng-container>
+        </div>
+      </li>
+    }
+  }
+
+  @if (pending) {
+    @if (mode === 'alternate') {
+      <li class="relative grid grid-cols-[auto_1fr] sm:grid-cols-[1fr_auto_1fr] gap-x-4 items-center">
+        <div class="hidden sm:block"></div>
+        <div [class]="'flex items-center justify-center ' + dotWrapperSizeClass">
+          <app-icon name="spinner" class="w-4 h-4 animate-spin text-[var(--color-primary)]" />
+        </div>
+        <div class="text-xs font-bold text-slate-400 dark:text-slate-500">
+          {{ pendingText }}
+        </div>
+      </li>
+    } @else if (mode === 'right') {
+      <li class="relative flex items-center gap-4">
+        <div class="flex-1 text-right text-xs font-bold text-slate-400 dark:text-slate-500">
+          {{ pendingText }}
+        </div>
+        <div [class]="'flex items-center justify-center ' + dotWrapperSizeClass">
+          <app-icon name="spinner" class="w-4 h-4 animate-spin text-[var(--color-primary)]" />
+        </div>
+      </li>
+    } @else {
+      <li class="relative flex items-center gap-4">
+        <div [class]="'flex items-center justify-center ' + dotWrapperSizeClass">
+          <app-icon name="spinner" class="w-4 h-4 animate-spin text-[var(--color-primary)]" />
+        </div>
+        <div class="text-xs font-bold text-slate-400 dark:text-slate-500">
+          {{ pendingText }}
+        </div>
+      </li>
+    }
+  }
+</ol>

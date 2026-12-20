@@ -82,7 +82,7 @@ export class SidebarComponent implements AfterViewInit, OnDestroy {
   private routerSub?: Subscription;
 
   public readonly navItems: readonly NavItem[] = [
-    { labelKey: 'nav.home', path: '/home', icon: 'home', exact: true },
+    { labelKey: 'nav.home', path: '/home', icon: 'home', exact: false },
     { labelKey: 'nav.web3_demo', path: '/web3-demo', icon: 'wallet' },
     { labelKey: 'nav.about', path: '/about', icon: 'info' },
     { labelKey: 'nav.contact', path: '/contact', icon: 'send' },
@@ -199,8 +199,16 @@ export class SidebarComponent implements AfterViewInit, OnDestroy {
 
     const currentUrl = this.router.url.split('?')[0].split('#')[0];
     return this.navItems.findIndex((item) => {
-      if (item.exact || item.path === '/home' || item.path === '/') {
-        return currentUrl === item.path || (item.path === '/home' && (currentUrl === '/' || currentUrl === ''));
+      if (item.exact || item.path === '/') {
+        return currentUrl === item.path;
+      }
+      if (item.path === '/home') {
+        return (
+          currentUrl === '/' ||
+          currentUrl === '' ||
+          currentUrl === '/home' ||
+          currentUrl.startsWith('/home/')
+        );
       }
       return currentUrl === item.path || currentUrl.startsWith(item.path + '/');
     });

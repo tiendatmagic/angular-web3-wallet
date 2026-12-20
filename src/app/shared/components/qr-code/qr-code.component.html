@@ -1,0 +1,115 @@
+<div class="inline-flex flex-col items-center gap-3 select-none max-w-full">
+  <div
+    class="relative p-3 rounded-[15px] border border-slate-200/70 dark:border-slate-800/70 shadow-sm overflow-hidden max-w-full"
+    [style.backgroundColor]="bgColor"
+  >
+    <svg
+      #svgEl
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      [attr.aria-label]="label || 'QR Code'"
+      [attr.aria-hidden]="encodeError() ? 'true' : null"
+      [attr.width]="size"
+      [attr.height]="size"
+      [attr.viewBox]="'0 0 ' + viewBoxSize() + ' ' + viewBoxSize()"
+      [attr.shape-rendering]="dotStyle === 'rounded' ? 'geometricPrecision' : 'crispEdges'"
+      class="block max-w-full h-auto"
+    >
+      <rect
+        x="0"
+        y="0"
+        [attr.width]="viewBoxSize()"
+        [attr.height]="viewBoxSize()"
+        [attr.fill]="bgColor"
+      />
+      @if (modulesPath()) {
+        <path [attr.d]="modulesPath()" [attr.fill]="fgColor" />
+      }
+    </svg>
+
+    @if (hasCenterLogo() && !encodeError()) {
+      <div
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xl flex items-center justify-center p-1 shadow-sm border border-slate-200/60"
+        [style.width.px]="logoBoxSize()"
+        [style.height.px]="logoBoxSize()"
+        [style.backgroundColor]="bgColor"
+      >
+        @if (centerLogoUrl) {
+          <img
+            [src]="centerLogoUrl"
+            [alt]="label || 'QR logo'"
+            class="w-full h-full object-contain rounded-lg"
+          />
+        } @else {
+          <app-logo class="w-full h-full" />
+        }
+      </div>
+    }
+
+    @if (status === 'loading') {
+      <div class="absolute inset-0 bg-white/85 dark:bg-slate-900/85 flex flex-col items-center justify-center gap-2">
+        <app-icon name="spinner" class="w-6 h-6 animate-spin text-[var(--color-primary)]" />
+        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">
+          {{ uiLabels().loading }}
+        </span>
+      </div>
+    } @else if (status === 'expired') {
+      <div class="absolute inset-0 bg-white/90 dark:bg-slate-950/90 flex flex-col items-center justify-center gap-2.5 p-3 text-center">
+        <span class="text-xs font-extrabold text-slate-800 dark:text-white">
+          {{ uiLabels().expired }}
+        </span>
+        <button
+          app-button
+          variant="primary"
+          size="sm"
+          type="button"
+          (click)="refresh.emit()"
+        >
+          <app-icon name="refresh" class="w-3.5 h-3.5" />
+          {{ uiLabels().refresh }}
+        </button>
+      </div>
+    } @else if (encodeError()) {
+      <div
+        role="alert"
+        class="absolute inset-0 bg-white/92 dark:bg-slate-950/92 flex flex-col items-center justify-center gap-2 p-3 text-center"
+        [attr.title]="encodeError()"
+      >
+        <app-icon name="warning" class="w-6 h-6 text-amber-500" />
+        <span class="text-xs font-extrabold text-slate-800 dark:text-white">
+          {{ uiLabels().overflow }}
+        </span>
+      </div>
+    }
+  </div>
+
+  @if (label) {
+    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 text-center max-w-[220px] truncate">
+      {{ label }}
+    </span>
+  }
+
+  @if (copyable || downloadable) {
+    <div class="flex items-center gap-2">
+      @if (copyable) {
+        <button app-button variant="outline" size="sm" type="button" (click)="copyValue()">
+          <app-icon name="copy" class="w-3.5 h-3.5" />
+          {{ uiLabels().copy }}
+        </button>
+      }
+      @if (downloadable) {
+        <button
+          app-button
+          variant="secondary"
+          size="sm"
+          type="button"
+          [disabled]="!!encodeError()"
+          (click)="downloadSvg()"
+        >
+          <app-icon name="download" class="w-3.5 h-3.5" />
+          {{ uiLabels().download }}
+        </button>
+      }
+    </div>
+  }
+</div>

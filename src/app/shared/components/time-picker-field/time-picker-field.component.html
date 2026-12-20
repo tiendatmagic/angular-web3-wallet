@@ -1,0 +1,154 @@
+<div
+  #triggerContainer
+  (click)="onFieldClick($event)"
+  class="w-full flex items-center justify-center gap-0.5 bg-slate-100 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 rounded-xl px-2 text-slate-800 dark:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-[background-color,box-shadow] duration-150 select-none"
+  [class.h-[38px]]="!compact"
+  [class.h-[34px]]="compact"
+  [class.!border-primary]="isOpen() || isFocused()"
+  [class.ring-1]="isOpen() || isFocused()"
+  [class.ring-primary/20]="isOpen() || isFocused()"
+  [class.opacity-50]="disabled"
+  [class.pointer-events-none]="disabled"
+>
+  <input
+    #hourInput
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    maxlength="2"
+    placeholder="00"
+    [disabled]="disabled"
+    [value]="hourDraft()"
+    [attr.aria-label]="'date.hour' | translate"
+    (focus)="onInputFocus('hour', $event)"
+    (blur)="onInputBlur('hour', $event)"
+    (input)="onTimeInput('hour', $event)"
+    (paste)="onTimePaste('hour', $event)"
+    (keydown)="onTimeKeydown('hour', $event)"
+    (click)="$event.stopPropagation()"
+    class="w-[30px] h-7 bg-transparent text-center tabular-nums font-extrabold tracking-wide text-sm text-slate-800 dark:text-slate-100 rounded-md focus:outline-none focus:bg-primary/10 dark:focus:bg-primary/20 focus:text-primary select-text"
+  />
+
+  <span class="font-black text-slate-400 dark:text-slate-500 text-xs select-none">:</span>
+
+  <input
+    #minuteInput
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    maxlength="2"
+    placeholder="00"
+    [disabled]="disabled"
+    [value]="minuteDraft()"
+    [attr.aria-label]="'date.minute' | translate"
+    (focus)="onInputFocus('minute', $event)"
+    (blur)="onInputBlur('minute', $event)"
+    (input)="onTimeInput('minute', $event)"
+    (paste)="onTimePaste('minute', $event)"
+    (keydown)="onTimeKeydown('minute', $event)"
+    (click)="$event.stopPropagation()"
+    class="w-[30px] h-7 bg-transparent text-center tabular-nums font-extrabold tracking-wide text-sm text-slate-800 dark:text-slate-100 rounded-md focus:outline-none focus:bg-primary/10 dark:focus:bg-primary/20 focus:text-primary select-text"
+  />
+
+  <button
+    type="button"
+    tabindex="-1"
+    [disabled]="disabled"
+    [attr.aria-expanded]="isOpen()"
+    aria-haspopup="dialog"
+    (click)="toggleOpen($event)"
+    class="w-6 h-6 flex items-center justify-center rounded-md text-slate-400 dark:text-slate-500 hover:bg-slate-200/80 dark:hover:bg-slate-700/70 hover:text-primary active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer shrink-0 ml-0.5 select-none"
+  >
+    <app-icon
+      name="chevron-down"
+      class="w-3.5 h-3.5 transition-transform duration-200 shrink-0 origin-center"
+      [class.rotate-180]="isOpen()"
+      [class.text-primary]="isOpen()"
+      strokeWidth="2.5"
+    />
+  </button>
+</div>
+
+<ng-template #panelTemplate>
+  <div
+    role="dialog"
+    class="time-picker-popover fixed z-[10000] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-2.5 flex flex-col gap-2 text-slate-800 dark:text-slate-100 animate-popover-in select-none"
+    [ngStyle]="panelStyle()"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="grid grid-cols-2 gap-1.5 shrink-0 select-none">
+      <span class="form-label !text-[10px] text-center truncate">
+        {{ 'date.hour' | translate }}
+      </span>
+      <span class="form-label !text-[10px] text-center truncate">
+        {{ 'date.minute' | translate }}
+      </span>
+    </div>
+
+    <div class="grid grid-cols-2 gap-1.5 min-h-0 flex-1 overflow-hidden select-none">
+      <div
+        #hourList
+        class="time-col-scroll h-[180px] min-h-[108px] overflow-y-auto rounded-xl bg-slate-100/60 dark:bg-slate-950/35 p-1 space-y-0.5 select-none"
+      >
+        @for (h of hours; track h) {
+          <button
+            type="button"
+            [attr.data-selected]="formattedHour === h"
+            (mousedown)="$event.preventDefault()"
+            (click)="selectHour(h, $event)"
+            class="w-full h-8 shrink-0 flex items-center justify-center rounded-lg text-xs tabular-nums transition-[transform,scale,background-color,box-shadow] duration-150 cursor-pointer active:scale-95 select-none"
+            [class.bg-primary]="formattedHour === h"
+            [class.text-white]="formattedHour === h"
+            [class.font-extrabold]="formattedHour === h"
+            [class.shadow-sm]="formattedHour === h"
+            [class.shadow-primary/25]="formattedHour === h"
+            [class.font-bold]="formattedHour !== h"
+            [class.text-slate-700]="formattedHour !== h"
+            [class.dark:text-slate-200]="formattedHour !== h"
+            [class.hover:bg-white]="formattedHour !== h"
+            [class.dark:hover:bg-slate-800]="formattedHour !== h"
+          >
+            {{ h }}
+          </button>
+        }
+      </div>
+
+      <div
+        #minuteList
+        class="time-col-scroll h-[180px] min-h-[108px] overflow-y-auto rounded-xl bg-slate-100/60 dark:bg-slate-950/35 p-1 space-y-0.5 select-none"
+      >
+        @for (m of minutes; track m) {
+          <button
+            type="button"
+            [attr.data-selected]="formattedMinute === m"
+            (mousedown)="$event.preventDefault()"
+            (click)="selectMinute(m, $event)"
+            class="w-full h-8 shrink-0 flex items-center justify-center rounded-lg text-xs tabular-nums transition-[transform,scale,background-color,box-shadow] duration-150 cursor-pointer active:scale-95 select-none"
+            [class.bg-primary]="formattedMinute === m"
+            [class.text-white]="formattedMinute === m"
+            [class.font-extrabold]="formattedMinute === m"
+            [class.shadow-sm]="formattedMinute === m"
+            [class.shadow-primary/25]="formattedMinute === m"
+            [class.font-bold]="formattedMinute !== m"
+            [class.text-slate-700]="formattedMinute !== m"
+            [class.dark:text-slate-200]="formattedMinute !== m"
+            [class.hover:bg-white]="formattedMinute !== m"
+            [class.dark:hover:bg-slate-800]="formattedMinute !== m"
+          >
+            {{ m }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="flex justify-end shrink-0 select-none">
+      <button
+        type="button"
+        (click)="onConfirm($event)"
+        class="btn-secondary btn-sm w-full justify-center select-none"
+      >
+        {{ 'action.done' | translate }}
+      </button>
+    </div>
+  </div>
+</ng-template>

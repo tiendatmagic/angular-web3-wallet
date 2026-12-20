@@ -10,6 +10,8 @@ import {
   effect,
   forwardRef,
   ViewChild,
+  ViewChildren,
+  QueryList,
   OnDestroy,
   ChangeDetectorRef,
   ChangeDetectionStrategy,
@@ -18,6 +20,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule, NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 import { IconComponent } from '../icon/icon.component';
+import { TimePickerFieldComponent } from '../time-picker-field/time-picker-field.component';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { TranslationService } from '@core/services/translation.service';
 import { DropdownService } from '@core/services/dropdown.service';
@@ -37,7 +40,7 @@ export interface DateTimeRangeValue {
     '(document:click)': 'onClickOutside($event)',
     '(document:keydown.escape)': 'onEscape()'
   },
-  imports: [CommonModule, FormsModule, IconComponent, TranslatePipe],
+  imports: [CommonModule, FormsModule, IconComponent, TimePickerFieldComponent, TranslatePipe],
   templateUrl: './custom-date-time-range.component.html',
   providers: [
     {
@@ -76,6 +79,7 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
   @Output() valueChange = new EventEmitter<DateTimeRangeValue>();
 
   @ViewChild('triggerDiv', { static: false }) triggerDiv!: ElementRef<HTMLDivElement>;
+  @ViewChildren(TimePickerFieldComponent) private timePickers?: QueryList<TimePickerFieldComponent>;
   public readonly value = signal<DateTimeRangeValue>({ startDate: '', endDate: '' });
   public readonly isOpen = signal<boolean>(false);
   public resolvedPlacement: 'top' | 'bottom' = 'bottom';
@@ -140,9 +144,9 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
 
     const formatStr = (str: string) => {
       if (!str) return '';
-      const parts = str.split(' ');
+      const parts = str.split(/[ T]/);
       const datePart = parts[0];
-      const timePart = parts[1] || '';
+      const timePart = parts[1] ? parts[1].substring(0, 5) : '';
 
       const dParts = datePart.split('-');
       if (dParts.length === 3) {
@@ -219,16 +223,22 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
 
   public onClickOutside(event: MouseEvent): void {
     if (this.isOpen() && !this.elementRef.nativeElement.contains(event.target)) {
+      const targetNode = event.target as Node;
       const popover = document.querySelector('.date-time-range-popover');
-      if (popover && popover.contains(event.target as Node)) return;
+      if (popover && popover.contains(targetNode)) return;
+      const timePopover = document.querySelector('.time-picker-popover');
+      if (timePopover && timePopover.contains(targetNode)) return;
       this.cancel();
     }
   }
 
   public onEscape(): void {
-    if (this.isOpen()) {
-      this.cancel();
+    if (!this.isOpen()) return;
+    if (this.timePickers?.some(tp => tp.isOpen())) {
+      this.closeAllTimeDropdowns();
+      return;
     }
+    this.cancel();
   }
 
   public toggleOpen(): void {
@@ -244,13 +254,15 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
   private openPopover(): void {
     const val = this.value();
     if (val.startDate) {
-      const startParts = val.startDate.split(' ');
+      const startParts = val.startDate.split(/[ T]/);
       this.tempStartDate.set(startParts[0]);
       if (startParts[1]) {
-        this.tempStartTime.set(startParts[1]);
         const timeParts = startParts[1].split(':');
-        this.startHour.set(timeParts[0] || '00');
-        this.startMinute.set(timeParts[1] || '00');
+        const sh = this.normalizeTimePart(timeParts[0], 23, '00');
+        const sm = this.normalizeTimePart(timeParts[1], 59, '00');
+        this.startHour.set(sh);
+        this.startMinute.set(sm);
+        this.tempStartTime.set(`${sh}:${sm}`);
       } else {
         this.tempStartTime.set('00:00');
         this.startHour.set('00');
@@ -258,13 +270,15 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
       }
 
       if (val.endDate) {
-        const endParts = val.endDate.split(' ');
+        const endParts = val.endDate.split(/[ T]/);
         this.tempEndDate.set(endParts[0]);
         if (endParts[1]) {
-          this.tempEndTime.set(endParts[1]);
           const timeParts = endParts[1].split(':');
-          this.endHour.set(timeParts[0] || '23');
-          this.endMinute.set(timeParts[1] || '59');
+          const eh = this.normalizeTimePart(timeParts[0], 23, '23');
+          const em = this.normalizeTimePart(timeParts[1], 59, '59');
+          this.endHour.set(eh);
+          this.endMinute.set(em);
+          this.tempEndTime.set(`${eh}:${em}`);
         } else {
           this.tempEndTime.set('23:59');
           this.endHour.set('23');
@@ -313,7 +327,7 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
       : this.showPresets
         ? 390
         : 350;
-    const popoverWidth = Math.min(320, window.innerWidth - 16);
+    const popoverWidth = Math.min(this.showTime ? 344 : 320, window.innerWidth - 16);
     const gap = 6;
 
     const spaceBelow = window.innerHeight - rect.bottom - gap - 12;
@@ -436,6 +450,7 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
     this.showStartMinuteDropdown.set(false);
     this.showEndHourDropdown.set(false);
     this.showEndMinuteDropdown.set(false);
+    this.timePickers?.forEach(tp => tp.close());
   }
 
   public selectTimeValue(type: 'startHour' | 'startMinute' | 'endHour' | 'endMinute', val: string, event?: Event): void {
@@ -446,14 +461,21 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
     if ((type === 'endHour' || type === 'endMinute') && !this.tempEndDate()) {
       this.tempEndDate.set(this.tempStartDate());
     }
-    if (type === 'startHour') this.startHour.set(val);
-    if (type === 'startMinute') this.startMinute.set(val);
-    if (type === 'endHour') this.endHour.set(val);
-    if (type === 'endMinute') this.endMinute.set(val);
+    if (type === 'startHour') this.startHour.set(this.normalizeTimePart(val, 23, '00'));
+    if (type === 'startMinute') this.startMinute.set(this.normalizeTimePart(val, 59, '00'));
+    if (type === 'endHour') this.endHour.set(this.normalizeTimePart(val, 23, '23'));
+    if (type === 'endMinute') this.endMinute.set(this.normalizeTimePart(val, 59, '59'));
 
     this.onTimeChange();
-    this.closeAllTimeDropdowns();
     this.cdr.markForCheck();
+  }
+
+  private normalizeTimePart(val: string | undefined, max: number, fallback: string): string {
+    const raw = String(val ?? '').replace(/\D/g, '');
+    if (!raw) return fallback;
+    const parsed = parseInt(raw, 10);
+    if (isNaN(parsed)) return fallback;
+    return String(Math.max(0, Math.min(max, parsed))).padStart(2, '0');
   }
 
   public onTimeChange(): void {
@@ -463,6 +485,8 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
 
   public apply(event?: Event): void {
     if (event) event.stopPropagation();
+
+    this.timePickers?.forEach(tp => tp.commitPendingDraft());
 
     let start = this.tempStartDate();
     let end = this.tempEndDate();
@@ -477,6 +501,16 @@ export class CustomDateTimeRangeComponent implements ControlValueAccessor, OnDes
     let finalEnd = end;
 
     if (this.showTime) {
+      const startTotal = parseInt(this.startHour(), 10) * 60 + parseInt(this.startMinute(), 10);
+      const endTotal = parseInt(this.endHour(), 10) * 60 + parseInt(this.endMinute(), 10);
+      if (start === end && startTotal > endTotal) {
+        const sh = this.startHour();
+        const sm = this.startMinute();
+        this.startHour.set(this.endHour());
+        this.startMinute.set(this.endMinute());
+        this.endHour.set(sh);
+        this.endMinute.set(sm);
+      }
       this.onTimeChange();
       finalStart = `${start} ${this.tempStartTime()}`;
       finalEnd = `${end} ${this.tempEndTime()}`;

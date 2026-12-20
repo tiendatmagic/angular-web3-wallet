@@ -12,6 +12,11 @@
 
 <app-toast></app-toast>
 
+<app-command-palette
+  [useGlobalService]="true"
+  [items]="globalCommands()"
+/>
+
 <app-modal
   [isOpen]="stateService.showWrongChainModal()"
   [title]="'showcase.wrong_network_title' | translate"

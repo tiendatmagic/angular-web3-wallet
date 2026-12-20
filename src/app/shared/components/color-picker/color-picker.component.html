@@ -1,0 +1,124 @@
+<ng-template #pickerBody>
+  <div class="w-full min-w-0 sm:min-w-[228px] space-y-3 select-none" [class.opacity-50]="disabled">
+    <div
+      #svArea
+      class="relative w-full h-36 rounded-xl overflow-hidden cursor-crosshair touch-none border border-slate-200/60 dark:border-slate-800/60"
+      [style.backgroundColor]="pureHueHex()"
+      (pointerdown)="onSvPointerDown($event)"
+    >
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(to right, #fff, rgba(255,255,255,0))"
+      ></div>
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(to top, #000, rgba(0,0,0,0))"
+      ></div>
+      <span
+        class="pointer-events-none absolute w-4 h-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md ring-1 ring-black/25"
+        [style.left]="svThumbLeft()"
+        [style.top]="svThumbTop()"
+        [style.backgroundColor]="hexSignal()"
+      ></span>
+    </div>
+
+    <div
+      #hueBar
+      class="relative w-full h-3.5 rounded-full cursor-pointer touch-none border border-slate-200/50 dark:border-slate-800/50"
+      style="background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)"
+      (pointerdown)="onHuePointerDown($event)"
+    >
+      <span
+        class="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4.5 h-4.5 rounded-full border-2 border-white shadow-md ring-1 ring-black/20"
+        [style.left]="hueThumbLeft()"
+        [style.backgroundColor]="pureHueHex()"
+      ></span>
+    </div>
+
+    @if (showHexInput) {
+      <div class="flex items-center gap-2">
+        <span
+          class="w-9 h-9 rounded-lg border border-slate-200/70 dark:border-slate-800/70 shrink-0 shadow-2xs"
+          [style.backgroundColor]="hexSignal()"
+        ></span>
+        <input
+          type="text"
+          [value]="hexDraft()"
+          [disabled]="disabled"
+          (input)="onHexInput($event)"
+          (blur)="onHexBlur()"
+          maxlength="7"
+          placeholder="#7c3aed"
+          class="form-input !h-9 font-mono uppercase tracking-wide flex-1 min-w-0"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        @if (showCopyButton) {
+          <button
+            type="button"
+            class="btn-close !rounded-lg shrink-0"
+            (click)="copyHex()"
+            aria-label="Copy HEX"
+          >
+            <app-icon name="copy" class="w-4 h-4" />
+          </button>
+        }
+      </div>
+    }
+
+    @if (presets.length > 0) {
+      <div class="grid grid-cols-5 gap-1.5">
+        @for (preset of presets; track preset) {
+          <button
+            type="button"
+            [disabled]="disabled"
+            (click)="selectPreset(preset)"
+            [attr.aria-label]="'Select color ' + preset"
+            class="h-6 rounded-lg border border-slate-200/60 dark:border-slate-800/60 cursor-pointer select-none transition-[transform,scale,box-shadow] duration-150 hover:scale-105 active:scale-95 flex items-center justify-center disabled:cursor-not-allowed"
+            [style.backgroundColor]="preset"
+            [class.ring-2]="isPresetActive(preset)"
+            [class.ring-offset-1]="isPresetActive(preset)"
+            [class.ring-[var(--color-primary)]]="isPresetActive(preset)"
+            [class.dark:ring-offset-slate-900]="isPresetActive(preset)"
+          >
+            @if (isPresetActive(preset)) {
+              <app-icon name="check" class="w-3.5 h-3.5 text-white drop-shadow-xs" strokeWidth="3" />
+            }
+          </button>
+        }
+      </div>
+    }
+  </div>
+</ng-template>
+
+@if (inline) {
+  <div class="p-4 rounded-[15px] bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 shadow-xs w-full max-w-[280px] min-w-0">
+    <ng-container *ngTemplateOutlet="pickerBody"></ng-container>
+  </div>
+} @else {
+  <app-popover
+    [placement]="placement"
+    [disabled]="disabled"
+    trigger="click"
+    width="auto"
+  >
+    <button
+      popover-trigger
+      type="button"
+      [id]="resolvedId()"
+      [disabled]="disabled"
+      class="h-[42px] px-3 rounded-xl bg-slate-100 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40 hover:bg-slate-200/70 dark:hover:bg-slate-900/70 flex items-center gap-2.5 cursor-pointer select-none transition-[transform,scale,background-color,box-shadow] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      <span
+        class="w-6 h-6 rounded-lg border border-black/10 dark:border-white/15 shrink-0 shadow-2xs"
+        [style.backgroundColor]="hexSignal()"
+      ></span>
+      <span class="font-mono text-xs font-extrabold uppercase text-slate-700 dark:text-slate-200">
+        {{ triggerLabel || hexSignal() }}
+      </span>
+      <app-icon name="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0" />
+    </button>
+
+    <ng-container *ngTemplateOutlet="pickerBody"></ng-container>
+  </app-popover>
+}

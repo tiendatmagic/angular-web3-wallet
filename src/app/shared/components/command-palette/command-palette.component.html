@@ -1,0 +1,152 @@
+@if (isVisible()) {
+  <div
+    class="fixed inset-0 z-[70] flex items-start justify-center pt-[10vh] sm:pt-[14vh] px-4 pb-6"
+    [class.pointer-events-none]="isClosing()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div
+      aria-hidden="true"
+      class="fixed inset-0 bg-black/40"
+      [class.animate-modal-backdrop-in]="!isClosing()"
+      [class.animate-modal-backdrop-out]="isClosing()"
+      (click)="close()"
+    ></div>
+
+    <div
+      class="relative z-10 w-full max-w-xl glass-popover rounded-[15px] border border-slate-200/80 dark:border-slate-800/80 overflow-hidden flex flex-col max-h-[70vh]"
+      [class.animate-modal-in]="!isClosing()"
+      [class.animate-modal-out]="isClosing()"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="relative flex items-center gap-3 px-4 h-14 border-b border-slate-200/50 dark:border-slate-800/60 shrink-0">
+        <app-icon name="search" class="w-4.5 h-4.5 text-[var(--color-primary)] shrink-0" strokeWidth="2.4" />
+        <input
+          #searchInput
+          type="text"
+          class="flex-1 min-w-0 bg-transparent text-sm font-semibold text-slate-900 dark:text-white focus:outline-none"
+          [value]="query()"
+          [placeholder]="effectivePlaceholder()"
+          (input)="onQueryInput($event)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        @if (query()) {
+          <button
+            type="button"
+            class="btn-close-sm shrink-0"
+            (click)="clearQuery()"
+            aria-label="Clear search"
+          >
+            <app-icon name="close" class="w-3.5 h-3.5" strokeWidth="2.5" />
+          </button>
+        }
+        <app-kbd class="hidden sm:inline-flex shrink-0 cursor-pointer" (click)="close()">Esc</app-kbd>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-2 space-y-2.5 min-h-[120px]" role="listbox">
+        @if (groupedItems().length === 0) {
+          <div class="py-6">
+            <app-empty-state
+              iconName="search"
+              [title]="effectiveEmptyTitle()"
+              [description]="effectiveEmptyDescription()"
+              size="sm"
+            />
+          </div>
+        } @else {
+          @for (group of groupedItems(); track group.name) {
+            <div class="space-y-0.5">
+              <div class="px-2.5 pt-1.5 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 select-none">
+                {{ group.name }}
+              </div>
+
+              @for (entry of group.items; track entry.item.id) {
+                <button
+                  #optionEl
+                  type="button"
+                  role="option"
+                  [attr.data-index]="entry.flatIndex"
+                  [attr.aria-selected]="activeIndex() === entry.flatIndex"
+                  [disabled]="entry.item.disabled"
+                  (mouseenter)="setActiveIndex(entry.flatIndex)"
+                  (click)="selectItem(entry.item)"
+                  class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left select-none cursor-pointer transition-[transform,scale,background-color,box-shadow,opacity] duration-150 active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed"
+                  [ngClass]="
+                    activeIndex() === entry.flatIndex
+                      ? 'bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 text-[var(--color-primary)] dark:text-[var(--color-secondary)]'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
+                  "
+                >
+                  <div
+                    class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+                    [ngClass]="
+                      activeIndex() === entry.flatIndex
+                        ? 'bg-[var(--color-primary)]/15 text-[var(--color-primary)] dark:text-[var(--color-secondary)]'
+                        : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400'
+                    "
+                  >
+                    <app-icon [name]="entry.item.icon || 'arrow-right'" class="w-4 h-4" strokeWidth="2.1" />
+                  </div>
+
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="text-sm font-bold truncate">
+                        {{ entry.item.title }}
+                      </span>
+                      @if (entry.item.badge) {
+                        <app-badge
+                          [variant]="activeIndex() === entry.flatIndex ? 'primary' : 'neutral'"
+                          size="sm"
+                          rounded="full"
+                        >
+                          {{ entry.item.badge }}
+                        </app-badge>
+                      }
+                    </div>
+                    @if (entry.item.subtitle) {
+                      <p class="text-xs font-semibold text-slate-400 dark:text-slate-500 truncate mt-0.5">
+                        {{ entry.item.subtitle }}
+                      </p>
+                    }
+                  </div>
+
+                  @if (entry.item.shortcut?.length) {
+                    <div class="hidden sm:flex items-center gap-1 shrink-0">
+                      @for (key of entry.item.shortcut; track $index) {
+                        <app-kbd>{{ key }}</app-kbd>
+                      }
+                    </div>
+                  } @else if (activeIndex() === entry.flatIndex) {
+                    <app-icon name="arrow-right" class="w-4 h-4 shrink-0 opacity-75" />
+                  }
+                </button>
+              }
+            </div>
+          }
+        }
+      </div>
+
+      <div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-slate-100/50 dark:bg-slate-950/40 border-t border-slate-200/60 dark:border-slate-800/60 text-[11px] font-bold text-slate-400 dark:text-slate-500 select-none shrink-0">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="inline-flex items-center gap-1.5">
+            <app-kbd>↑</app-kbd>
+            <app-kbd>↓</app-kbd>
+            {{ footerLabels().navigate }}
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <app-kbd>↵</app-kbd>
+            {{ footerLabels().select }}
+          </span>
+          <span class="hidden sm:inline-flex items-center gap-1.5">
+            <app-kbd>Esc</app-kbd>
+            {{ footerLabels().close }}
+          </span>
+        </div>
+        <span class="shrink-0">
+          {{ filteredItems().length }} {{ footerLabels().results }}
+        </span>
+      </div>
+    </div>
+  </div>
+}

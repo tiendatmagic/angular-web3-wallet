@@ -1,0 +1,63 @@
+<app-component-doc-shell slug="kbd">
+  <div class="space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div app-card>
+        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+          <app-icon name="keyboard" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.kbd_demo.single_title' | translate }}
+        </h4>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          @for (key of singleKeys; track key) {
+            <kbd app-kbd class="!text-xs !px-2.5 !py-1.5">{{ key }}</kbd>
+          }
+        </div>
+      </div>
+
+      <div app-card>
+        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+          <app-icon name="bolt" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.kbd_demo.combos_title' | translate }}
+        </h4>
+
+        <div class="flex flex-wrap items-center gap-4">
+          @for (combo of combos; track $index) {
+            <div class="inline-flex items-center gap-1.5 bg-slate-100/70 dark:bg-slate-950/40 border border-slate-200/50 dark:border-slate-800/50 rounded-xl px-3 py-2">
+              @for (key of combo; track key; let isLast = $last) {
+                <kbd app-kbd>{{ key }}</kbd>
+                @if (!isLast) {
+                  <span class="text-xs font-bold text-slate-400 select-none">+</span>
+                }
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div app-card>
+      <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
+        <app-icon name="list" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+        {{ 'cards.kbd_demo.table_title' | translate }}
+      </h4>
+
+      <div class="space-y-2 max-w-2xl">
+        @for (row of shortcutRows; track row.labelKey) {
+          <div class="flex items-center justify-between gap-4 rounded-xl bg-slate-100/70 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40 px-4 py-3">
+            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+              {{ row.labelKey | translate }}
+            </span>
+            <div class="inline-flex items-center gap-1 shrink-0">
+              @for (key of row.keys; track key; let isLast = $last) {
+                <app-kbd>{{ key }}</app-kbd>
+                @if (!isLast) {
+                  <span class="text-[11px] font-bold text-slate-400 select-none">+</span>
+                }
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</app-component-doc-shell>

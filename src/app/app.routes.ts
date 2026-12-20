@@ -1,9 +1,19 @@
-import { Routes } from '@angular/router';
+import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
+
+export function homeCategoryMatcher(segments: UrlSegment[]): UrlMatchResult | null {
+  if (segments.length === 1 && segments[0].path === 'home') {
+    return { consumed: segments };
+  }
+  if (segments.length === 2 && segments[0].path === 'home') {
+    return { consumed: segments, posParams: { category: segments[1] } };
+  }
+  return null;
+}
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   {
-    path: 'home',
+    matcher: homeCategoryMatcher,
     loadComponent: () => import('@features/home/home.component').then(m => m.HomeComponent)
   },
   {

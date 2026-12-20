@@ -39,6 +39,7 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
     --dynamic-secondary: #c084fc;
   }
   ```
+  > Lưu ý Cascade: `html.dark` **phải đặt ngoài `@layer base`** (ngay sau `:root` trong `src/styles.scss`) để ghi đè được `:root` khi bật Dark Mode.
 
 ### 2.2. Ánh xạ biến màu & Tokens trong Tailwind CSS v4 `@theme`
 
@@ -199,7 +200,10 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
    - Chuyển màu chữ (`color`), màu/độ dày viền (`border`, `border-color`, `border-width`) hoặc đệm lề (`padding`, `padding-*`) tạo ra chi phí reflow & rasterization đắt đỏ và trễ thị giác.
    - Loại bỏ transition cho `color`, `border` và `padding` giúp phản hồi visual của text, nút bấm và thẻ tức thì và sắc nét.
 3. **Whitelist các thuộc tính được phép transition**:
-   - `transform`, `scale`, `background-color`, `background-image`, `box-shadow`, `opacity`, `width`, `height`, `stroke-dashoffset`, `grid-template-rows`, `left`, `top`, `border-radius`, `filter`. (Tuyệt đối không đưa `color` vào whitelist).
+   - `transform`, `translate`, `scale`, `rotate`, `background-color`, `background-image`, `box-shadow`, `opacity`, `width`, `height`, `stroke-dashoffset`, `grid-template-rows`, `left`, `top`, `border-radius`, `filter`. (Tuyệt đối không đưa `color` vào whitelist).
+4. **Quy tắc Tailwind CSS v4 cho `translate`, `scale`, `rotate`**:
+   - Trong Tailwind v4, các class `translate-*` / `-translate-*`, `scale-*` và `rotate-*` biên dịch ra thuộc tính CSS độc lập (`translate`, `scale`, `rotate`) thay vì `transform`.
+   - Khi dùng `transition-[...]` tùy chỉnh kết hợp với hiệu ứng hover/active/state của các class trên, **bắt buộc** liệt kê đúng thuộc tính tương ứng (`translate`, `scale`, `rotate`), hoặc ưu tiên `transition-transform` (trong Tailwind v4 đã bao gồm đủ `transform, translate, scale, rotate`).
 
 ### 5.2. Hoạt Ảnh Avatar & Avatar Group Motion Standard (Kiến Trúc Chống Giật & Siêu Mượt 60-120fps)
 
@@ -207,7 +211,7 @@ Hệ thống sử dụng cơ chế màu sắc động (Dynamic Theme) cho phép 
 
 - **Kiến Trúc Phân Tách Trigger Container Tĩnh & Motion Canvas**:
   - **Trigger Wrapper (Bên ngoài)**: Thẻ nhận hover (`group/avatar`, `group/stack-item`, `group/stack-counter`) cố định 100% trong luồng layout, không nhận `translate-y` hay `scale`, mở rộng vùng hit-test an toàn `p-1.5 -m-1.5` trên Single Avatar và `hover:z-30` trên Avatar Stack.
-  - **Motion Canvas (Bên trong)**: Thẻ con bên trong đảm nhiệm toàn bộ chuyển động đồ họa với `transform-gpu transition-[transform,scale,box-shadow] duration-500 ease-[cubic-bezier(0.34,1.25,0.64,1)]`.
+  - **Motion Canvas (Bên trong)**: Thẻ con bên trong đảm nhiệm toàn bộ chuyển động đồ họa với `transform-gpu transition-[transform,translate,scale,box-shadow] duration-500 ease-[cubic-bezier(0.34,1.25,0.64,1)]` (Single Avatar bỏ `box-shadow` ở thẻ ngoài vì bóng nằm ở thẻ ảnh bên trong).
   - **Lợi ích cốt lõi**: Do Trigger Wrapper đứng yên tuyệt đối, con trỏ chuột không bao giờ bị rơi ra khỏi Hitbox khi avatar bay lên hay phóng to, triệt tiêu 100% hiện tượng mất/nhận hover lặp vô tận (Boundary Jitter/Flicker Loop) mà vẫn giữ trọn vẹn hiệu ứng nảy bồng bềnh siêu mượt.
 - **GPU Acceleration**: Sử dụng `transform-gpu` chống vỡ pixel / răng cưa khi phóng to.
 - **Đường cong đàn hồi cao cấp (Spring Physics 500ms)**:
@@ -245,7 +249,7 @@ Các bề mặt nổi sử dụng các utility toàn cục trong `src/styles.scs
 
 ```scss
 @utility glass-popover {
-  @apply bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl shadow-lg shadow-slate-900/10 dark:shadow-slate-950/50;
+  @apply bg-white/90 dark:bg-slate-900/85 backdrop-blur-xl shadow-lg shadow-slate-900/10 dark:shadow-slate-950/50;
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
 }
@@ -263,7 +267,7 @@ Các bề mặt nổi sử dụng các utility toàn cục trong `src/styles.scs
 }
 ```
 
-- `glass-popover`: Custom Select, Date Picker, DateTime Range, menu chọn giờ/phút, Dropdown Menu, nested submenu, Language Selector, Network Selector và Account Dropdown.
+- `glass-popover`: Custom Select, Date Picker, DateTime Range, menu chọn giờ/phút, Dropdown Menu, nested submenu, Language Selector, Network Selector, Account Dropdown, Popover / Popconfirm, Command Palette (`Ctrl+K`), dropdown gợi ý của Chip Input, Autocomplete và popover Color Picker (viền đồng bộ `border-slate-200/80 dark:border-slate-800/80`).
 - `glass-dialog`: Modal, Modal Wrapper, Confirm Modal, Drawer, mobile sidebar và modal xem trước File Upload. Trực tiếp áp dụng `bg-white/98 dark:bg-slate-900/95 backdrop-blur-xl` (độ trong suốt chuẩn: Light mode 98%, Dark mode 95%) tạo hiệu ứng kính mờ (Frosted Glass) đồng bộ, không dùng layer con `-z-10` tránh lỗi Stacking Context âm trên Chromium.
 - `glass-header`: sticky header; không dùng shadow cho header.
 
@@ -395,7 +399,8 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
    - **Cấp độ 2 (Sticky Header)**: `sticky top-0 z-40` (Header luôn nổi trên nội dung cuộn trang).
    - **Cấp độ 3 (Desktop Sidebar)**: `fixed inset-y-0 left-0 z-50` (Sidebar cố định lề trái trên Desktop).
    - **Cấp độ 4 (Drawer & Slide-over Panels)**: `fixed inset-0 z-[60]` (Drawer trượt ra từ lề phải, lề trái hoặc đáy màn hình, luôn phủ đè lên trên cả Sidebar và Header).
-   - **Cấp độ 5 (Modal / Dialog / Image Lightbox)**: `fixed inset-0 z-[70]` (Hộp thoại xác nhận, modal form mở ở giữa màn hình, có thể nổi trên Drawer).
+   - **Cấp độ 5 (Modal / Dialog / Image Lightbox / Command Palette)**: `fixed inset-0 z-[70]` (Hộp thoại xác nhận, modal form mở ở giữa màn hình, command palette `Ctrl+K`, có thể nổi trên Drawer).
+   - **Cấp độ 5.5 (Portal Popover / Popconfirm)**: `fixed z-[75]` (Popover/Popconfirm render qua `document.body` portal, luôn nổi gọn trên Drawer và Modal khi kích hoạt từ bên trong).
    - **Cấp độ 6 (Mobile Sidebar Menu)**: `fixed inset-0 z-[80]` (Menu điều hướng trên màn hình cảm ứng/di động).
    - **Cấp độ 7 (Toast Notifications)**: `fixed z-[9999]` (Thông báo hệ thống góc màn hình, luôn hiển thị ở tầng cao nhất).
 
@@ -439,6 +444,70 @@ Nhằm đảm bảo 100% các thành phần cố định (Fixed/Sticky), menu tr
     - **`sm` (Small)**: Container cao `h-[34px] p-0.5 rounded-lg gap-1`, pill `top-0.5 bottom-0.5 rounded-md`, tab item `h-7 px-2.5 rounded-md text-xs gap-1`, icon `w-3.5 h-3.5`, badge `text-[9px] px-1 py-0 rounded`.
     - **`md` (Medium - Mặc định)**: Container cao `h-[42px] p-1 rounded-xl gap-1`, pill `top-1 bottom-1 rounded-lg`, tab item `h-8 px-3.5 rounded-lg text-xs gap-1.5`, icon `w-4 h-4`, badge `text-[10px] px-1.5 py-0.2 rounded-lg`.
     - **`lg` (Large)**: Container cao `h-[50px] p-1.5 rounded-[14px] gap-1.5`, pill `top-1.5 bottom-1.5 rounded-[10px]`, tab item `h-[38px] px-4.5 rounded-[10px] text-sm font-bold gap-2`, icon `w-4.5 h-4.5`, badge `text-xs px-2 py-0.5 rounded-lg`.
+
+---
+
+### 6.14. Popover & Popconfirm (`PopoverComponent`, `PopconfirmComponent`)
+
+- **Kiến trúc Portal**: Render khung nổi bằng `ViewContainerRef.createEmbeddedView` gắn trực tiếp vào `document.body` với `fixed z-[75]` để tránh bị cắt bởi `overflow-hidden` của thẻ/bảng và tránh lỗi lồng `backdrop-filter`.
+- **Đồng bộ hệ thống**: Phối hợp trạng thái mở duy nhất qua `DropdownService` (mở Popover/Popconfirm sẽ tự động đóng Dropdown/Popover khác đang mở).
+- **Bề mặt & Hoạt ảnh**: Dùng `glass-popover`, `animate-popover-in`, `rounded-[15px]`, `border border-slate-200/80 dark:border-slate-800/80` (mũi tên đồng bộ `bg-white/90 dark:bg-slate-900/85`). Hỗ trợ auto-flip theo viewport (`top`, `bottom`, `left`, `right`), mũi tên căn động theo tâm trigger, `trigger: 'click' | 'hover'` (độ trễ rời chuột 120ms), đóng bằng `Esc` hoặc click ra ngoài.
+- **Popconfirm**: Bọc trực tiếp `<app-popover>` (không nhân đôi logic positioning), tái sử dụng `<button app-button size="sm">` và `<app-icon>`, hỗ trợ `variant: 'danger' | 'warning' | 'primary'` và fallback nhãn `common.confirm` / `common.cancel`.
+
+---
+
+### 6.15. Timeline (`TimelineComponent`)
+
+- **Mục đích**: Hiển thị lịch sử giao dịch Web3, nhật ký hoạt động và các mốc sự kiện theo thời gian (khác `app-stepper` vốn dùng cho các bước quy trình thao tác).
+- **Biến thể & Bố cục**: Hỗ trợ `mode: 'left' | 'alternate' | 'right'` (`alternate` tự động thu gọn về `left` trên màn hình `< sm`), `lineStyle: 'solid' | 'dashed'`, `size: 'sm' | 'md'`, trạng thái `pending`, tùy chọn `clickable` (`itemClick`), và template tùy biến `[appTimelineItem]`.
+- **Kế thừa Design Tokens**: Dùng `<app-icon>`, `<app-badge>`, hiệu ứng pulse `animate-step-pulse` cho mốc `active`, flat design không dùng `border-t`.
+
+---
+
+### 6.16. Command Palette (`CommandPaletteComponent`, `CommandPaletteService`)
+
+- **Mục đích & Tích hợp**: Bảng tìm kiếm nhanh và thực thi lệnh bằng bàn phím (`Ctrl+K` / `Cmd+K`), hỗ trợ đồng thời chế độ điều khiển độc lập (`[isOpen]` / `(isOpenChange)`) và chế độ toàn cục (`[useGlobalService]="true"` qua `CommandPaletteService`, gắn sẵn tại `app.html` và nút mở nhanh trên `HeaderComponent`).
+- **Bề mặt & Hoạt ảnh**: Tuân thủ chuẩn Modal Zoom-In (`z-[70]`, backdrop `bg-black/40` + `animate-modal-backdrop-in`/`out`), bề mặt dùng **`glass-popover rounded-[15px] border border-slate-200/80 dark:border-slate-800/80`** (đồng bộ độ trong mờ kính 90% Light / 85% Dark, `blur(24px)` giống `custom-select`, `custom-date-picker`, `dropdown-menu`) kết hợp `animate-modal-in`/`out`.
+- **Kế thừa & Tương tác**: Tái sử dụng `<app-icon>`, `<app-kbd>`, `<app-badge>`, `<app-empty-state>`; hỗ trợ lọc theo `title`/`subtitle`/`group`/`keywords`, điều hướng bằng `↑`/`↓`, chọn bằng `Enter`, đóng bằng `Esc`. Tuân thủ chuẩn placeholder toàn cục (14px, `font-normal`, không ghi đè class kích thước).
+
+---
+
+### 6.17. Chip / Tag Input (`ChipInputComponent`)
+
+- **Mục đích**: Nhập nhiều giá trị ngắn (từ khóa, email, địa chỉ ví, mạng lưới) trong 1 khung form chuẩn `.form-control` (nền `bg-slate-100 dark:bg-slate-950/40`, bo góc `rounded-xl`, viền mảnh và focus ring `var(--color-primary)` / error `rose-500`).
+- **Kế thừa & Tương thích**: Dùng `<app-badge>` để hiển thị chip, `<app-icon name="close">` cho nút xóa, tích hợp đầy đủ `ControlValueAccessor` và `FORM_FIELD_CONTEXT` (`autoId`, `hasError`, `errorId`, `hintId`, `isRequired`).
+- **Tương tác**: Commit bằng `Enter` hoặc ký tự `separators` (mặc định `,`), dán hàng loạt tự tách theo dấu phẩy/xuống dòng, `Backspace` khi input rỗng xóa chip cuối, hỗ trợ `maxTags`, `maxLength`, `allowDuplicates`, `validateFn`. Tuân thủ chuẩn placeholder toàn cục (`14px`, `font-normal`).
+- **Tích hợp Autocomplete (`suggestions`)**: Hỗ trợ `[suggestions]` (chuỗi hoặc `ChipSuggestion[]` kèm `icon`, `subtitle`, `badge`) hiển thị qua dropdown portal (`document.body`, `fixed z-[75]`, `glass-popover`, `border border-slate-200/80 dark:border-slate-800/80`, `animate-popover-in`, đồng bộ `DropdownService`). Tự ẩn tag đã chọn, hỗ trợ `allowCustom`, `suggestionsLoading`, `filterSuggestionsLocally`, điều hướng `↑`/`↓`/`Enter`/`Esc`, và giữ focus khi click chọn nhiều mục liên tiếp.
+
+---
+
+### 6.18. Autocomplete / Combobox (`AutocompleteComponent`)
+
+- **Phân biệt với `CustomSelectComponent`**: Cho phép vừa gõ tự do (`allowCustomValue`) vừa chọn gợi ý, hỗ trợ tìm kiếm async API (`filterLocally="false"`, `debounceMs`, `loading` spinner) và hiển thị option giàu thông tin (`icon`, `label`, `subtitle`, `meta`, `badge`).
+- **Kiến trúc Portal & Đồng bộ**: Render dropdown bằng `ViewContainerRef.createEmbeddedView` gắn `document.body` (`fixed z-[75]`, `glass-popover`, `border border-slate-200/80 dark:border-slate-800/80`, `animate-popover-in`, `rounded-[15px]`), tự đảo lên trên khi sát đáy viewport, phối hợp đóng/mở với `DropdownService`.
+- **Tương tác & Form Integration**: Tích hợp `ControlValueAccessor` và `FORM_FIELD_CONTEXT`, dùng `.form-input` chuẩn, hỗ trợ `↑`/`↓`/`Enter`/`Esc`, nút xóa nhanh `btn-close-sm`.
+
+---
+
+### 6.19. Range Slider (`CustomSliderComponent` — mở rộng 2 đầu kéo)
+
+- **Tương thích ngược**: Giữ nguyên API đơn (`[value]`, `(valueChange)`, `[(ngModel)]` số đơn) khi `range = false`.
+- **Chế độ Range (`range = true`)**: Sử dụng 2 thẻ `<input type="range">` native chồng lớp, tự chọn đầu kéo gần điểm `pointerdown` nhất (`activeThumb` đổi `z-20`/`z-10`), hỗ trợ `[rangeValue]`/`(rangeValueChange)` và `ControlValueAccessor` kiểu `[number, number]`, `[minGap]`, `[showValueLabel]`, và `[marks]`.
+- **Tối ưu Reactivity**: Các input `min`, `max`, `step`, `marks`, `disabled`, `range` đều được backup bằng Signal để `computed()` phản ứng chính xác dưới `ChangeDetectionStrategy.OnPush`.
+
+---
+
+### 6.20. QR Code (`QrCodeComponent` + `qr-encoder.ts`)
+
+- **Không phụ thuộc thư viện ngoài**: Bộ mã hóa thuần TypeScript (`qr-encoder.ts`) tuân thủ chuẩn **ISO/IEC 18004** (Byte mode UTF-8, ECC `L`/`M`/`Q`/`H`, versions 1–10, đã đối chiếu khớp **0 bit lệch** với thư viện tham chiếu).
+- **Hiển thị SVG sắc nét**: Tự chuyển `shape-rendering` giữa `crispEdges` (`dotStyle="square"`) và `geometricPrecision` (`dotStyle="rounded"`). Hỗ trợ logo trung tâm (`showAppLogo` dùng `<app-logo>` hoặc `centerLogoUrl` — khuyến nghị `level="H"`), trạng thái `active` / `loading` / `expired` (kèm nút làm mới), nút `copyable` và `downloadable` (tải SVG).
+
+---
+
+### 6.21. Color Picker (`ColorPickerComponent`)
+
+- **Mục đích**: Chọn màu thương hiệu HSV/HEX và tùy biến trực tiếp hệ thống Dynamic Theme (`--dynamic-primary` / `--dynamic-secondary`).
+- **Kiến trúc & Tái sử dụng**: Hỗ trợ cả chế độ nhúng trực tiếp (`inline="true"`) lẫn chế độ nút gọn bọc trong `<app-popover>` (`glass-popover` portal `z-[75]`, đồng bộ `DropdownService`). Tích hợp `ControlValueAccessor`, `FORM_FIELD_CONTEXT`, bảng màu `presets`, kéo mượt 2D Saturation/Value + thanh Hue, ô nhập HEX chuẩn `.form-input` và nút sao chép HEX.
 
 
 

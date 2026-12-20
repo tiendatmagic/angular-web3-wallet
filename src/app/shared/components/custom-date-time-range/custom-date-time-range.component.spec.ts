@@ -125,4 +125,34 @@ describe('CustomDateTimeRangeComponent', () => {
     expect(component.value().endDate).toBeTruthy();
     expect(component.isOpen()).toBe(false);
   });
+
+  it('should render custom time pickers instead of native selects when showTime is true', () => {
+    component.showTime = true;
+    component.toggleOpen();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('select')).toBeNull();
+    const timePickers = fixture.nativeElement.querySelectorAll('app-time-picker-field');
+    expect(timePickers.length).toBe(2);
+  });
+
+  it('should swap reversed times on the same date and normalize T-separated values', () => {
+    component.showTime = true;
+    component.writeValue({ startDate: '2026-07-10T9:5', endDate: '2026-07-10T18:30' });
+    component.toggleOpen();
+
+    expect(component.startHour()).toBe('09');
+    expect(component.startMinute()).toBe('05');
+
+    component.selectTimeValue('startHour', '19');
+    component.selectTimeValue('startMinute', '00');
+    component.selectTimeValue('endHour', '08');
+    component.selectTimeValue('endMinute', '15');
+
+    component.apply();
+    expect(component.value()).toEqual({
+      startDate: '2026-07-10 08:15',
+      endDate: '2026-07-10 19:00',
+    });
+  });
 });

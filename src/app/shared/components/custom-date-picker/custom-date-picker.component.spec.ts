@@ -90,4 +90,27 @@ describe('CustomDatePickerComponent', () => {
     expect(emitted).toBeTruthy();
     expect(component.isOpen()).toBe(false);
   });
+
+  it('should render custom time picker instead of native select when enableTime is true', () => {
+    component.enableTime = true;
+    component.toggleOpen();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('select')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-time-picker-field')).toBeTruthy();
+  });
+
+  it('should clamp out-of-range hour/minute and reset time on clear', () => {
+    component.enableTime = true;
+    component.toggleOpen();
+    component.onHourChange(99);
+    component.onMinuteChange(-5);
+
+    expect(component.selectedHour()).toBe(23);
+    expect(component.selectedMinute()).toBe(0);
+
+    component.clear(new MouseEvent('click'));
+    expect(component.selectedHour()).toBe(0);
+    expect(component.selectedMinute()).toBe(0);
+  });
 });

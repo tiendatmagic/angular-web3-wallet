@@ -1,0 +1,96 @@
+<app-component-doc-shell slug="time-picker-field">
+  <div class="space-y-6">
+    <div app-card>
+      <div class="space-y-1 mb-5">
+        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+          <app-icon name="clock" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.time_picker_demo.states_title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500">
+          {{ 'cards.time_picker_demo.states_desc' | translate }}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-2xl">
+        <app-form-field [label]="'cards.time_picker_demo.standard_label' | translate">
+          <div class="w-[128px]">
+            <app-time-picker-field
+              [hour]="standardHour()"
+              [minute]="standardMinute()"
+              (hourChange)="standardHour.set($event)"
+              (minuteChange)="standardMinute.set($event)"
+            />
+          </div>
+        </app-form-field>
+
+        <app-form-field [label]="'cards.time_picker_demo.compact_label' | translate">
+          <div class="w-[128px]">
+            <app-time-picker-field
+              [compact]="true"
+              [hour]="compactHour()"
+              [minute]="compactMinute()"
+              (hourChange)="compactHour.set($event)"
+              (minuteChange)="compactMinute.set($event)"
+            />
+          </div>
+        </app-form-field>
+
+        <app-form-field [label]="'cards.time_picker_demo.disabled_label' | translate">
+          <div class="w-[128px]">
+            <app-time-picker-field hour="23" minute="59" [disabled]="true" />
+          </div>
+        </app-form-field>
+      </div>
+
+      <div class="mt-5 text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2.5 inline-flex flex-wrap gap-x-5 gap-y-1">
+        <span>standard = "{{ standardHour() }}:{{ standardMinute() }}"</span>
+        <span>compact = "{{ compactHour() }}:{{ compactMinute() }}"</span>
+      </div>
+    </div>
+
+    <div app-card>
+      <div class="space-y-1 mb-5">
+        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2">
+          <app-icon name="calendar" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+          {{ 'cards.time_picker_demo.range_title' | translate }}
+        </h4>
+        <p class="text-xs text-slate-400 dark:text-slate-500">
+          {{ 'cards.time_picker_demo.range_desc' | translate }}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-end gap-4 mb-5">
+        <app-form-field [label]="'cards.time_picker_demo.start_label' | translate" class="!w-auto">
+          <div class="w-[128px]">
+            <app-time-picker-field
+              [hour]="startHour()"
+              [minute]="startMinute()"
+              (hourChange)="startHour.set($event)"
+              (minuteChange)="startMinute.set($event)"
+            />
+          </div>
+        </app-form-field>
+
+        <span class="pb-2.5 text-slate-400 font-bold select-none">—</span>
+
+        <app-form-field [label]="'cards.time_picker_demo.end_label' | translate" class="!w-auto">
+          <div class="w-[128px]">
+            <app-time-picker-field
+              [hour]="endHour()"
+              [minute]="endMinute()"
+              (hourChange)="endHour.set($event)"
+              (minuteChange)="endMinute.set($event)"
+            />
+          </div>
+        </app-form-field>
+      </div>
+
+      <app-alert
+        type="info"
+        size="sm"
+        [dismissible]="false"
+        [message]="'cards.time_picker_demo.tip_text' | translate"
+      />
+    </div>
+  </div>
+</app-component-doc-shell>

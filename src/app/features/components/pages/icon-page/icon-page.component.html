@@ -1,0 +1,88 @@
+<app-component-doc-shell slug="icon">
+  <div app-card class="space-y-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="flex-1 max-w-md">
+        <app-custom-search-input
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          [placeholder]="'cards.icon_demo.search_placeholder' | translate"
+          [clearable]="true"
+        />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5">
+        <div class="w-44 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="form-label">{{ 'cards.icon_demo.stroke_label' | translate }}</span>
+            <span class="text-xs font-mono font-bold text-primary">{{ strokeWidth() }}</span>
+          </div>
+          <app-custom-slider
+            [min]="1"
+            [max]="3"
+            [step]="0.5"
+            [value]="strokeWidth()"
+            (valueChange)="strokeWidth.set($event)"
+          />
+        </div>
+
+        <app-badge variant="primary" size="md">
+          {{ filteredIcons().length }} / {{ totalIcons }} {{ 'cards.icon_demo.total_label' | translate }}
+        </app-badge>
+      </div>
+    </div>
+
+    @if (filteredIcons().length > 0) {
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3">
+        @for (iconName of filteredIcons(); track iconName) {
+          <button
+            type="button"
+            (click)="copyIcon(iconName)"
+            class="group flex flex-col items-center justify-center gap-2.5 p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-950/40 border border-slate-200/50 dark:border-slate-800/50 hover:bg-white dark:hover:bg-slate-900 hover:border-primary/40 hover:shadow-md active:scale-95 transform-gpu transition-[transform,scale,background-color,box-shadow] duration-150 cursor-pointer select-none"
+          >
+            @if (iconName === 'progress-circle') {
+              <app-icon
+                name="progress-circle"
+                viewBox="0 0 100 100"
+                [radius]="40"
+                [strokeWidth]="10"
+                [dashArray]="251"
+                [dashOffset]="75"
+                trackClass="stroke-slate-300 dark:stroke-slate-700"
+                valueClass="stroke-primary"
+                class="w-6 h-6"
+              />
+            } @else if (iconName === 'progress-semicircle') {
+              <app-icon
+                name="progress-semicircle"
+                viewBox="0 0 100 58"
+                [strokeWidth]="10"
+                [dashArray]="126"
+                [dashOffset]="38"
+                trackClass="stroke-slate-300 dark:stroke-slate-700"
+                valueClass="stroke-primary"
+                class="w-7 h-5"
+              />
+            } @else {
+              <app-icon
+                [name]="iconName"
+                [strokeWidth]="strokeWidth()"
+                class="w-6 h-6 text-slate-700 dark:text-slate-200 group-hover:text-primary group-hover:scale-110 transform-gpu transition-transform duration-150"
+              />
+            }
+            <span class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 group-hover:text-primary truncate max-w-full">
+              {{ iconName }}
+            </span>
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="py-10">
+        <app-empty-state
+          iconName="search"
+          [title]="'cards.icon_demo.empty_title' | translate"
+          [description]="'cards.icon_demo.empty_desc' | translate"
+        />
+      </div>
+    }
+  </div>
+</app-component-doc-shell>

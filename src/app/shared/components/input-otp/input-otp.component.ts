@@ -480,7 +480,7 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
   }
 
   getWaveAnimationDelay(index: number): number {
-    return this.isCompletedWaveSignal() ? this.waveBaseDelayMs + index * 45 : 0;
+    return this.isCompletedWaveSignal() ? this.waveBaseDelayMs + index * 55 : 0;
   }
 
   hasValueAt(index: number): boolean {
@@ -786,7 +786,7 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
     if (this.waveTimer) clearTimeout(this.waveTimer);
     this.waveBaseDelayMs = baseDelayMs;
     this.isCompletedWaveSignal.set(true);
-    const totalDuration = baseDelayMs + this.lengthSignal() * 45 + 600;
+    const totalDuration = baseDelayMs + this.lengthSignal() * 55 + 680;
     this.waveTimer = setTimeout(() => {
       this.isCompletedWaveSignal.set(false);
       this.waveTimer = null;
