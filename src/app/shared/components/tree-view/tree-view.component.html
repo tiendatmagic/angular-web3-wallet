@@ -7,7 +7,7 @@
   }
 
   @if (visibleRows().length === 0) {
-    <div class="py-6 text-center text-xs font-bold text-slate-400 dark:text-slate-500 select-none">
+    <div class="py-6 text-center text-xs font-medium text-slate-400 dark:text-slate-500 select-none">
       {{ emptyText() }}
     </div>
   } @else {
@@ -22,9 +22,9 @@
           [ngClass]="[
             row.node.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
             isSelected(row.node)
-              ? 'bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 text-[var(--color-primary)] font-extrabold'
+              ? 'bg-[var(--color-primary)]/10 dark:bg-[var(--color-primary)]/20 text-[var(--color-primary)] font-medium'
               : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
-          ]"
+ ]"
           (click)="onRowClick(row.node)"
         >
           @if (row.hasChildren) {
@@ -38,7 +38,6 @@
                 name="chevron-right"
                 class="w-3.5 h-3.5 transition-transform duration-150 ease-out"
                 [class.rotate-90]="row.expanded"
-                strokeWidth="2.5"
               />
             </button>
           } @else {
@@ -66,7 +65,6 @@
                   ? 'text-[var(--color-primary)]'
                   : 'text-slate-400 dark:text-slate-500'
               "
-              strokeWidth="2"
             />
           }
 

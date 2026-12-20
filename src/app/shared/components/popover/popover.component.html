@@ -14,7 +14,7 @@
   <div
     role="dialog"
     [class]="
-      'fixed z-[75] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] text-slate-800 dark:text-slate-100 ' +
+      'fixed z-[75] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-xl text-slate-800 dark:text-slate-100 ' +
       motionClass +
       ' ' +
       widthClass +
@@ -46,7 +46,7 @@
       <div class="relative flex items-start justify-between gap-2 px-4 pt-3.5 pb-1">
         <div class="min-w-0 flex-1">
           @if (title) {
-            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+            <h4 class="text-sm font-medium text-slate-900 dark:text-white leading-snug">
               {{ title }}
             </h4>
           }
@@ -63,7 +63,7 @@
             (click)="closePopover(true)"
             [attr.aria-label]="'common.close' | translate"
           >
-            <app-icon name="close" class="w-3.5 h-3.5" strokeWidth="2.5" />
+            <app-icon name="close" class="w-3.5 h-3.5" />
           </button>
         }
       </div>

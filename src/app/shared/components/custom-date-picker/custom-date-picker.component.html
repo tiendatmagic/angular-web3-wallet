@@ -31,7 +31,7 @@
     <div
       animate.leave="animate-popover-out"
       [ngStyle]="popoverStyle"
-      class="date-picker-popover dropdown-menu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-4 flex flex-col gap-4 select-none"
+      class="date-picker-popover dropdown-menu-popover glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-xl p-4 flex flex-col gap-4 select-none"
       (click)="$event.stopPropagation()"
     >
       @if (showPresets) {
@@ -48,7 +48,7 @@
               [class.text-white]="selectedPresetDays() === p.days"
               [class.shadow-sm]="selectedPresetDays() === p.days"
               [class.shadow-[var(--color-primary)]/20]="selectedPresetDays() === p.days"
-              [class.font-bold]="selectedPresetDays() === p.days"
+              [class.font-medium]="selectedPresetDays() === p.days"
               [class.bg-slate-100]="selectedPresetDays() !== p.days"
               [class.dark:bg-slate-800/60]="selectedPresetDays() !== p.days"
               [class.border-slate-200/60]="selectedPresetDays() !== p.days"
@@ -80,14 +80,14 @@
               <button
                 type="button"
                 (click)="openMonthView($event)"
-                class="px-2 py-1 rounded-lg text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
+                class="px-2 py-1 rounded-lg text-sm font-medium text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
               >
                 {{ currentMonthName() }}
               </button>
               <button
                 type="button"
                 (click)="openYearView($event)"
-                class="px-2 py-1 rounded-lg text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
+                class="px-2 py-1 rounded-lg text-sm font-medium text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
               >
                 {{ currentYear() }}
               </button>
@@ -95,12 +95,12 @@
               <button
                 type="button"
                 (click)="openYearView($event)"
-                class="px-2.5 py-1 rounded-lg text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
+                class="px-2.5 py-1 rounded-lg text-sm font-medium text-slate-800 dark:text-slate-200 tracking-wide hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[var(--color-primary)] active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none whitespace-nowrap"
               >
                 {{ currentYear() }}
               </button>
             } @else {
-              <span class="px-2.5 py-1 text-sm font-extrabold text-slate-800 dark:text-slate-200 tracking-wide select-none whitespace-nowrap">
+              <span class="px-2.5 py-1 text-sm font-medium text-slate-800 dark:text-slate-200 tracking-wide select-none whitespace-nowrap">
                 {{ yearRangeLabel() }}
               </span>
             }
@@ -118,7 +118,7 @@
         @if (viewMode() === 'days') {
           <div class="grid grid-cols-7 gap-0.5 text-center mb-2 select-none">
             @for (day of weekdays; track day) {
-              <span class="text-xs font-bold text-[var(--color-primary)]/70 py-1 select-none">
+              <span class="text-xs font-medium text-[var(--color-primary)]/70 py-1 select-none">
                 {{ day }}
               </span>
             }
@@ -136,7 +136,7 @@
                     type="button"
                     (click)="selectDate(day, $event)"
                     [disabled]="isDateDisabled(day)"
-                    class="relative z-10 w-full h-full flex items-center justify-center text-sm font-bold rounded-full transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
+                    class="relative z-10 w-full h-full flex items-center justify-center text-sm font-medium rounded-full transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
                     [class.text-slate-300]="
                       !isCurrentMonth(day) && !isSelected(day) && !isDateDisabled(day)
                     "
@@ -152,7 +152,7 @@
                     [class.hover:bg-slate-100]="!isSelected(day) && !isDateDisabled(day)"
                     [class.dark:hover:bg-slate-800]="!isSelected(day) && !isDateDisabled(day)"
                     [class.cursor-pointer]="!isDateDisabled(day)"
-                    [class.font-extrabold]="isSelected(day)"
+                    [class.font-medium]="isSelected(day)"
                     [class.bg-[var(--color-primary)]]="isSelected(day)"
                     [class.!text-white]="isSelected(day)"
                     [class.shadow-md]="isSelected(day)"
@@ -179,12 +179,12 @@
                   type="button"
                   (click)="selectMonth(m.index, $event)"
                   [disabled]="isMonthDisabled(m.index)"
-                  class="h-12 px-2 rounded-[12px] text-sm font-bold flex items-center justify-center whitespace-nowrap transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
+                  class="h-12 px-2 rounded-[12px] text-sm font-medium flex items-center justify-center whitespace-nowrap transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
                   [class.bg-[var(--color-primary)]]="currentMonth() === m.index"
                   [class.!text-white]="currentMonth() === m.index"
                   [class.shadow-md]="currentMonth() === m.index"
                   [class.shadow-[var(--color-primary)]/30]="currentMonth() === m.index"
-                  [class.font-extrabold]="currentMonth() === m.index"
+                  [class.font-medium]="currentMonth() === m.index"
                   [class.text-slate-700]="currentMonth() !== m.index && !isMonthDisabled(m.index)"
                   [class.dark:text-slate-300]="currentMonth() !== m.index && !isMonthDisabled(m.index)"
                   [class.hover:bg-slate-100]="currentMonth() !== m.index && !isMonthDisabled(m.index)"
@@ -211,12 +211,12 @@
                   type="button"
                   (click)="selectYear(year, $event)"
                   [disabled]="isYearDisabled(year)"
-                  class="h-12 px-2 rounded-[12px] text-sm font-bold flex items-center justify-center whitespace-nowrap transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
+                  class="h-12 px-2 rounded-[12px] text-sm font-medium flex items-center justify-center whitespace-nowrap transition-[transform,scale,background-color,box-shadow] duration-150 select-none"
                   [class.bg-[var(--color-primary)]]="currentYear() === year"
                   [class.!text-white]="currentYear() === year"
                   [class.shadow-md]="currentYear() === year"
                   [class.shadow-[var(--color-primary)]/30]="currentYear() === year"
-                  [class.font-extrabold]="currentYear() === year"
+                  [class.font-medium]="currentYear() === year"
                   [class.text-slate-700]="currentYear() !== year && !isYearDisabled(year)"
                   [class.dark:text-slate-300]="currentYear() !== year && !isYearDisabled(year)"
                   [class.hover:bg-slate-100]="currentYear() !== year && !isYearDisabled(year)"
@@ -239,7 +239,7 @@
           class="pt-3.5 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between gap-2 select-none"
         >
           <div
-            class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-bold select-none min-w-0"
+            class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium select-none min-w-0"
           >
             <span class="flex items-center gap-1 whitespace-nowrap shrink-0 select-none">
               <app-icon name="clock" class="w-3.5 h-3.5 text-[var(--color-primary)] shrink-0" />

@@ -72,16 +72,16 @@ export class SplitButtonComponent {
     const base = `split-btn-group select-none${disabledCls}`;
     switch (this.variant) {
       case 'primary':
-        return `${base} bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] text-white shadow-sm shadow-[var(--color-primary)]/20`;
+        return `${base} bg-[var(--color-primary)] text-white`;
       case 'danger':
-        return `${base} bg-rose-500 text-white shadow-sm shadow-rose-500/20`;
+        return `${base} bg-rose-600 text-white`;
       case 'success':
-        return `${base} bg-emerald-500 text-white shadow-sm shadow-emerald-500/20`;
+        return `${base} bg-emerald-600 text-white`;
       case 'secondary':
-        return `${base} bg-primary/[0.08] border border-primary/[0.20] text-primary dark:bg-primary/[0.15] dark:border-primary/[0.35] shadow-xs`;
+        return `${base} bg-slate-100 border border-slate-900/8 text-slate-900 dark:bg-slate-800 dark:border-white/8 dark:text-slate-100`;
       case 'outline':
       default:
-        return `${base} bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 shadow-xs`;
+        return `${base} bg-[var(--surface-card)] border border-slate-900/10 dark:border-white/10 text-slate-700 dark:text-slate-200`;
     }
   }
 
@@ -90,12 +90,11 @@ export class SplitButtonComponent {
       case 'primary':
       case 'danger':
       case 'success':
-        return 'w-px self-stretch my-2 shrink-0 bg-white/30';
+        return 'w-px self-stretch my-2 shrink-0 bg-white/25';
       case 'secondary':
-        return 'w-px self-stretch my-2 shrink-0 bg-primary/25 dark:bg-primary/40';
       case 'outline':
       default:
-        return 'w-px self-stretch my-2 shrink-0 bg-slate-200 dark:bg-slate-700';
+        return 'w-px self-stretch my-2 shrink-0 bg-slate-900/10 dark:bg-white/10';
     }
   }
 
@@ -106,10 +105,10 @@ export class SplitButtonComponent {
       case 'success':
         return 'hover:bg-white/12 active:bg-black/10';
       case 'secondary':
-        return 'hover:bg-primary/[0.15] dark:hover:bg-primary/[0.22] active:bg-primary/[0.20] dark:active:bg-primary/[0.28]';
+        return 'hover:bg-slate-200/80 dark:hover:bg-slate-700 active:bg-slate-300/70 dark:active:bg-slate-600';
       case 'outline':
       default:
-        return 'hover:bg-slate-50 dark:hover:bg-slate-800/80 active:bg-slate-100 dark:active:bg-slate-800';
+        return 'hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200/70 dark:active:bg-slate-700';
     }
   }
 
@@ -151,11 +150,11 @@ export class SplitButtonComponent {
   }
 
   public get primaryButtonClass(): string {
-    return `inline-flex items-center justify-center font-bold whitespace-nowrap rounded-l-[11px] cursor-pointer select-none transition-[background-color,opacity] duration-150 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset ${this.focusRingClass} ${this.segmentHeightPaddingClass} ${this.hoverSurfaceClass}`;
+    return `inline-flex items-center justify-center font-medium whitespace-nowrap rounded-l-[7px] cursor-pointer select-none transition-[background-color,opacity] duration-150 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset ${this.focusRingClass} ${this.segmentHeightPaddingClass} ${this.hoverSurfaceClass}`;
   }
 
   public get toggleButtonClass(): string {
-    return `inline-flex items-center justify-center rounded-r-[11px] cursor-pointer select-none transition-[background-color,opacity] duration-150 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset ${this.focusRingClass} self-stretch ${this.togglePaddingClass} ${this.hoverSurfaceClass}`;
+    return `inline-flex items-center justify-center rounded-r-[7px] cursor-pointer select-none transition-[background-color,opacity] duration-150 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset ${this.focusRingClass} self-stretch ${this.togglePaddingClass} ${this.hoverSurfaceClass}`;
   }
 
   public onPrimaryClick(event: MouseEvent): void {

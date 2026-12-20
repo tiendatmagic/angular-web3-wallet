@@ -48,8 +48,8 @@
           (input)="onHexInput($event)"
           (blur)="onHexBlur()"
           maxlength="7"
-          placeholder="#ff00dd"
-          class="form-input !h-9 font-mono uppercase tracking-wide flex-1 min-w-0"
+          placeholder="#2563eb"
+          class="form-input !h-9 font-mono flex-1 min-w-0"
           autocomplete="off"
           spellcheck="false"
         />
@@ -74,7 +74,7 @@
             [disabled]="disabled"
             (click)="selectPreset(preset)"
             [attr.aria-label]="('cards.color_picker.select_color_aria' | translate) + ' ' + preset"
-            class="h-6 rounded-lg border border-slate-200/60 dark:border-slate-800/60 cursor-pointer select-none transition-[transform,scale,box-shadow] duration-150 hover:scale-105 active:scale-95 flex items-center justify-center disabled:cursor-not-allowed"
+            class="h-6 rounded-md border border-slate-900/10 dark:border-white/10 cursor-pointer select-none transition-[box-shadow] duration-150 active:scale-[0.98] flex items-center justify-center disabled:cursor-not-allowed"
             [style.backgroundColor]="preset"
             [class.ring-2]="isPresetActive(preset)"
             [class.ring-offset-1]="isPresetActive(preset)"
@@ -82,7 +82,7 @@
             [class.dark:ring-offset-slate-900]="isPresetActive(preset)"
           >
             @if (isPresetActive(preset)) {
-              <app-icon name="check" class="w-3.5 h-3.5 text-white drop-shadow-xs" strokeWidth="3" />
+              <app-icon name="check" class="w-3.5 h-3.5 text-white" />
             }
           </button>
         }
@@ -92,7 +92,7 @@
 </ng-template>
 
 @if (inline) {
-  <div class="p-4 rounded-[15px] bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 shadow-xs w-full max-w-[280px] min-w-0">
+  <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 shadow-xs w-full max-w-[280px] min-w-0">
     <ng-container *ngTemplateOutlet="pickerBody"></ng-container>
   </div>
 } @else {
@@ -109,7 +109,7 @@
       [id]="resolvedId()"
       [disabled]="disabled"
       [attr.aria-expanded]="isOpen()"
-      class="h-[42px] px-3 rounded-xl bg-slate-100 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40 hover:bg-slate-200/70 dark:hover:bg-slate-900/70 flex items-center gap-2.5 cursor-pointer select-none transition-[transform,scale,background-color,box-shadow] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+      class="h-10 px-3 rounded-xl bg-slate-100 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40 hover:bg-slate-200/70 dark:hover:bg-slate-900/70 flex items-center gap-2.5 cursor-pointer select-none transition-[transform,scale,background-color,box-shadow] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
       [class.!border-primary]="isOpen()"
       [class.ring-1]="isOpen()"
       [class.ring-primary/20]="isOpen()"
@@ -118,7 +118,7 @@
         class="w-6 h-6 rounded-lg border border-black/10 dark:border-white/15 shrink-0 shadow-2xs"
         [style.backgroundColor]="hexSignal()"
       ></span>
-      <span class="font-mono text-xs font-extrabold uppercase text-slate-700 dark:text-slate-200">
+      <span class="font-mono text-xs font-medium uppercase text-slate-700 dark:text-slate-200">
         {{ triggerLabel || hexSignal() }}
       </span>
       <app-icon

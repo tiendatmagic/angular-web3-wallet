@@ -123,7 +123,7 @@ describe('SidebarComponent', () => {
     stateService.toggleSidebarCollapse();
     fixture.detectChanges();
 
-    expect(aside.classList.contains('w-20')).toBe(true);
+    expect(aside.classList.contains('w-16')).toBe(true);
     expect(navLabels[0].className).not.toContain('opacity-');
     expect(navLabels[0].getAttribute('aria-hidden')).toBe('true');
     expect(storage.get('angular_web3_sidebar_collapsed')).toBeUndefined();
@@ -148,7 +148,7 @@ describe('SidebarComponent', () => {
 
   it('keeps transition durations strictly under 300ms', () => {
     const aside = fixture.nativeElement.querySelector('aside') as HTMLElement;
-    expect(aside.className).toContain('duration-[240ms]');
+    expect(aside.className).toContain('duration-200');
     expect(aside.className).not.toContain('duration-300');
     expect(aside.className).not.toContain('transition-all');
     expect(aside.className).not.toContain('transition-colors');

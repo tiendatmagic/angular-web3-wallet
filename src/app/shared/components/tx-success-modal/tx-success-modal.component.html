@@ -7,12 +7,12 @@
     <div
       class="relative w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-500 border-2 border-emerald-500/30 flex items-center justify-center shadow-[0_0_35px_rgba(16,185,129,0.25)] ring-4 ring-emerald-500/10 animate-scale-up"
     >
-      <app-icon name="check-circle" class="w-8 h-8" strokeWidth="2.5" />
+      <app-icon name="check-circle" class="w-8 h-8" />
     </div>
   </div>
 
   <div class="space-y-1 animate-fade-up-in" style="animation-delay: 45ms">
-    <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">
+    <h3 class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white tracking-tight">
       @if (customTitle()) {
         {{ customTitle() }}
       } @else {
@@ -35,28 +35,28 @@
     >
       @if (amount()) {
         <div class="flex items-center justify-between gap-2">
-          <span class="font-bold text-slate-400 dark:text-slate-500 select-none">
+          <span class="font-medium text-slate-400 dark:text-slate-500 select-none">
             {{ 'showcase.tx_modal_amount' | translate }}
           </span>
-          <span class="font-extrabold text-slate-900 dark:text-white text-sm">
-            {{ amount() }} <span class="text-primary font-bold">{{ symbol() }}</span>
+          <span class="font-medium text-slate-900 dark:text-white text-sm">
+            {{ amount() }} <span class="text-primary font-medium">{{ symbol() }}</span>
           </span>
         </div>
       }
 
       @if (toAddress()) {
         <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/40 dark:border-slate-800/40">
-          <span class="font-bold text-slate-400 dark:text-slate-500 select-none">
+          <span class="font-medium text-slate-400 dark:text-slate-500 select-none">
             {{ 'showcase.tx_modal_recipient' | translate }}
           </span>
-          <span class="font-mono font-bold text-slate-700 dark:text-slate-200 truncate max-w-[210px] text-right">
+          <span class="font-mono font-medium text-slate-700 dark:text-slate-200 truncate max-w-[210px] text-right">
             {{ toAddress() }}
           </span>
         </div>
       }
 
       <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/40 dark:border-slate-800/40">
-        <span class="font-bold text-slate-400 dark:text-slate-500 select-none">
+        <span class="font-medium text-slate-400 dark:text-slate-500 select-none">
           {{ 'showcase.tx_modal_network' | translate }}
         </span>
         <div class="flex items-center gap-1.5">
@@ -72,16 +72,16 @@
     style="animation-delay: 135ms"
   >
     <div class="flex items-center justify-between gap-2">
-      <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 select-none">
+      <span class="text-[11px] font-medium  text-slate-500 dark:text-slate-400 select-none">
         {{ 'showcase.tx_modal_hash_label' | translate }}
       </span>
 
       <button
         type="button"
         (click)="copyTxHash()"
-        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-[background-color,transform,scale] duration-200 active:scale-95 text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 select-none cursor-pointer"
+        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-[background-color,transform,scale] duration-200 active:scale-95 text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 select-none cursor-pointer"
       >
-        <app-icon [name]="isCopied() ? 'check' : 'copy'" class="w-3.5 h-3.5" strokeWidth="2.5" />
+        <app-icon [name]="isCopied() ? 'check' : 'copy'" class="w-3.5 h-3.5" />
         <span>{{ isCopied() ? ('common.copied' | translate) : ('common.copy' | translate) }}</span>
       </button>
     </div>
@@ -98,7 +98,7 @@
           [href]="explorerUrl()"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-xs font-extrabold text-primary hover:text-primary/80 hover:underline select-none"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary/80 hover:underline select-none"
         >
           <span>{{ 'showcase.tx_modal_view_explorer' | translate: { explorer: explorerName() } }}</span>
           <app-icon name="external-link" class="w-3.5 h-3.5" />
@@ -114,7 +114,7 @@
       size="md"
       type="button"
       (click)="close()"
-      class="w-full shadow-lg shadow-primary/25 font-bold"
+      class="w-full shadow-lg font-medium"
     >
       @if (customConfirmText()) {
         {{ customConfirmText() }}

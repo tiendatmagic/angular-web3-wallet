@@ -1,12 +1,12 @@
 <aside
-  class="sticky top-0 z-50 h-[100dvh] shrink-0 bg-white dark:bg-slate-950 border-r border-slate-200/50 dark:border-slate-900/50 hidden md:flex flex-col shadow-sm select-none overflow-visible transition-[width] duration-[240ms] ease-[cubic-bezier(0.2,0,0,1)] group/sidebar"
+  class="sticky top-0 z-50 h-[100dvh] shrink-0 bg-[var(--surface-deepest)] border-r border-slate-900/8 dark:border-white/8 hidden md:flex flex-col select-none overflow-visible transition-[width] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group/sidebar"
   [class.w-64]="!stateService.isSidebarCollapsed()"
-  [class.w-20]="stateService.isSidebarCollapsed()"
+  [class.w-16]="stateService.isSidebarCollapsed()"
 >
   <button
     type="button"
     (click)="stateService.toggleSidebarCollapse()"
-    class="absolute -right-3.5 top-8 sm:top-10 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md flex items-center justify-center cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-primary transition-[transform,scale,background-color,box-shadow] duration-150 active:scale-95 hover:scale-105"
+    class="absolute -right-3 top-5 z-10 w-6 h-6 rounded-md bg-[var(--surface-card)] border border-slate-900/10 dark:border-white/10 shadow-[0_1px_2px_rgba(0,0,0,0.05)] dark:shadow-none flex items-center justify-center cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-[var(--text-primary)] transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
     [appTooltip]="
       (stateService.isSidebarCollapsed() ? 'showcase.expand_sidebar' : 'showcase.collapse_sidebar')
         | translate
@@ -20,7 +20,7 @@
   >
     <app-icon
       name="chevron-left"
-      class="w-4 h-4 transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0,0,1)] shrink-0 origin-center"
+      class="w-3.5 h-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 origin-center"
       [class.rotate-180]="stateService.isSidebarCollapsed()"
     />
   </button>
@@ -28,23 +28,18 @@
   <div class="flex flex-col h-full w-full overflow-hidden">
     <a
       routerLink="/"
-      class="h-16 sm:h-20 flex items-center px-[18px] gap-3 border-b border-slate-200/50 dark:border-slate-900/50 cursor-pointer shrink-0 overflow-hidden"
+      class="h-16 flex items-center px-4 gap-3 border-b border-slate-900/8 dark:border-white/8 cursor-pointer shrink-0 overflow-hidden"
     >
-      <app-logo class="w-11 h-11 shrink-0" />
+      <app-logo class="w-8 h-8 shrink-0" />
       <div
         class="flex flex-col flex-1 min-w-0 select-none overflow-hidden"
         [class.pointer-events-none]="stateService.isSidebarCollapsed()"
         [attr.aria-hidden]="stateService.isSidebarCollapsed() ? 'true' : null"
       >
-        <span
-          class="block truncate text-base font-black tracking-tight leading-none text-slate-800 dark:text-white mb-1.5"
-        >
-          <span class="text-primary">Angular</span>
-          <span class="text-secondary">Web3</span>
+        <span class="block truncate text-[15px] font-medium leading-tight text-[var(--text-primary)]">
+          AngularWeb3
         </span>
-        <span
-          class="block truncate text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest leading-none"
-        >
+        <span class="block truncate text-xs font-normal text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
           {{ 'nav.tagline' | translate }}
         </span>
       </div>
@@ -52,14 +47,14 @@
 
     <nav
       #desktopNavEl
-      class="relative flex-1 py-6 px-4 space-y-1.5 overflow-y-auto overflow-x-hidden no-scrollbar"
+      class="relative flex-1 py-4 px-3 space-y-1 overflow-y-auto overflow-x-hidden no-scrollbar"
     >
       @if (isSidebarAnimationEnabled() && indicatorStyle().ready) {
         <div
-          class="sidebar-menu-pill absolute rounded-xl bg-primary/10 pointer-events-none z-0"
+          class="sidebar-menu-pill absolute rounded-lg bg-[var(--surface-card)] border border-slate-900/8 dark:border-white/8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] pointer-events-none z-0"
           [class.transition-[top,height,left,width]]="indicatorStyle().animated"
-          [class.duration-[240ms]]="indicatorStyle().animated"
-          [class.ease-[cubic-bezier(0.2,0,0,1)]]="indicatorStyle().animated"
+          [class.duration-200]="indicatorStyle().animated"
+          [class.ease-[cubic-bezier(0.22,1,0.36,1)]]="indicatorStyle().animated"
           [class.opacity-0]="!indicatorStyle().ready"
           [class.opacity-100]="indicatorStyle().ready"
           [style.top]="indicatorStyle().top"
@@ -77,22 +72,32 @@
           [routerLinkActiveOptions]="{ exact: !!item.exact }"
           routerLinkActive=""
           (click)="onNavItemClick(idx)"
-          class="relative z-10 flex items-center w-full h-11 rounded-xl font-semibold text-sm transition-[background-color] duration-150 cursor-pointer overflow-hidden"
+          class="relative z-10 flex items-center w-full h-9 rounded-lg text-sm transition-[background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer overflow-hidden"
           [class.text-slate-600]="!rla.isActive"
           [class.dark:text-slate-400]="!rla.isActive"
-          [class.text-primary]="rla.isActive"
-          [class.font-extrabold]="rla.isActive"
-          [class.bg-primary/10]="rla.isActive && !isSidebarAnimationEnabled()"
-          [class.hover:bg-slate-100]="!rla.isActive && !isSidebarAnimationEnabled()"
-          [class.dark:hover:bg-slate-800/50]="!rla.isActive && !isSidebarAnimationEnabled()"
+          [class.font-normal]="!rla.isActive"
+          [class.text-[var(--text-primary)]]="rla.isActive"
+          [class.font-medium]="rla.isActive"
+          [class.bg-[var(--surface-card)]]="rla.isActive && !isSidebarAnimationEnabled()"
+          [class.border]="rla.isActive && !isSidebarAnimationEnabled()"
+          [class.border-slate-900/8]="rla.isActive && !isSidebarAnimationEnabled()"
+          [class.dark:border-white/8]="rla.isActive && !isSidebarAnimationEnabled()"
+          [class.hover:bg-slate-200/60]="!rla.isActive && !isSidebarAnimationEnabled()"
+          [class.dark:hover:bg-white/5]="!rla.isActive && !isSidebarAnimationEnabled()"
           [appTooltip]="item.labelKey | translate"
           tooltipPlacement="right"
           [tooltipDelay]="60"
           [tooltipDisabled]="!stateService.isSidebarCollapsed()"
           [attr.aria-label]="stateService.isSidebarCollapsed() ? (item.labelKey | translate) : null"
         >
-          <div class="w-12 h-11 shrink-0 flex items-center justify-center">
-            <app-icon [name]="item.icon" class="w-5 h-5 shrink-0" />
+          <div class="w-10 h-9 shrink-0 flex items-center justify-center">
+            <app-icon
+              [name]="item.icon"
+              class="w-4 h-4 shrink-0"
+              [class.text-[var(--color-primary)]]="rla.isActive"
+              [class.text-slate-500]="!rla.isActive"
+              [class.dark:text-slate-400]="!rla.isActive"
+            />
           </div>
           <span
             class="flex-1 min-w-0 truncate pr-2"
@@ -105,16 +110,16 @@
     </nav>
 
     <div
-      class="relative border-t border-slate-200/50 dark:border-slate-900/50 bg-slate-100/30 dark:bg-slate-900/10 shrink-0 mt-auto overflow-hidden"
+      class="relative border-t border-slate-900/8 dark:border-white/8 shrink-0 mt-auto overflow-hidden"
     >
       <div
-        class="grid transition-[grid-template-rows] duration-[220ms] ease-[cubic-bezier(0.2,0,0,1)]"
+        class="grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
         [style.grid-template-rows]="stateService.isSidebarCollapsed() ? '0fr' : '1fr'"
         [class.pointer-events-none]="stateService.isSidebarCollapsed()"
         [attr.inert]="stateService.isSidebarCollapsed() ? '' : null"
       >
         <div class="overflow-hidden">
-          <div class="w-64 px-4 py-4 space-y-4">
+          <div class="w-64 p-4 space-y-4">
             @if (stateService.isWeb3Enabled) {
               <app-tx-speed-selector />
             }
@@ -124,13 +129,13 @@
       </div>
 
       <div
-        class="grid transition-[grid-template-rows] duration-[220ms] ease-[cubic-bezier(0.2,0,0,1)]"
+        class="grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
         [style.grid-template-rows]="stateService.isSidebarCollapsed() ? '1fr' : '0fr'"
         [class.pointer-events-none]="!stateService.isSidebarCollapsed()"
         [attr.inert]="!stateService.isSidebarCollapsed() ? '' : null"
       >
         <div class="overflow-hidden">
-          <div class="w-20 py-4 flex items-center justify-center">
+          <div class="w-16 py-3 flex items-center justify-center">
             <button
               type="button"
               (click)="stateService.toggleTheme()"
@@ -139,11 +144,11 @@
               [tooltipDelay]="60"
               [tooltipDisabled]="!stateService.isSidebarCollapsed()"
               [attr.aria-label]="'theme.label' | translate"
-              class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-[transform,scale,background-color,box-shadow] duration-150 active:scale-95 cursor-pointer shadow-xs border border-slate-200/50 dark:border-slate-800/50"
+              class="w-9 h-9 rounded-lg bg-[var(--surface-card)] hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer border border-slate-900/10 dark:border-white/10"
             >
               <app-icon
                 [name]="stateService.isDarkMode() ? 'sun' : 'moon'"
-                class="w-4.5 h-4.5 text-primary"
+                class="w-4 h-4 text-[var(--text-secondary)]"
               />
             </button>
           </div>
@@ -154,17 +159,17 @@
 </aside>
 
 <div
-  class="fixed inset-0 z-[80] md:hidden select-none overflow-hidden transition-[visibility] duration-[240ms]"
+  class="fixed inset-0 z-[80] md:hidden select-none overflow-hidden transition-[visibility] duration-200"
   [attr.inert]="!stateService.showMobileMenu() ? '' : null"
   [class.invisible]="!stateService.showMobileMenu()"
   [class.pointer-events-none]="!stateService.showMobileMenu()"
-  [class.delay-[240ms]]="!stateService.showMobileMenu()"
+  [class.delay-200]="!stateService.showMobileMenu()"
   [class.visible]="stateService.showMobileMenu()"
   [class.pointer-events-auto]="stateService.showMobileMenu()"
   [class.delay-0]="stateService.showMobileMenu()"
 >
   <div
-    class="fixed inset-0 bg-black/50 transition-opacity duration-[240ms] ease-[cubic-bezier(0.2,0,0,1)]"
+    class="fixed inset-0 bg-black/50 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
     [class.opacity-0]="!stateService.showMobileMenu()"
     [class.pointer-events-none]="!stateService.showMobileMenu()"
     [class.opacity-100]="stateService.showMobileMenu()"
@@ -174,7 +179,7 @@
   ></div>
 
   <div
-    class="fixed inset-y-0 left-0 z-[80] w-72 sm:w-80 h-full h-[100dvh] glass-dialog flex flex-col border-r border-slate-200/50 dark:border-slate-900/50 transition-transform duration-[240ms] ease-[cubic-bezier(0.2,0,0,1)]"
+    class="fixed inset-y-0 left-0 z-[80] w-72 h-[100dvh] bg-[var(--surface-deepest)] flex flex-col border-r border-slate-900/8 dark:border-white/8 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
     role="dialog"
     aria-modal="true"
     [attr.aria-label]="'common.menu' | translate"
@@ -186,41 +191,36 @@
     <a
       routerLink="/"
       (click)="stateService.showMobileMenu.set(false)"
-      class="h-16 sm:h-20 flex items-center gap-3.5 pl-6 pr-6 border-b border-slate-200/50 dark:border-slate-900/50 cursor-pointer shrink-0"
+      class="h-14 sm:h-16 flex items-center gap-3 px-4 border-b border-slate-900/8 dark:border-white/8 cursor-pointer shrink-0"
     >
-      <app-logo class="w-11 h-11 shrink-0" />
+      <app-logo class="w-8 h-8 shrink-0" />
       <div class="flex flex-col select-none overflow-hidden whitespace-nowrap">
-        <span
-          class="text-base font-black tracking-tight leading-none text-slate-800 dark:text-white mb-1.5"
-        >
-          <span class="text-primary">Angular</span>
-          <span class="text-secondary">Web3</span>
+        <span class="text-[15px] font-medium leading-tight text-[var(--text-primary)]">
+          AngularWeb3
         </span>
-        <span
-          class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest leading-none"
-        >
+        <span class="text-xs font-normal text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
           {{ 'nav.tagline' | translate }}
         </span>
       </div>
     </a>
 
-    <nav class="flex-1 py-6 px-4 space-y-1.5 overflow-y-auto">
+    <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
       @for (item of navItems; track item.path) {
         <a
           [routerLink]="item.path"
-          routerLinkActive="!bg-primary/10 !text-primary !font-extrabold"
+          routerLinkActive="!bg-[var(--surface-card)] !text-[var(--text-primary)] !font-medium border border-slate-900/8 dark:border-white/8"
           [routerLinkActiveOptions]="{ exact: !!item.exact }"
           (click)="stateService.showMobileMenu.set(false)"
-          class="flex items-center gap-3.5 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/50 text-slate-600 dark:text-slate-400 font-semibold text-sm transition-[background-color] duration-150 cursor-pointer"
+          class="flex items-center gap-3 h-10 px-3 rounded-lg hover:bg-slate-200/60 dark:hover:bg-white/5 text-slate-600 dark:text-slate-400 font-normal text-sm border border-transparent transition-[background-color] duration-150 cursor-pointer"
         >
-          <app-icon [name]="item.icon" class="w-5 h-5 shrink-0" />
+          <app-icon [name]="item.icon" class="w-4 h-4 shrink-0" />
           <span class="whitespace-nowrap overflow-hidden">{{ item.labelKey | translate }}</span>
         </a>
       }
     </nav>
 
     <div
-      class="py-4 px-5 border-t border-slate-200/50 dark:border-slate-900/50 bg-slate-100/30 dark:bg-slate-900/10 space-y-4 shrink-0 mt-auto"
+      class="p-4 border-t border-slate-900/8 dark:border-white/8 space-y-4 shrink-0 mt-auto"
     >
       @if (stateService.isWeb3Enabled) {
         <app-tx-speed-selector />

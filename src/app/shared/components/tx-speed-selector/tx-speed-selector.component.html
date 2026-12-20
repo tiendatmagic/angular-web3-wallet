@@ -26,7 +26,7 @@
     <div class="overflow-hidden">
       <div class="pt-3">
         <div
-          class="flex items-center justify-between bg-slate-100/80 dark:bg-slate-900 border border-slate-200/40 dark:border-slate-800/40 rounded-xl px-4 py-2.5 text-xs font-bold select-none"
+          class="flex items-center justify-between bg-slate-100/80 dark:bg-slate-900 border border-slate-200/40 dark:border-slate-800/40 rounded-xl px-4 py-2.5 text-xs font-medium select-none"
         >
           <span class="form-label !mb-0">{{ 'tx_speed.fee_multiplier' | translate }}</span>
           <div class="flex items-center gap-1">
@@ -36,7 +36,7 @@
               [tabIndex]="stateService.txSpeed() === 'custom' ? 0 : -1"
               [ngModel]="stateService.gasMultiplier()"
               (ngModelChange)="onMultiplierChange($event)"
-              class="w-12 bg-transparent text-right font-black focus:outline-none text-slate-800 dark:text-white"
+              class="w-12 bg-transparent text-right font-semibold focus:outline-none text-slate-800 dark:text-white"
             />
             <span class="text-slate-400 select-none">x</span>
           </div>

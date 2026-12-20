@@ -29,7 +29,7 @@
       type="button"
       (click)="onSelect(opt.value)"
       [class.text-[var(--color-primary)]]="activeValue === opt.value"
-      [class.font-black]="activeValue === opt.value"
+      [class.font-semibold]="activeValue === opt.value"
       [class.text-slate-500]="activeValue !== opt.value"
       [class.dark:text-slate-400]="activeValue !== opt.value"
       [class.flex-1]="flex"
@@ -60,8 +60,8 @@
         <span
           [class]="
             (activeValue === opt.value
-              ? 'font-black bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:bg-[var(--color-primary)]/20 '
-              : 'font-black bg-slate-200/50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 ') +
+              ? 'font-semibold bg-[var(--color-primary)]/10 text-[var(--color-primary)] dark:bg-[var(--color-primary)]/20 '
+              : 'font-semibold bg-slate-200/50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 ') +
             badgeSizeClass
           "
           class="select-none"

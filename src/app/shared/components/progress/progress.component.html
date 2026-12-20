@@ -2,10 +2,10 @@
   @if (type === 'bar' && (label || (showValue && valuePosition === 'top'))) {
     <div class="flex items-center justify-between gap-2 mb-1.5 text-xs">
       @if (label) {
-        <span class="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">{{ label }}</span>
+        <span class="font-medium text-slate-700 dark:text-slate-300 text-xs">{{ label }}</span>
       }
       @if (showValue && valuePosition === 'top') {
-        <span class="font-mono font-bold" [ngClass]="getVariantTextColor()">{{ formattedValue() }}</span>
+        <span class="font-mono font-medium" [ngClass]="getVariantTextColor()">{{ formattedValue() }}</span>
       }
     </div>
   }
@@ -13,7 +13,7 @@
   @if (type === 'bar') {
     <div class="flex items-center gap-3">
       <div
-        class="progress-track relative w-full bg-slate-100 dark:bg-slate-800/80 rounded-[15px] overflow-hidden shadow-inner flex"
+        class="progress-track relative w-full bg-slate-100 dark:bg-slate-800/80 rounded-xl overflow-hidden shadow-inner flex"
         [ngClass]="getBarHeightClass()"
       >
         @if (segments.length > 0) {
@@ -39,19 +39,19 @@
         @else {
           @if (indeterminate) {
             <div
-              class="progress-fill-indeterminate h-full w-full rounded-[15px]"
+              class="progress-fill-indeterminate h-full w-full rounded-xl"
               [ngClass]="getVariantClasses()"
             ></div>
           }
           @else {
             <div
-              class="progress-fill h-full transition-[width] duration-500 ease-out rounded-[15px] flex items-center justify-end pr-2 text-[10px] font-bold text-white leading-none"
+              class="progress-fill h-full transition-[width] duration-500 ease-out rounded-xl flex items-center justify-end pr-2 text-[10px] font-medium text-white leading-none"
               [style.width.%]="percentage()"
               [ngClass]="[
                 getVariantClasses(),
                 striped ? 'progress-striped' : '',
                 animated ? 'progress-animated' : ''
-              ]"
+ ]"
             >
               @if (showValue && valuePosition === 'inside' && (size === 'lg' || size === 'xl')) {
                 <span>{{ formattedValue() }}</span>
@@ -62,7 +62,7 @@
       </div>
 
       @if (showValue && valuePosition === 'right') {
-        <span class="font-mono font-bold text-xs shrink-0 min-w-[36px] text-right" [ngClass]="getVariantTextColor()">
+        <span class="font-mono font-medium text-xs shrink-0 min-w-[36px] text-right" [ngClass]="getVariantTextColor()">
           {{ formattedValue() }}
         </span>
       }
@@ -70,7 +70,7 @@
 
     @if (showValue && valuePosition === 'bottom') {
       <div class="flex justify-end mt-1">
-        <span class="font-mono font-bold text-xs" [ngClass]="getVariantTextColor()">
+        <span class="font-mono font-medium text-xs" [ngClass]="getVariantTextColor()">
           {{ formattedValue() }}
         </span>
       </div>
@@ -113,19 +113,19 @@
         <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-1 pointer-events-none">
           @if (showValue) {
             <span
-              class="font-mono font-extrabold leading-tight select-none"
+              class="font-mono font-medium leading-tight select-none"
               [ngClass]="[
                 getVariantTextColor(),
                 size === 'xs' ? 'text-xs' : size === 'sm' ? 'text-sm' : size === 'md' ? 'text-base' : size === 'lg' ? 'text-xl' : 'text-2xl'
-              ]"
+ ]"
             >
               {{ formattedValue() }}
             </span>
           }
           @if (label) {
             <span
-              class="font-bold text-slate-500 dark:text-slate-400 mt-0.5 leading-none uppercase tracking-tight select-none"
-              [ngClass]="size === 'xs' || size === 'sm' ? 'text-[9px]' : 'text-[10px]'"
+              class="font-medium text-slate-500 dark:text-slate-400 mt-0.5 leading-none select-none"
+              [ngClass]="size === 'xs' || size === 'sm' ? 'text-[10px]' : 'text-[11px]'"
             >
               {{ label }}
             </span>
@@ -168,19 +168,19 @@
         <div class="absolute bottom-0 inset-x-0 flex flex-col items-center justify-end text-center pb-1 pointer-events-none">
           @if (showValue) {
             <span
-              class="font-mono font-extrabold leading-none select-none"
+              class="font-mono font-medium leading-none select-none"
               [ngClass]="[
                 getVariantTextColor(),
                 size === 'xs' ? 'text-xs' : size === 'sm' ? 'text-sm' : size === 'md' ? 'text-base' : size === 'lg' ? 'text-xl' : 'text-2xl'
-              ]"
+ ]"
             >
               {{ formattedValue() }}
             </span>
           }
           @if (label) {
             <span
-              class="font-bold text-slate-500 dark:text-slate-400 mt-0.5 leading-none uppercase tracking-tight select-none"
-              [ngClass]="size === 'xs' || size === 'sm' ? 'text-[9px]' : 'text-[10px]'"
+              class="font-medium text-slate-500 dark:text-slate-400 mt-0.5 leading-none select-none"
+              [ngClass]="size === 'xs' || size === 'sm' ? 'text-[10px]' : 'text-[11px]'"
             >
               {{ label }}
             </span>

@@ -24,7 +24,7 @@
       >
         <span
           [class]="
-            'pointer-events-none absolute whitespace-nowrap px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/90 text-[11px] font-bold text-slate-700 dark:text-slate-200 select-none shadow-md shadow-slate-900/10 dark:shadow-black/35 ' +
+            'pointer-events-none absolute whitespace-nowrap px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/90 text-[11px] font-medium text-slate-700 dark:text-slate-200 select-none shadow-md shadow-slate-900/10 dark:shadow-black/35 ' +
             getLabelClass()
           "
         >
@@ -43,7 +43,7 @@
             getActionButtonClass(action)
           "
         >
-          <app-icon [name]="action.icon" class="w-4.5 h-4.5" strokeWidth="2.2" />
+          <app-icon [name]="action.icon" class="w-4.5 h-4.5" />
         </button>
       </div>
     }
@@ -61,11 +61,11 @@
       [attr.aria-expanded]="isOpen()"
       [attr.aria-label]="resolvedAriaLabel()"
       (click)="toggle($event)"
-      class="sd-trigger relative z-30 w-13 h-13 rounded-full bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white shadow-lg shadow-[var(--color-primary)]/30 flex items-center justify-center cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/50 disabled:opacity-50 disabled:cursor-not-allowed"
+      class="sd-trigger relative z-30 w-12 h-12 rounded-full bg-[var(--color-primary)] text-white shadow-[0_2px_8px_rgba(0,0,0,0.12)] dark:shadow-none flex items-center justify-center cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 disabled:opacity-50 disabled:cursor-not-allowed"
     >
       @if (canMorphPlusToClose()) {
         <span class="sd-trigger-icon is-morph inline-flex items-center justify-center">
-          <app-icon name="plus" class="w-6 h-6" strokeWidth="2.4" />
+          <app-icon name="plus" class="w-6 h-6" />
         </span>
       } @else {
         <span class="relative w-6 h-6 inline-flex items-center justify-center">
@@ -73,13 +73,13 @@
             class="sd-icon-layer absolute inline-flex items-center justify-center"
             [ngClass]="isOpen() ? 'opacity-0 scale-50 rotate-90' : 'opacity-100 scale-100 rotate-0'"
           >
-            <app-icon [name]="icon" class="w-6 h-6" strokeWidth="2.4" />
+            <app-icon [name]="icon" class="w-6 h-6" />
           </span>
           <span
             class="sd-icon-layer absolute inline-flex items-center justify-center"
             [ngClass]="isOpen() ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 -rotate-90'"
           >
-            <app-icon [name]="openIcon" class="w-6 h-6" strokeWidth="2.4" />
+            <app-icon [name]="openIcon" class="w-6 h-6" />
           </span>
         </span>
       }

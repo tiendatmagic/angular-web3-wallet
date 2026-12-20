@@ -8,7 +8,7 @@
   >
     <div class="overflow-hidden">
       <div
-        class="relative flex rounded-[15px] transform-gpu transition-[transform,scale,opacity,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] backdrop-blur-sm"
+        class="relative flex rounded-xl transform-gpu transition-[transform,scale,opacity,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
         [class]="(size === 'sm' ? 'px-3 py-2.5 gap-2.5' : 'px-3.5 py-3 gap-3') + ' ' + (title ? 'items-start' : 'items-center')"
         [class.scale-[0.98]]="isClosingSignal()"
         [class.scale-100]="!isClosingSignal()"
@@ -57,7 +57,7 @@
         >
           @if (title) {
             <h4
-              class="font-extrabold tracking-tight leading-5 mb-0.5 opacity-100"
+              class="font-medium tracking-tight leading-5 mb-0.5 opacity-100"
               [class]="size === 'sm' ? 'text-xs' : 'text-xs sm:text-sm'"
             >
               {{ title }}

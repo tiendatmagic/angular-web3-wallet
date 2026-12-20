@@ -38,7 +38,7 @@ describe('ModalComponent', () => {
     const dialog = fixture.nativeElement.querySelector('.glass-dialog');
     expect(dialog).toBeTruthy();
     expect(dialog?.classList.contains('animate-modal-in')).toBe(true);
-    expect(dialog?.classList.contains('rounded-[15px]')).toBe(true);
+    expect(dialog?.classList.contains('rounded-xl')).toBe(true);
 
     const titleEl = fixture.nativeElement.querySelector('h3');
     expect(titleEl?.textContent?.trim()).toBe('Test Modal Dialog');

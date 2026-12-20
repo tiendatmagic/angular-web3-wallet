@@ -4,60 +4,94 @@
 
 @theme {
   --font-sans:
-    'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display:
-    'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-primary: var(--dynamic-primary, #ff00dd);
-  --color-secondary: var(--dynamic-secondary, #8000ff);
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #85858b;
+  --color-slate-500: #737373;
+  --color-slate-600: #525252;
+  --color-slate-700: #3a3a3d;
+  --color-slate-800: #232325;
+  --color-slate-900: #19191b;
+  --color-slate-950: #141415;
 
-  --radius-xl: 15px;
-  --radius-2xl: 15px;
-  --radius-3xl: 15px;
-  --radius-4xl: 15px;
+  --color-primary: var(--dynamic-primary, #2563eb);
+  --color-secondary: var(--dynamic-secondary, #1d4ed8);
 
-  --animate-toast-in: toastSlideIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-toast-out: toastSlideOut 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
-  --animate-icon-pop-in: iconPopIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-  --animate-step-pulse: stepPulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-popover-in: popoverIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-popover-in-top: popoverInTop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-popover-in-left: popoverInLeft 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-popover-in-right: popoverInRight 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-popover-out: popoverOut 120ms cubic-bezier(0.4, 0, 1, 1) forwards;
-  --animate-popover-submenu-in: popoverSubmenuIn 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-backdrop-in: drawerFadeIn 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-backdrop-out: drawerFadeOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
-  --animate-drawer-right-in: drawerSlideRight 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-right-out: drawerSlideRightOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
-  --animate-drawer-left-in: drawerSlideLeft 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-left-out: drawerSlideLeftOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
-  --animate-drawer-bottom-in: drawerSlideUp 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-drawer-bottom-out: drawerSlideDown 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
-  --animate-modal-in: modalZoomIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-modal-out: modalZoomOut 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
-  --animate-modal-backdrop-in: modalBackdropFadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-modal-backdrop-out: modalBackdropFadeOut 150ms ease-in forwards;
-  --animate-fade-up-in: fadeUpIn 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  --animate-ring-burst: ringBurst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-scale-up: scaleUp 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  --animate-otp-caret: otp-caret-blink 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-otp-char-in: otp-char-in 420ms cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
-  --animate-otp-shake: otp-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
-  --animate-otp-success-wave: otp-success-wave 640ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --animate-fade-in: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-wave-1: voiceWave 0.5s ease-in-out infinite;
-  --animate-wave-2: voiceWave 0.5s ease-in-out infinite 0.1s;
-  --animate-wave-3: voiceWave 0.5s ease-in-out infinite 0.2s;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 16px;
+  --radius-4xl: 16px;
+
+  --animate-toast-in: toastSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-toast-out: toastSlideOut 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-icon-pop-in: iconPopIn 180ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-step-pulse: stepPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-popover-in: popoverIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-popover-in-top: popoverInTop 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-popover-in-left: popoverInLeft 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-popover-in-right: popoverInRight 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-popover-out: popoverOut 140ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-popover-submenu-in: popoverSubmenuIn 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drawer-backdrop-in: drawerFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drawer-backdrop-out: drawerFadeOut 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drawer-right-in: drawerSlideRight 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drawer-right-out: drawerSlideRightOut 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drawer-left-in: drawerSlideLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drawer-left-out: drawerSlideLeftOut 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drawer-bottom-in: drawerSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-drawer-bottom-out: drawerSlideDown 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-modal-in: modalZoomIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-modal-out: modalZoomOut 150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-modal-backdrop-in: modalBackdropFadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-modal-backdrop-out: modalBackdropFadeOut 140ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-fade-up-in: fadeUpIn 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-ring-burst: ringBurst 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-scale-up: scaleUp 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-otp-caret: otp-caret-blink 1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-otp-char-in: otp-char-in 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-otp-shake: otp-shake 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-otp-success-wave: otp-success-wave 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-wave-1: voiceWave 0.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-wave-2: voiceWave 0.6s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.12s;
+  --animate-wave-3: voiceWave 0.6s cubic-bezier(0.22, 1, 0.36, 1) infinite 0.24s;
   --animate-progress-striped: progress-stripe-move 1s linear infinite;
   --animate-progress-indeterminate: progress-indeterminate 1.8s
-    cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+    cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 :root {
-  --dynamic-primary: #ff00dd;
-  --dynamic-secondary: #8000ff;
-  --ease-spring-snappy: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --dynamic-primary: #2563eb;
+  --dynamic-secondary: #1d4ed8;
+  --surface-deepest: #f4f4f5;
+  --surface-page: #fafafa;
+  --surface-card: #ffffff;
+  --surface-raised: #f4f4f5;
+  --border-hairline: rgba(23, 23, 23, 0.08);
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --ease-spring-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  --surface-deepest: #0f0f10;
+  --surface-page: #141415;
+  --surface-card: #19191b;
+  --surface-raised: #232325;
+  --border-hairline: rgba(237, 237, 237, 0.08);
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
 }
 
 @layer base {
@@ -70,12 +104,12 @@
   }
 
   body {
-    @apply font-sans bg-slate-50 text-slate-900 min-h-screen m-0 overflow-x-hidden max-w-[100vw];
+    @apply font-sans bg-[var(--surface-page)] text-[var(--text-primary)] min-h-screen m-0 overflow-x-hidden max-w-[100vw] antialiased;
   }
 
   html.dark body,
   body.dark {
-    @apply bg-slate-950 text-slate-50;
+    @apply bg-[var(--surface-page)] text-[var(--text-primary)];
   }
 
   button,
@@ -833,7 +867,7 @@ body.dark ::-webkit-scrollbar-thumb {
 .btn-info,
 .btn-reload,
 .btn-outline {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5;
+  @apply inline-flex items-center justify-center gap-2 font-medium text-sm rounded-lg transition-[transform,scale,background-color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface-page)];
 }
 
 .btn {
@@ -841,60 +875,60 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 .btn-primary {
-  @apply bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white shadow-md shadow-primary/15 hover:shadow-primary/25;
+  @apply bg-[var(--color-primary)] hover:opacity-90 text-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)];
 }
 
 .btn-secondary {
-  @apply bg-primary/[0.08] border border-primary/[0.20] text-primary hover:bg-primary/[0.15] hover:border-primary/[0.30] dark:bg-primary/[0.15] dark:border-primary/[0.35] dark:text-primary dark:hover:bg-primary/[0.22] dark:hover:border-primary/[0.45];
+  @apply bg-slate-100 hover:bg-slate-200/80 border border-slate-900/8 text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:border-white/8 dark:text-slate-100;
 }
 
 .btn-danger {
-  @apply bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/15 hover:shadow-rose-500/25;
+  @apply bg-rose-600 hover:bg-rose-700 text-white;
 }
 
 .btn-danger-light {
-  @apply bg-rose-500/[0.08] border border-rose-500/20 text-rose-600 hover:bg-rose-500/[0.15] dark:bg-rose-400/[0.15] dark:border-rose-400/30 dark:text-rose-300 dark:hover:bg-rose-400/[0.25] shadow-xs;
+  @apply bg-rose-500/10 border border-rose-500/20 text-rose-700 hover:bg-rose-500/15 dark:bg-rose-500/15 dark:border-rose-400/25 dark:text-rose-300 dark:hover:bg-rose-500/25;
 }
 
 .btn-cancel {
-  @apply bg-slate-200/90 hover:bg-slate-300/90 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/50 dark:border-slate-800/50 text-slate-800 dark:text-slate-100 hover:text-slate-950 dark:hover:text-white shadow-xs;
+  @apply bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-900/8 dark:border-white/8 text-slate-800 dark:text-slate-100;
 }
 
 .btn-ghost {
-  @apply bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-transparent;
+  @apply bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-transparent;
 }
 
 .btn-success {
-  @apply bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/15 hover:shadow-emerald-500/25;
+  @apply bg-emerald-600 hover:bg-emerald-700 text-white;
 }
 
 .btn-info {
-  @apply bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/15 hover:shadow-blue-600/25;
+  @apply bg-blue-600 hover:bg-blue-700 text-white;
 }
 
 .btn-reload,
 .btn-outline {
-  @apply bg-white dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-50 hover:text-[var(--color-primary)] dark:hover:bg-slate-900 shadow-2xs;
+  @apply bg-white dark:bg-[var(--surface-card)] border border-slate-900/10 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-none;
 }
 
 .btn-close {
-  @apply w-8 h-8 flex items-center justify-center shrink-0 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/90 dark:hover:bg-slate-800/90 active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none;
+  @apply w-8 h-8 flex items-center justify-center shrink-0 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-[transform,scale,background-color] duration-150 cursor-pointer select-none;
 }
 
 .btn-close-sm {
-  @apply w-7 h-7 flex items-center justify-center shrink-0 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/90 dark:hover:bg-slate-800/90 active:scale-95 transition-[transform,scale,background-color] duration-150 cursor-pointer select-none;
+  @apply w-7 h-7 flex items-center justify-center shrink-0 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-[transform,scale,background-color] duration-150 cursor-pointer select-none;
 }
 
 .btn-sm {
-  @apply px-3 py-1.5 text-xs rounded-lg gap-1;
+  @apply px-3 h-8 text-xs rounded-md gap-1.5;
 }
 
 .btn-md {
-  @apply px-4 py-2.5 text-sm rounded-xl gap-1.5;
+  @apply px-4 h-10 text-sm rounded-lg gap-2;
 }
 
 .btn-lg {
-  @apply px-6 py-3.5 text-base rounded-[12px] gap-2 font-extrabold;
+  @apply px-5 h-11 text-sm rounded-lg gap-2 font-medium;
 }
 
 .btn-group-attached-h {
@@ -915,14 +949,14 @@ body.dark ::-webkit-scrollbar-thumb {
 .btn-group-attached-h > *:first-child > .btn,
 .btn-group-attached-h > *:first-child > button,
 .btn-group-attached-h > *:first-child > a {
-  @apply rounded-l-[12px];
+  @apply rounded-l-lg;
 }
 
 .btn-group-attached-h > *:last-child,
 .btn-group-attached-h > *:last-child > .btn,
 .btn-group-attached-h > *:last-child > button,
 .btn-group-attached-h > *:last-child > a {
-  @apply rounded-r-[12px];
+  @apply rounded-r-lg;
 }
 
 .btn-group-attached-h > *:hover,
@@ -945,11 +979,11 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 .btn-group-attached-v > *:first-child {
-  @apply rounded-t-[12px];
+  @apply rounded-t-lg;
 }
 
 .btn-group-attached-v > *:last-child {
-  @apply rounded-b-[12px];
+  @apply rounded-b-lg;
 }
 
 .btn-group-attached-v > *:hover,
@@ -959,7 +993,7 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 .split-btn-group {
-  @apply inline-flex items-stretch rounded-xl;
+  @apply inline-flex items-stretch rounded-lg;
 }
 
 .split-btn-group > app-dropdown-menu,
@@ -970,25 +1004,25 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 @mixin form-control-base {
-  @apply w-full text-sm font-semibold rounded-xl bg-slate-100 dark:bg-slate-950/40 border border-slate-200/40 dark:border-slate-800/40 text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 placeholder:text-sm placeholder:font-normal placeholder:font-sans focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20;
+  @apply w-full text-sm font-normal rounded-lg bg-[var(--surface-card)] border border-slate-900/10 dark:border-white/10 text-[var(--text-primary)] placeholder:text-slate-500 dark:placeholder:text-slate-400 placeholder:text-sm placeholder:font-normal placeholder:font-sans focus:outline-none focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/15 transition-[background-color,box-shadow] duration-150;
 }
 
 @utility form-input {
   @include form-control-base;
-  @apply h-[42px] px-4;
+  @apply h-10 px-3;
 }
 
 @utility form-input-password {
-  @apply pr-11;
+  @apply pr-10;
 }
 
 @utility form-textarea {
   @include form-control-base;
-  @apply py-3 px-4 transition-[background-color,box-shadow] duration-200 resize-none;
+  @apply py-2.5 px-3 transition-[background-color,box-shadow] duration-150 resize-none;
 }
 
 @mixin form-label-base {
-  @apply block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider select-none;
+  @apply block text-[13px] font-medium text-slate-600 dark:text-slate-400 tracking-normal normal-case select-none;
 }
 
 @utility form-label {
@@ -1007,64 +1041,64 @@ body.dark ::-webkit-scrollbar-thumb {
 
 @utility search-input {
   @include form-control-base;
-  @apply h-[42px] pl-9 pr-4 transition-[background-color,box-shadow] duration-200;
+  @apply h-10 pl-9 pr-3 transition-[background-color,box-shadow] duration-150;
 }
 
 @utility tab-group {
-  @apply h-[42px] flex items-center gap-1 bg-slate-100 dark:bg-slate-950/40 p-1 rounded-xl border border-slate-200/40 dark:border-slate-800/40 overflow-x-auto flex-nowrap shrink-0 max-w-full select-none;
+  @apply h-10 flex items-center gap-1 bg-[var(--surface-raised)] p-1 rounded-lg border border-slate-900/8 dark:border-white/8 overflow-x-auto flex-nowrap shrink-0 max-w-full select-none;
   @include hide-scrollbar;
 }
 
 @utility tab-group-sm {
-  @apply h-[34px] p-0.5 rounded-lg gap-1;
+  @apply h-8 p-1 rounded-lg gap-1;
 }
 
 @utility tab-group-md {
-  @apply h-[42px] p-1 rounded-xl gap-1;
+  @apply h-10 p-1 rounded-lg gap-1;
 }
 
 @utility tab-group-lg {
-  @apply h-[50px] p-1.5 rounded-[14px] gap-1.5;
+  @apply h-12 p-1 rounded-xl gap-1;
 }
 
 @utility tab-item {
-  @apply h-8 px-4 rounded-lg text-xs font-semibold transition-[background-color,box-shadow,transform,scale] duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap shrink-0 select-none;
+  @apply h-8 px-3 rounded-[4px] text-xs font-medium transition-[background-color,box-shadow,transform,scale] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer inline-flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 whitespace-nowrap shrink-0 select-none;
 
   &.active {
-    @apply bg-white dark:bg-slate-800 text-[var(--color-primary)] shadow-sm dark:shadow-slate-950/40 border border-slate-200/40 dark:border-slate-700/50 font-bold;
+    @apply bg-white dark:bg-[#19191b] text-slate-900 dark:text-slate-100 shadow-[0_1px_2px_rgba(0,0,0,0.05)] dark:shadow-none border border-slate-900/8 dark:border-white/8 font-medium;
   }
 }
 
 @utility tab-item-sm {
-  @apply h-7 px-2.5 rounded-md text-xs font-semibold gap-1;
+  @apply h-6 px-2.5 rounded-[4px] text-xs font-medium gap-1;
 }
 
 @utility tab-item-md {
-  @apply h-8 px-3.5 rounded-lg text-xs font-semibold gap-1.5;
+  @apply h-8 px-3 rounded-[4px] text-xs font-medium gap-1.5;
 }
 
 @utility tab-item-lg {
-  @apply h-[38px] px-4.5 rounded-[10px] text-sm font-bold gap-2;
+  @apply h-10 px-4 rounded-lg text-sm font-medium gap-2;
 }
 
 @utility app-card {
-  @apply bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 shadow-lg shadow-slate-200/50 dark:shadow-slate-900/30 rounded-[15px] p-4 sm:p-6;
+  @apply bg-[var(--surface-card)] border border-slate-900/8 dark:border-white/8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-none rounded-xl p-5 sm:p-6;
 }
 
 @utility app-card-interactive {
-  @apply bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 shadow-lg shadow-slate-200/50 dark:shadow-slate-900/30 rounded-[15px] p-4 sm:p-6 transition-[transform,scale,background-color,box-shadow] duration-300 hover:shadow-lg hover:shadow-primary/10 hover:border-primary/30 hover:scale-[1.01] cursor-pointer;
+  @apply bg-[var(--surface-card)] border border-slate-900/8 dark:border-white/8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-none rounded-xl p-5 sm:p-6 transition-[background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-slate-900/20 dark:hover:border-white/20 cursor-pointer;
 }
 
 @utility glass-popover {
-  @apply bg-white/90 dark:bg-slate-900/85 backdrop-blur-xl shadow-lg shadow-slate-900/10 dark:shadow-slate-950/50;
+  @apply bg-[var(--surface-card)] shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)];
 }
 
 @utility glass-dialog {
-  @apply bg-white/98 dark:bg-slate-900/95 backdrop-blur-xl shadow-xl shadow-slate-900/15 dark:shadow-slate-950/60;
+  @apply bg-[var(--surface-card)] shadow-[0_12px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.5)];
 }
 
 @utility glass-header {
-  @apply bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl;
+  @apply bg-[var(--surface-page)];
 }
 
 .app-ripple-element {
@@ -1233,11 +1267,11 @@ body.dark ::-webkit-scrollbar-thumb {
    Global Placeholder Typography Standardization (Consistent 14px, Font-Normal)
    ========================================================================== */
 ::placeholder {
-  @apply text-sm! font-normal! font-sans! text-slate-400! tracking-normal! normal-case! leading-normal!;
+  @apply text-sm! font-normal! font-sans! text-slate-500! tracking-normal! normal-case! leading-normal!;
 }
 
 html.dark ::placeholder {
-  @apply text-slate-500!;
+  @apply text-slate-400!;
 }
 
 /* ==========================================================================
@@ -1292,15 +1326,15 @@ html.dark ::placeholder {
 
 .sd-action-btn {
   transform: translateZ(0) scale(1);
-  transition: transform 140ms cubic-bezier(0.34, 1.25, 0.64, 1);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sd-action-btn:hover:not(:disabled) {
-  transform: translateZ(0) scale(1.08);
+  transform: translateZ(0) scale(1);
 }
 
 .sd-action-btn:active:not(:disabled) {
-  transform: translateZ(0) scale(0.92);
+  transform: translateZ(0) scale(0.97);
 }
 
 .sd-label-v {
@@ -1338,15 +1372,15 @@ html.dark ::placeholder {
 
 .sd-trigger {
   transform: translateZ(0) scale(1);
-  transition: transform 180ms cubic-bezier(0.34, 1.25, 0.64, 1);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sd-trigger:hover:not(:disabled) {
-  transform: translateZ(0) scale(1.05);
+  transform: translateZ(0) scale(1);
 }
 
 .sd-trigger:active:not(:disabled) {
-  transform: translateZ(0) scale(0.92);
+  transform: translateZ(0) scale(0.97);
 }
 
 .sd-trigger-halo {

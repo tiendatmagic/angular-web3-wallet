@@ -528,7 +528,7 @@ export class InputOtpComponent implements ControlValueAccessor, AfterViewInit {
 
     if (this.invalid) {
       return active
-        ? `${sizeClasses} border-rose-500 dark:border-rose-400 text-rose-700 dark:text-rose-300 bg-rose-50/80 dark:bg-rose-950/45 ring-4 ring-rose-500/30 z-20 scale-[1.05] -translate-y-0.5 shadow-md shadow-rose-500/15`
+        ? `${sizeClasses} border-rose-500 dark:border-rose-400 text-rose-700 dark:text-rose-300 bg-rose-50/80 dark:bg-rose-950/45 ring-4 ring-rose-500/30 z-20 scale-[1.05] -translate-y-0.5 shadow-md`
         : `${sizeClasses} border-rose-500 dark:border-rose-500 text-rose-600 dark:text-rose-400 bg-rose-50/40 dark:bg-rose-950/25 ring-2 ring-rose-500/20 z-10`;
     }
 

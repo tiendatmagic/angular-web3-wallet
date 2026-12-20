@@ -40,7 +40,7 @@ export class CarouselPageComponent {
         title: this.translationService.t('cards.carousel.slide_1_title'),
         subtitle: this.translationService.t('cards.carousel.slide_1_sub'),
         actionLabel: this.translationService.t('cards.carousel.slide_1_cta'),
-        gradient: 'linear-gradient(135deg, #ff00dd, #8000ff)',
+        gradient: 'linear-gradient(135deg, #19191b, #232325)',
       },
       {
         id: 'kit',

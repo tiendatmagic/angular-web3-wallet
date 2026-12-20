@@ -15,7 +15,7 @@
       ></div>
 
       <div
-        class="relative glass-dialog rounded-[15px] border border-slate-200 dark:border-slate-800 p-6 max-w-sm w-full text-slate-800 dark:text-slate-200 text-center"
+        class="relative glass-dialog rounded-xl border border-slate-200 dark:border-slate-800 p-6 max-w-sm w-full text-slate-800 dark:text-slate-200 text-center"
         [class.animate-modal-in]="!isClosingSignal()"
         [class.animate-modal-out]="isClosingSignal()"
       >
@@ -28,7 +28,6 @@
           <app-icon
             name="close"
             class="h-4.5 w-4.5 flex items-center justify-center"
-            strokeWidth="2.5"
           />
         </button>
 
@@ -46,10 +45,10 @@
   <div
     class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto mb-4"
   >
-    <app-icon name="warning" class="h-6 w-6" strokeWidth="2" />
+    <app-icon name="warning" class="h-6 w-6" />
   </div>
 
-  <h4 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">
+  <h4 class="text-base font-medium text-slate-900 dark:text-white mb-2">
     {{ title }}
   </h4>
 

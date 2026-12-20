@@ -93,7 +93,7 @@ export class ButtonGroupComponent<T = string | number> {
 
   public getOptionClasses(opt: ButtonGroupOption<T>): string {
     const active = this.isSelected(opt.value);
-    const weightCls = active || this.size === 'lg' ? 'font-extrabold' : 'font-bold';
+    const weightCls = active || this.size === 'lg' ? 'font-medium' : 'font-medium';
     const base = `inline-flex items-center justify-center ${weightCls} whitespace-nowrap cursor-pointer select-none transition-[transform,scale,background-color,opacity] duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed ${this.sizeClass}`;
     const widthCls = this.fullWidth ? ' flex-1' : '';
 

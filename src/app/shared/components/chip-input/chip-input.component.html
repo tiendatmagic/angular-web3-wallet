@@ -1,7 +1,7 @@
 <div
   #containerEl
   [class]="
-    'min-h-[42px] w-full rounded-xl border px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 transition-[background-color,box-shadow] duration-200 ' +
+    'min-h-10 w-full rounded-xl border px-2.5 py-1.5 flex flex-wrap items-center gap-1.5 transition-[background-color,box-shadow] duration-200 ' +
     containerClass
   "
   [class.cursor-text]="!disabled && !readonly"
@@ -17,7 +17,7 @@
           [attr.aria-label]="'Remove ' + tag"
           (click)="removeAt($index, $event)"
         >
-          <app-icon name="close" class="w-2.5 h-2.5" strokeWidth="3" />
+          <app-icon name="close" class="w-2.5 h-2.5" />
         </button>
       }
     </app-badge>
@@ -51,7 +51,7 @@
 <ng-template #suggestionsTemplate>
   <div
     role="listbox"
-    class="fixed z-[75] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-[15px] p-1.5 max-h-[240px] overflow-y-auto"
+    class="fixed z-[75] glass-popover border border-slate-200/80 dark:border-slate-800/80 rounded-xl p-1.5 max-h-[240px] overflow-y-auto"
     [class.animate-popover-in]="!isSuggestionsClosing()"
     [class.animate-popover-out]="isSuggestionsClosing()"
     [style.top]="panelStyle().top"
@@ -61,12 +61,12 @@
     (click)="$event.stopPropagation()"
   >
     @if (suggestionsLoading && filteredSuggestions().length === 0) {
-      <div class="py-5 flex items-center justify-center gap-2 text-xs font-bold text-slate-400 dark:text-slate-500 select-none">
+      <div class="py-5 flex items-center justify-center gap-2 text-xs font-medium text-slate-400 dark:text-slate-500 select-none">
         <app-icon name="spinner" class="w-4 h-4 animate-spin text-[var(--color-primary)]" />
         <span>{{ loadingText() }}</span>
       </div>
     } @else if (filteredSuggestions().length === 0) {
-      <div class="py-4 px-3 text-center text-xs font-bold text-slate-400 dark:text-slate-500 select-none">
+      <div class="py-4 px-3 text-center text-xs font-medium text-slate-400 dark:text-slate-500 select-none">
         {{ emptySuggestionsText() }}
       </div>
     } @else {
@@ -95,13 +95,13 @@
                     : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400'
                 "
               >
-                <app-icon [name]="item.icon" class="w-3.5 h-3.5" strokeWidth="2.2" />
+                <app-icon [name]="item.icon" class="w-3.5 h-3.5" />
               </div>
             }
 
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span class="text-sm font-bold truncate">{{ item.label || item.value }}</span>
+                <span class="text-sm font-medium truncate">{{ item.label || item.value }}</span>
                 @if (item.badge) {
                   <app-badge
                     [variant]="activeSuggestionIndex() === $index ? 'primary' : 'neutral'"

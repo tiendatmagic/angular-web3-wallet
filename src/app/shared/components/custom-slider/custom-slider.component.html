@@ -69,7 +69,7 @@
 
       @if (showValueLabel) {
         <span
-          class="absolute top-[-31px] px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none select-none z-20 origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
+          class="absolute top-[-31px] px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-medium leading-none whitespace-nowrap shadow-xs pointer-events-none select-none z-20 origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
           [class]="getTooltipPositionClass(mergedTooltipPercentage())"
           [class.opacity-100]="isTooltipVisible() && shouldMergeTooltips()"
           [class.scale-100]="isTooltipVisible() && shouldMergeTooltips()"
@@ -99,7 +99,7 @@
       >
         @if (showValueLabel) {
           <span
-            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
+            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-medium leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
             [class]="getTooltipPositionClass(startPercentage())"
             [class.opacity-100]="isTooltipVisible() && !shouldMergeTooltips()"
             [class.scale-100]="isTooltipVisible() && !shouldMergeTooltips()"
@@ -129,7 +129,7 @@
       >
         @if (showValueLabel) {
           <span
-            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
+            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-medium leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
             [class]="getTooltipPositionClass(endPercentage())"
             [class.opacity-100]="isTooltipVisible() && !shouldMergeTooltips()"
             [class.scale-100]="isTooltipVisible() && !shouldMergeTooltips()"
@@ -171,7 +171,7 @@
       >
         @if (showValueLabel) {
           <span
-            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-bold leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
+            class="absolute -top-6 px-1.5 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-medium leading-none whitespace-nowrap shadow-xs pointer-events-none select-none origin-bottom transition-[opacity,transform,scale] duration-150 ease-out"
             [class]="getTooltipPositionClass(percentage())"
             [class.opacity-100]="isTooltipVisible()"
             [class.scale-100]="isTooltipVisible()"

@@ -1,5 +1,22 @@
 # Hướng dẫn Thiết kế Giao diện & Hệ thống Style (Design System Specification)
 
+> **Cập nhật [2026-12-20] — Chuẩn Unslop (Graphite + Cobalt + Inter/JetBrains Mono):**
+> Dự án đã chuyển sang hệ thiết kế trung tính, tiết chế theo 9 pass của `E:\unslop`. Mọi quy tắc cũ về `Quicksand`, neon `#ff00dd`/`#8000ff`, `uppercase tracking-wider`, `font-black`/`font-extrabold`, gradient trên chrome, glow và glassmorphism `backdrop-blur-xl` ở các mục cũ phía dưới đều được **thay thế bởi chuẩn mới tại mục này**.
+>
+> - **Character:** `quiet, technical, exact`.
+> - **Fonts:** `Inter` (`400`, `500`, hiếm khi `600`) cho giao diện; `JetBrains Mono` (`400`, `500`) cho route paths, code blocks, keycaps, số liệu `tabular-nums`.
+> - **Neutral Ramp (Graphite):**
+>   - Light: deepest/raised `#f4f4f5`, page `#fafafa`, card `#ffffff`, hairline `rgba(23,23,23,0.08)`, primary text `#171717`, secondary `#525252`, muted `#737373`.
+>   - Dark: deepest/sidebar `#0f0f10`, page `#141415`, card `#19191b`, raised `#232325`, hairline `rgba(237,237,237,0.08)`, primary text `#ededed`, secondary `#a1a1a6`, muted `#85858b`.
+> - **Accent duy nhất:** Cobalt `#2563eb` (`--dynamic-primary`), companion `#1d4ed8` (`--dynamic-secondary`). Không dùng gradient đổi sắc độ hoặc colored glow trên chrome.
+> - **Typography & Labels:** Sentence case toàn bộ; `.form-label` là `13px`, `font-medium`, `normal-case`, `tracking-normal`. Không dùng `font-bold`/`extrabold`/`black` tràn lan; không dùng `tracking-tight` trên chữ nhỏ; không dùng `italic` nhấn mạnh.
+> - **Nested Radius & 4px Spacing Grid:** Control/input/button `8px` (`rounded-lg`, `h-10`), badge/tag/sm button `6px` (`rounded-md`, `h-8`), card `12px` (`rounded-xl`), panel/modal `14–16px` (`rounded-2xl`/`rounded-3xl`). Tab item bên trong `tab-group` (`p-1`) dùng `4px` (`rounded-[4px]`).
+> - **Icons:** Một độ dày nét mặc định duy nhất `strokeWidth="1.5"` trong `IconComponent`. Không dùng emoji hoặc ký tự cứng (`✓`, `★`) thay icon.
+> - **Surfaces & Motion:** Bề mặt phẳng đục + hairline 1px, không `backdrop-blur-*` trên card/header/badge. Một đường easing duy nhất `cubic-bezier(0.22, 1, 0.36, 1)`. Không `animate-pulse`/`spin` trên thành phần tĩnh, không `hover:scale-*` trên card/nút.
+> - **Copy:** Không dấu `!`, không từ hype (`next-gen`, `seamless`, `modern`, `cutting-edge`, `đỉnh cao`), số thay đổi luôn có mốc so sánh (`+14.2% vs last month`).
+
+---
+
 Tài liệu này đặc tả toàn bộ quy chuẩn thiết kế giao diện UI/UX của dự án **Angular Web3 Wallet Template** (Web3 DApp Starter Kit & Component Showcase).
 
 ---

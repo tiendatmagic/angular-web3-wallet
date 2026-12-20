@@ -1,4 +1,4 @@
-<nav class="flex items-center flex-nowrap whitespace-nowrap text-sm font-bold text-slate-500 dark:text-slate-400 select-none overflow-x-auto py-1 no-scrollbar">
+<nav class="flex items-center flex-nowrap whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400 select-none overflow-x-auto py-1 no-scrollbar">
   @if (showHome) {
     <a
       routerLink="/"
@@ -28,7 +28,7 @@
       <span
         class="inline-flex items-center gap-1.5 shrink-0"
         [ngClass]="{
-          'text-primary font-extrabold': isLast,
+          'text-primary font-medium': isLast,
           'text-slate-600 dark:text-slate-300': !isLast
         }"
       >

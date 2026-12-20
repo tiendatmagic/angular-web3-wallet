@@ -2,9 +2,9 @@
       <div app-card>
         <div class="flex items-center justify-between mb-4">
           <h4
-            class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest flex items-center gap-2"
+            class="text-xs font-semibold text-slate-400 dark:text-slate-500  flex items-center gap-2"
           >
-            <app-icon name="tabs" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+            <app-icon name="tabs" class="w-3.5 h-3.5 text-primary" />
             {{ 'showcase.custom_tab_group' | translate }}
           </h4>
           <div class="w-36">
@@ -29,7 +29,7 @@
             class="text-xs font-mono text-slate-400 bg-slate-100 dark:bg-slate-950/40 rounded-lg px-3 py-2.5 flex items-center justify-between"
           >
             <span>activeTab = "{{ demoTabValue() }}"</span>
-            <span class="text-primary font-bold">size = "{{ demoTabSize() }}"</span>
+            <span class="text-primary font-medium">size = "{{ demoTabSize() }}"</span>
           </div>
         </div>
       </div>

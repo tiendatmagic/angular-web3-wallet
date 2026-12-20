@@ -8,12 +8,12 @@
     }
 
     <div
-      class="relative z-10 w-10 h-10 rounded-full flex items-center justify-center font-extrabold text-sm select-none shadow-sm transform-gpu transition-[transform,scale,box-shadow,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      class="relative z-10 w-10 h-10 rounded-full flex items-center justify-center font-medium text-sm select-none shadow-sm transform-gpu transition-[transform,scale,box-shadow,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
       [ngClass]="{
-        'bg-primary text-white shadow-primary/25 scale-105': getStepState(index) === 'completed',
-        'bg-gradient-to-r from-[var(--color-primary)] to-[var(--color-secondary)] text-white ring-4 ring-primary/20 shadow-primary/30 scale-110': getStepState(index) === 'active',
-        'bg-slate-100 dark:bg-slate-800/80 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700': getStepState(index) === 'pending',
-        'bg-rose-500 text-white shadow-rose-500/25 scale-105': getStepState(index) === 'error'
+        'bg-[var(--color-primary)] text-white': getStepState(index) === 'completed',
+        'bg-[var(--color-primary)] text-white ring-2 ring-[var(--color-primary)]/25': getStepState(index) === 'active',
+        'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-900/10 dark:border-white/10': getStepState(index) === 'pending',
+        'bg-rose-600 text-white': getStepState(index) === 'error'
       }"
     >
       @if (getStepState(index) === 'completed') {
@@ -42,11 +42,11 @@
 <ng-template #stepLabel let-step let-index="index" let-vertical="vertical">
   <div [ngClass]="vertical ? 'min-w-0 flex-1 pt-1' : 'min-w-0 w-full mt-3'">
     <span
-      class="block font-extrabold tracking-tight break-words leading-tight"
+      class="block font-medium tracking-tight break-words leading-tight"
       [ngClass]="{
         'text-sm': vertical,
         'text-xs sm:text-sm': !vertical,
-        'text-primary font-black': getStepState(index) === 'active',
+        'text-primary font-semibold': getStepState(index) === 'active',
         'text-slate-800 dark:text-slate-200': getStepState(index) === 'completed',
         'text-slate-400 dark:text-slate-500': getStepState(index) === 'pending',
         'text-rose-600 dark:text-rose-400': getStepState(index) === 'error'

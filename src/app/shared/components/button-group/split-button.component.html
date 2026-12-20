@@ -12,7 +12,7 @@
         aria-hidden="true"
       ></span>
     } @else if (icon) {
-      <app-icon [name]="icon" [class]="iconSizeClass + ' shrink-0'" strokeWidth="2.2" />
+      <app-icon [name]="icon" [class]="iconSizeClass + ' shrink-0'" />
     }
     <span>{{ label }}</span>
   </button>
@@ -40,7 +40,6 @@
         name="chevron-down"
         [class]="iconSizeClass + ' opacity-85 shrink-0 transition-transform duration-200 origin-center'"
         [class.rotate-180]="isMenuOpen()"
-        strokeWidth="2.4"
       />
     </button>
   </app-dropdown-menu>

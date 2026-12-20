@@ -11,7 +11,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 export class IconComponent {
     @Input() name: string = '';
 
-    @Input() strokeWidth: string | number = '2';
+    @Input() strokeWidth: string | number = '1.5';
 
     @Input() solid: boolean = false;
 

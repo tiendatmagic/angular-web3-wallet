@@ -50,7 +50,7 @@ export class ImageLightboxPageComponent {
 
   public readonly gallery: readonly LightboxImage[] = [
     {
-      src: makeSvgArtwork('Neon Genesis #01', 'Ethereum Mainnet • ERC-721', '#ff00dd', '#8000ff'),
+      src: makeSvgArtwork('Graphite Study #01', 'Ethereum Mainnet • ERC-721', '#2563eb', '#1e3a8a'),
       title: 'Neon Genesis #01',
       subtitle: 'Ethereum Mainnet • ERC-721',
       downloadName: 'neon-genesis-01.svg',

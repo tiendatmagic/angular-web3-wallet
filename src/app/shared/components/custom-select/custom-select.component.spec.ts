@@ -47,7 +47,7 @@ describe('CustomSelectComponent', () => {
     const popover = fixture.nativeElement.querySelector('.dropdown-menu-popover');
     expect(popover).toBeTruthy();
     expect(popover.classList.contains('p-2')).toBe(true);
-    expect(popover.classList.contains('rounded-[15px]')).toBe(true);
+    expect(popover.classList.contains('rounded-xl')).toBe(true);
   });
 
   it('should render option buttons with text-sm, font-semibold and rounded-[11px]', () => {

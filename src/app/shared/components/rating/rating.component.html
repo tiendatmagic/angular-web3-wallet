@@ -40,7 +40,6 @@
           <app-icon
             name="star"
             [class]="iconSizeClass + ' text-slate-300 dark:text-slate-700'"
-            strokeWidth="1.9"
           />
 
           @if (starState.solidPercent > 0) {
@@ -97,13 +96,13 @@
   </div>
 
   @if (showValue || activeLabel()) {
-    <div class="inline-flex items-center gap-1.5 text-xs font-extrabold">
+    <div class="inline-flex items-center gap-1.5 text-xs font-medium">
       @if (showValue) {
         <span
           class="font-mono"
           [ngClass]="
             isHoverPreviewActive()
-              ? 'italic text-slate-500 dark:text-slate-400'
+              ? 'text-slate-500 dark:text-slate-400'
               : 'text-slate-700 dark:text-slate-200'
           "
         >
@@ -112,10 +111,10 @@
       }
       @if (activeLabel()) {
         <span
-          class="font-bold"
+          class="font-medium"
           [ngClass]="
             isHoverPreviewActive()
-              ? 'italic text-slate-400/80 dark:text-slate-500/80'
+              ? 'text-slate-400/80 dark:text-slate-500/80'
               : 'text-slate-500 dark:text-slate-400'
           "
         >

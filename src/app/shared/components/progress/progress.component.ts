@@ -102,7 +102,7 @@ export class ProgressComponent {
       case 'info':
         return 'bg-sky-500 dark:bg-sky-400';
       case 'gradient':
-        return 'bg-gradient-to-r from-primary to-secondary';
+        return 'bg-[var(--color-primary)]';
       default:
         return 'bg-primary';
     }

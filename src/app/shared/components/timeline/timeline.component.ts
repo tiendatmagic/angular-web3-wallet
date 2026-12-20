@@ -77,13 +77,13 @@ export class TimelineComponent {
     const status = item.status || 'default';
     switch (status) {
       case 'primary':
-        return 'bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] text-white shadow-sm shadow-[var(--color-primary)]/25';
+        return 'bg-[var(--color-primary)] text-white';
       case 'success':
-        return 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/25';
+        return 'bg-emerald-500 text-white shadow-sm';
       case 'warning':
         return 'bg-amber-500 text-white shadow-sm shadow-amber-500/25';
       case 'danger':
-        return 'bg-rose-500 text-white shadow-sm shadow-rose-500/25';
+        return 'bg-rose-500 text-white shadow-sm';
       case 'info':
         return 'bg-sky-500 text-white shadow-sm shadow-sky-500/25';
       case 'default':

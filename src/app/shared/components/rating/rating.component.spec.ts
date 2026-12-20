@@ -91,7 +91,7 @@ describe('RatingComponent', () => {
     const slider = fixture.nativeElement.querySelector('[role="slider"]') as HTMLElement;
     expect(slider.getAttribute('aria-valuenow')).toBe('3.5');
     expect(fixture.nativeElement.querySelector('.decoration-dashed')).toBeNull();
-    expect(fixture.nativeElement.querySelector('.italic')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.italic')).toBeNull();
   });
 
   it('shows fading ghost slices when hovering lower than committed value', () => {

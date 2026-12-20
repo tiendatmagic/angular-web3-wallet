@@ -2,8 +2,8 @@
   <div class="space-y-6">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div app-card>
-        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-          <app-icon name="keyboard" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+        <h4 class="text-xs font-semibold text-slate-400 dark:text-slate-500  mb-4 flex items-center gap-2">
+          <app-icon name="keyboard" class="w-3.5 h-3.5 text-primary" />
           {{ 'cards.kbd_demo.single_title' | translate }}
         </h4>
 
@@ -15,8 +15,8 @@
       </div>
 
       <div app-card>
-        <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-          <app-icon name="bolt" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+        <h4 class="text-xs font-semibold text-slate-400 dark:text-slate-500  mb-4 flex items-center gap-2">
+          <app-icon name="bolt" class="w-3.5 h-3.5 text-primary" />
           {{ 'cards.kbd_demo.combos_title' | translate }}
         </h4>
 
@@ -26,7 +26,7 @@
               @for (key of combo; track key; let isLast = $last) {
                 <kbd app-kbd>{{ key }}</kbd>
                 @if (!isLast) {
-                  <span class="text-xs font-bold text-slate-400 select-none">+</span>
+                  <span class="text-xs font-medium text-slate-400 select-none">+</span>
                 }
               }
             </div>
@@ -36,8 +36,8 @@
     </div>
 
     <div app-card>
-      <h4 class="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-4 flex items-center gap-2">
-        <app-icon name="list" class="w-3.5 h-3.5 text-primary" strokeWidth="2.5" />
+      <h4 class="text-xs font-semibold text-slate-400 dark:text-slate-500  mb-4 flex items-center gap-2">
+        <app-icon name="list" class="w-3.5 h-3.5 text-primary" />
         {{ 'cards.kbd_demo.table_title' | translate }}
       </h4>
 
@@ -51,7 +51,7 @@
               @for (key of row.keys; track key; let isLast = $last) {
                 <app-kbd>{{ key }}</app-kbd>
                 @if (!isLast) {
-                  <span class="text-[11px] font-bold text-slate-400 select-none">+</span>
+                  <span class="text-[11px] font-medium text-slate-400 select-none">+</span>
                 }
               }
             </div>

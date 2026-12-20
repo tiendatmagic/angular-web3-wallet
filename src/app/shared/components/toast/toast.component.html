@@ -5,7 +5,7 @@
     <div
       (mouseenter)="toastService.pauseToast(toast.id)"
       (mouseleave)="toastService.resumeToast(toast.id)"
-      class="relative flex items-center gap-3 bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 px-4 py-3 rounded-[15px] shadow-lg border border-slate-200/50 dark:border-slate-800/50 backdrop-blur-xl overflow-hidden w-full group transform-gpu transition-[transform,scale,opacity,box-shadow,background-color] duration-200 min-h-[52px]"
+      class="relative flex items-center gap-3 bg-[var(--surface-card)] text-[var(--text-primary)] px-4 py-3 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] border border-slate-900/10 dark:border-white/10 overflow-hidden w-full group transform-gpu transition-[transform,opacity,box-shadow,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-12"
       [class.toast-animate]="!toast.closing"
       [class.toast-animate-out]="toast.closing"
       [class.pointer-events-auto]="!toast.closing"
@@ -18,13 +18,12 @@
         <app-icon
           [name]="getIconName(toast.type)"
           class="w-3.5 h-3.5 flex items-center justify-center"
-          strokeWidth="3"
         />
       </div>
 
       <div class="flex-1 min-w-0 flex items-center py-0.5">
         <p
-          class="text-xs sm:text-sm font-bold leading-snug tracking-tight text-slate-800 dark:text-slate-200 break-words"
+          class="text-xs sm:text-sm font-medium leading-snug tracking-tight text-slate-800 dark:text-slate-200 break-words"
         >
           {{ toast.message }}
         </p>
@@ -36,7 +35,7 @@
         class="btn-close-sm ml-auto"
         [attr.aria-label]="'common.close' | translate"
       >
-        <app-icon name="close" class="w-3.5 h-3.5 flex items-center justify-center" strokeWidth="2.5" />
+        <app-icon name="close" class="w-3.5 h-3.5 flex items-center justify-center" />
       </button>
 
       <div

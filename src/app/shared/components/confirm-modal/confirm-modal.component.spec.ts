@@ -40,7 +40,7 @@ describe('ConfirmModalComponent', () => {
       const dialog = fixture.nativeElement.querySelector('.glass-dialog');
       expect(dialog).toBeTruthy();
       expect(dialog?.classList.contains('animate-modal-in')).toBe(true);
-      expect(dialog?.classList.contains('rounded-[15px]')).toBe(true);
+      expect(dialog?.classList.contains('rounded-xl')).toBe(true);
     });
 
     it('should emit confirm and cancel events on user action', () => {

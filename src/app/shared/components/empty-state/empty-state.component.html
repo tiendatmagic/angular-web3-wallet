@@ -1,35 +1,31 @@
 <div
-  class="h-full flex flex-col items-center justify-center text-center rounded-[15px] p-6 sm:p-8 border border-dashed border-slate-300/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30 backdrop-blur-sm transition-[background-color,box-shadow] duration-300"
+  class="h-full flex flex-col items-center justify-center text-center rounded-xl p-6 sm:p-8 border border-dashed border-slate-900/12 dark:border-white/12 bg-[var(--surface-raised)]/50 transition-[background-color] duration-150"
   [ngClass]="{
     'py-6 px-4': size === 'sm',
     'py-10 px-6 sm:px-8': size === 'md',
-    'py-16 px-8 sm:px-12': size === 'lg',
+    'py-14 px-8 sm:px-12': size === 'lg',
   }"
 >
   <div
-    class="relative inline-flex items-center justify-center rounded-[15px] bg-gradient-to-br from-primary/10 via-secondary/10 to-primary/10 dark:from-primary/20 dark:via-secondary/20 dark:to-primary/20 border border-primary/20 dark:border-primary/30 text-primary mb-4 shadow-sm"
+    class="inline-flex items-center justify-center rounded-lg bg-[var(--surface-card)] border border-slate-900/8 dark:border-white/8 text-slate-500 dark:text-slate-400 mb-4"
     [ngClass]="{
-      'w-12 h-12': size === 'sm',
-      'w-16 h-16': size === 'md',
-      'w-20 h-20': size === 'lg',
+      'w-10 h-10': size === 'sm',
+      'w-12 h-12': size === 'md',
+      'w-14 h-14': size === 'lg',
     }"
   >
     <app-icon
       [name]="iconName"
-      [class]="size === 'sm' ? 'w-6 h-6' : size === 'md' ? 'w-8 h-8' : 'w-10 h-10'"
+      [class]="size === 'sm' ? 'w-4 h-4' : size === 'md' ? 'w-5 h-5' : 'w-6 h-6'"
     ></app-icon>
-
-    <span
-      class="absolute -inset-1 rounded-[15px] bg-primary/10 dark:bg-primary/10 animate-pulse -z-10"
-    ></span>
   </div>
 
   <h3
-    class="font-black text-slate-800 dark:text-slate-100 tracking-tight"
+    class="font-medium text-[var(--text-primary)] leading-snug"
     [ngClass]="{
-      'text-base': size === 'sm',
-      'text-lg sm:text-xl': size === 'md',
-      'text-xl sm:text-2xl': size === 'lg',
+      'text-sm': size === 'sm',
+      'text-base': size === 'md',
+      'text-lg': size === 'lg',
     }"
   >
     {{ displayTitle }}
@@ -37,16 +33,16 @@
 
   @if (displayDescription) {
     <p
-      class="text-slate-500 dark:text-slate-400 max-w-md mt-1.5 font-semibold leading-relaxed"
+      class="text-slate-600 dark:text-slate-400 max-w-md mt-1.5 font-normal leading-relaxed"
       [ngClass]="{
         'text-xs': size === 'sm',
-        'text-sm': size === 'md',
-        'text-base': size === 'lg',
+        'text-[13px]': size === 'md',
+        'text-sm': size === 'lg',
       }"
     >
       {{ displayDescription }}
     </p>
   }
 
-  <div class="mt-5 empty:hidden flex flex-wrap sm:flex-row flex-col items-center justify-center gap-3"><ng-content></ng-content></div>
+  <div class="mt-5 empty:hidden flex flex-wrap sm:flex-row flex-col items-center justify-center gap-2"><ng-content></ng-content></div>
 </div>

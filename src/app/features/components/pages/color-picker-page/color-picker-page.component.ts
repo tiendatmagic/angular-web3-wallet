@@ -12,8 +12,8 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { ToastService } from '@core/services/toast.service';
 import { TranslationService } from '@core/services/translation.service';
 
-const DEFAULT_PRIMARY = '#ff00dd';
-const DEFAULT_SECONDARY = '#8000ff';
+const DEFAULT_PRIMARY = '#2563eb';
+const DEFAULT_SECONDARY = '#1d4ed8';
 
 @Component({
   selector: 'app-color-picker-page',
@@ -41,8 +41,8 @@ export class ColorPickerPageComponent {
 
   public readonly primaryColor = signal<string>(DEFAULT_PRIMARY);
   public readonly secondaryColor = signal<string>(DEFAULT_SECONDARY);
-  public readonly inlineColor = signal<string>('#ff00dd');
-  public readonly popoverColor = signal<string>('#06b6d4');
+  public readonly inlineColor = signal<string>('#2563eb');
+  public readonly popoverColor = signal<string>('#0f766e');
 
   public onPrimaryChange(hex: string): void {
     this.primaryColor.set(hex);

@@ -54,6 +54,6 @@ describe('EmptyStateComponent', () => {
 
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('p')).toBeNull();
-    expect(el.querySelector('h3')?.classList.contains('text-base')).toBe(true);
+    expect(el.querySelector('h3')?.classList.contains('text-sm')).toBe(true);
   });
 });

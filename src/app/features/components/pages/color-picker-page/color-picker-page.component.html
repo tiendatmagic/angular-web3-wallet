@@ -2,7 +2,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <div app-card class="space-y-5">
       <div>
-        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+        <h3 class="text-base font-medium text-slate-800 dark:text-white">
           {{ 'cards.color_picker.theme_title' | translate }}
         </h3>
         <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
@@ -29,11 +29,11 @@
       <div class="space-y-3 pt-1">
         <span class="form-label">{{ 'cards.color_picker.preview_label' | translate }}</span>
         <div
-          class="h-14 rounded-[15px] shadow-md flex items-center justify-between px-4 text-white"
+          class="h-14 rounded-xl shadow-md flex items-center justify-between px-4 text-white"
           [style.background]="'linear-gradient(135deg, ' + primaryColor() + ', ' + secondaryColor() + ')'"
         >
-          <span class="text-sm font-black tracking-tight">Angular Web3 Theme</span>
-          <span class="font-mono text-[11px] font-bold opacity-90">
+          <span class="text-sm font-semibold tracking-tight">Angular Web3 Theme</span>
+          <span class="font-mono text-[11px] font-medium opacity-90">
             {{ primaryColor() }} → {{ secondaryColor() }}
           </span>
         </div>
@@ -56,7 +56,7 @@
     <div class="space-y-6">
       <div app-card class="space-y-4">
         <div>
-          <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          <h3 class="text-base font-medium text-slate-800 dark:text-white">
             {{ 'cards.color_picker.popover_title' | translate }}
           </h3>
           <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">
@@ -72,7 +72,7 @@
 
       <div app-card class="space-y-4">
         <div>
-          <h3 class="text-base font-extrabold text-slate-800 dark:text-white">
+          <h3 class="text-base font-medium text-slate-800 dark:text-white">
             {{ 'cards.color_picker.inline_title' | translate }}
           </h3>
           <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">

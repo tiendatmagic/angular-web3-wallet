@@ -30,16 +30,16 @@ export interface HsvColor {
 }
 
 export const DEFAULT_COLOR_PRESETS: readonly string[] = [
-  '#ff00dd',
-  '#8000ff',
-  '#7c3aed',
-  '#c084fc',
-  '#3b82f6',
+  '#2563eb',
+  '#1d4ed8',
+  '#0f766e',
   '#06b6d4',
   '#10b981',
   '#f59e0b',
   '#f43f5e',
-  '#0f172a',
+  '#525252',
+  '#171717',
+  '#7c3aed',
 ];
 
 function clamp(val: number, min: number, max: number): number {
@@ -58,7 +58,7 @@ export function normalizeHex(input: string): string | null {
 }
 
 export function hexToHsv(hex: string): HsvColor {
-  const normalized = normalizeHex(hex) ?? '#ff00dd';
+  const normalized = normalizeHex(hex) ?? '#2563eb';
   const r = parseInt(normalized.slice(1, 3), 16) / 255;
   const g = parseInt(normalized.slice(3, 5), 16) / 255;
   const b = parseInt(normalized.slice(5, 7), 16) / 255;
@@ -139,9 +139,9 @@ export class ColorPickerComponent implements ControlValueAccessor, OnInit, OnDes
   @ViewChild('svArea') svArea?: ElementRef<HTMLElement>;
   @ViewChild('hueBar') hueBar?: ElementRef<HTMLElement>;
 
-  public readonly hexSignal = signal<string>('#ff00dd');
-  public readonly hsvSignal = signal<HsvColor>(hexToHsv('#ff00dd'));
-  public readonly hexDraft = signal<string>('#ff00dd');
+  public readonly hexSignal = signal<string>('#2563eb');
+  public readonly hsvSignal = signal<HsvColor>(hexToHsv('#2563eb'));
+  public readonly hexDraft = signal<string>('#2563eb');
   public readonly isOpen = signal<boolean>(false);
 
   private readonly disabledSignal = signal<boolean>(false);
