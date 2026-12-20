@@ -55,7 +55,7 @@
                   [class.ring-2]="demoAuraVariant() === 'primary'"
                   [class.ring-primary]="demoAuraVariant() === 'primary'"
                   (click)="demoAuraVariant.set('primary')"
-                  class="!px-2 !py-2 text-xs font-bold text-primary justify-center"
+                  class="!px-2 !py-2 text-xs font-bold text-fuchsia-700 dark:text-primary justify-center"
                 >
                   {{ 'showcase.primary' | translate }}
                 </button>
@@ -77,9 +77,11 @@
                   [class.ring-2]="demoAuraVariant() === 'rainbow'"
                   [class.ring-red-500]="demoAuraVariant() === 'rainbow'"
                   (click)="demoAuraVariant.set('rainbow')"
-                  class="!px-2 !py-2 text-xs font-bold text-transparent bg-gradient-to-r from-red-500 via-green-500 to-blue-500 bg-clip-text justify-center"
+                  class="!px-2 !py-2 text-xs font-bold justify-center"
                 >
-                  {{ 'showcase.rainbow' | translate }}
+                  <span class="bg-gradient-to-r from-red-700 via-emerald-700 to-blue-700 dark:from-red-400 dark:via-green-400 dark:to-blue-400 bg-clip-text text-transparent">
+                    {{ 'showcase.rainbow' | translate }}
+                  </span>
                 </button>
                 <button
                   app-button
@@ -88,7 +90,7 @@
                   [class.ring-2]="demoAuraVariant() === 'holo'"
                   [class.ring-indigo-400]="demoAuraVariant() === 'holo'"
                   (click)="demoAuraVariant.set('holo')"
-                  class="!px-2 !py-2 text-xs font-bold text-indigo-400 justify-center"
+                  class="!px-2 !py-2 text-xs font-bold text-indigo-700 dark:text-indigo-300 justify-center"
                 >
                   {{ 'showcase.holographic' | translate }}
                 </button>
@@ -99,7 +101,7 @@
                   [class.ring-2]="demoAuraVariant() === 'gold'"
                   [class.ring-yellow-500]="demoAuraVariant() === 'gold'"
                   (click)="demoAuraVariant.set('gold')"
-                  class="!px-2 !py-2 text-xs font-bold text-yellow-500 justify-center"
+                  class="!px-2 !py-2 text-xs font-bold text-yellow-800 dark:text-yellow-400 justify-center"
                 >
                   {{ 'showcase.gold_metallic' | translate }}
                 </button>
@@ -110,7 +112,7 @@
                   [class.ring-2]="demoAuraVariant() === 'silver'"
                   [class.ring-slate-400]="demoAuraVariant() === 'silver'"
                   (click)="demoAuraVariant.set('silver')"
-                  class="!px-2 !py-2 text-xs font-bold text-slate-400 justify-center"
+                  class="!px-2 !py-2 text-xs font-bold text-slate-600 dark:text-slate-300 justify-center"
                 >
                   {{ 'showcase.silver_metallic' | translate }}
                 </button>
@@ -121,7 +123,7 @@
                   [class.ring-2]="demoAuraVariant() === 'glow'"
                   [class.ring-emerald-500]="demoAuraVariant() === 'glow'"
                   (click)="demoAuraVariant.set('glow')"
-                  class="!px-2 !py-2 text-xs font-bold text-emerald-500 justify-center"
+                  class="!px-2 !py-2 text-xs font-bold text-emerald-800 dark:text-emerald-400 justify-center"
                 >
                   {{ 'showcase.static_glow' | translate }}
                 </button>

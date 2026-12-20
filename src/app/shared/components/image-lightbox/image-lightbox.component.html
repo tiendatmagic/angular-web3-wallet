@@ -113,7 +113,7 @@
           @if (showZoom) {
             <button
               type="button"
-              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80"
+              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/90 dark:hover:bg-slate-800/90"
               (click)="zoomOut()"
               [attr.aria-label]="labels().zoomOutAria"
             >
@@ -124,7 +124,7 @@
             </span>
             <button
               type="button"
-              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80"
+              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/90 dark:hover:bg-slate-800/90"
               (click)="zoomIn()"
               [attr.aria-label]="labels().zoomInAria"
             >
@@ -135,7 +135,7 @@
           @if (showRotate) {
             <button
               type="button"
-              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80 ml-1"
+              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/90 dark:hover:bg-slate-800/90 ml-1"
               (click)="rotateLeft()"
               [attr.aria-label]="labels().rotateLeftAria"
             >
@@ -146,7 +146,7 @@
             </button>
             <button
               type="button"
-              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80"
+              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/90 dark:hover:bg-slate-800/90"
               (click)="rotateRight()"
               [attr.aria-label]="labels().rotateRightAria"
             >
@@ -160,7 +160,7 @@
           @if (showZoom || showRotate) {
             <button
               type="button"
-              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80"
+              class="btn-close-sm bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/90 dark:hover:bg-slate-800/90"
               (click)="resetTransform()"
               [attr.aria-label]="labels().resetViewAria"
             >

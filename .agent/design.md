@@ -293,7 +293,7 @@ Các bề mặt nổi sử dụng các utility toàn cục trong `src/styles.scs
 
 - **Cơ chế điều khiển**: Điều khiển qua `ModalService` và `ModalRef`. Không dùng native `alert` / `confirm` của trình duyệt.
 - **Quy Chuẩn Hiệu Ứng Zoom In Bắt Buộc**: 100% modal trong hệ thống (bao gồm `ModalComponent`, `ModalWrapperComponent`, `ConfirmModalComponent`, `DeleteConfirmModalComponent`, Preview Modal của `FileUploadComponent`, và mọi dynamic modal mở qua `ModalService.open()`) **bắt buộc** phải áp dụng hiệu ứng **Zoom In** khi hiển thị:
-  - **Khung Dialog (`glass-dialog`)**: Gán class `animate-modal-in` (hoặc alias utility `modal-zoom-in`).
+  - **Khung Dialog (`glass-dialog`)**: Gán class `animate-modal-in`.
     - **Keyframe `modalZoomIn`**: Chuyển đổi từ `opacity: 0; transform: scale(0.92);` sang `opacity: 1; transform: scale(1);`.
     - **Thời lượng & Easing**: `200ms cubic-bezier(0.16, 1, 0.3, 1)` với tâm co giãn `transform-origin: center center`.
     - **Tối ưu phần cứng**: Khai báo `will-change: transform, opacity`, đảm bảo hoạt ảnh hiển thị tức thì, mượt mà 60-120fps không lag giật.
@@ -320,7 +320,7 @@ Tất cả các nút đều kế thừa `.btn` cơ sở với `select-none`, `cu
 - `.btn-sm`: `px-3 py-1.5 text-xs rounded-lg gap-1`
 - `.btn-md`: `px-4 py-2.5 text-sm rounded-xl gap-1.5`
 - `.btn-lg`: `px-6 py-3.5 text-base rounded-[12px] gap-2 font-extrabold`
-- `.btn-full`: `w-full justify-center`
+- Nút trải dài toàn chiều rộng: dùng trực tiếp utility Tailwind `w-full justify-center`.
 
 ### 6.5. Biểu Tượng Vector SVG (100% NO Raw Emojis)
 

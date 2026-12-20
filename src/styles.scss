@@ -57,9 +57,7 @@
 :root {
   --dynamic-primary: #ff00dd;
   --dynamic-secondary: #8000ff;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring-snappy: cubic-bezier(0.34, 1.45, 0.64, 1);
-  --ease-spring-soft: cubic-bezier(0.34, 1.25, 0.64, 1);
 }
 
 html.dark {
@@ -68,8 +66,7 @@ html.dark {
 
 @layer base {
   html {
-    @apply bg-slate-50;
-    max-width: 100vw;
+    @apply bg-slate-50 max-w-[100vw];
   }
 
   html.dark {
@@ -77,10 +74,7 @@ html.dark {
   }
 
   body {
-    font-family: var(--font-sans);
-    @apply bg-slate-50 text-slate-900 min-h-screen m-0;
-    overflow-x: hidden;
-    max-width: 100vw;
+    @apply font-sans bg-slate-50 text-slate-900 min-h-screen m-0 overflow-x-hidden max-w-[100vw];
   }
 
   html.dark body,
@@ -111,9 +105,6 @@ html.theme-transition-disabled,
 html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill),
 html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill)::before,
 html.theme-transition-disabled *:not(.theme-switcher-pill):not(.tab-group-pill)::after {
-  -webkit-transition: none !important;
-  -moz-transition: none !important;
-  -o-transition: none !important;
   transition: none !important;
 }
 
@@ -622,13 +613,17 @@ body.dark ::-webkit-scrollbar-thumb {
   }
 }
 
-@utility no-scrollbar {
+@mixin hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
     @apply hidden;
   }
+}
+
+@utility no-scrollbar {
+  @include hide-scrollbar;
 }
 
 @utility toast-animate {
@@ -677,12 +672,12 @@ body.dark ::-webkit-scrollbar-thumb {
   animation: var(--animate-drawer-bottom-out);
 }
 @utility animate-modal-in {
+  @apply origin-center;
   animation: var(--animate-modal-in);
-  transform-origin: center center;
 }
 @utility animate-modal-out {
+  @apply origin-center;
   animation: var(--animate-modal-out);
-  transform-origin: center center;
   will-change: transform, opacity;
 }
 @utility animate-modal-backdrop-in {
@@ -699,10 +694,6 @@ body.dark ::-webkit-scrollbar-thumb {
 @utility animate-ring-burst {
   animation: var(--animate-ring-burst);
   will-change: transform, opacity;
-}
-@utility modal-zoom-in {
-  animation: var(--animate-modal-in);
-  transform-origin: center center;
 }
 @utility animate-scale-up {
   animation: var(--animate-scale-up);
@@ -723,21 +714,6 @@ body.dark ::-webkit-scrollbar-thumb {
   animation: var(--animate-otp-success-wave);
   will-change: transform;
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .animate-spin {
-    animation-duration: 3s !important;
-    animation-iteration-count: infinite !important;
-  }
-}
 @utility animate-wave-1 {
   animation: var(--animate-wave-1);
 }
@@ -749,52 +725,48 @@ body.dark ::-webkit-scrollbar-thumb {
 }
 
 @utility animate-popover-in-top {
+  @apply origin-bottom;
   animation: var(--animate-popover-in-top);
-  transform-origin: bottom center;
   will-change: transform, translate, scale, opacity;
 }
 @utility animate-popover-in-bottom {
+  @apply origin-top;
   animation: var(--animate-popover-in);
-  transform-origin: top center;
   will-change: transform, translate, scale, opacity;
 }
 @utility animate-popover-in-left {
+  @apply origin-right;
   animation: var(--animate-popover-in-left);
-  transform-origin: right center;
   will-change: transform, translate, scale, opacity;
 }
 @utility animate-popover-in-right {
+  @apply origin-left;
   animation: var(--animate-popover-in-right);
-  transform-origin: left center;
   will-change: transform, translate, scale, opacity;
 }
 @utility dropdown-menu-popover {
+  @apply origin-top select-none;
   animation: var(--animate-popover-in);
-  transform-origin: top center;
-  user-select: none;
   will-change: transform, translate, scale, opacity;
 }
 @utility dropdown-submenu-popover {
+  @apply origin-top-left select-none;
   animation: var(--animate-popover-submenu-in);
-  transform-origin: left top;
-  user-select: none;
   will-change: transform, translate, scale, opacity;
 }
 @utility date-picker-popover {
+  @apply origin-top select-none;
   animation: var(--animate-popover-in);
-  transform-origin: top center;
-  user-select: none;
   will-change: transform, translate, scale, opacity;
 }
 @utility date-time-range-popover {
+  @apply origin-top select-none;
   animation: var(--animate-popover-in);
-  transform-origin: top center;
-  user-select: none;
   will-change: transform, translate, scale, opacity;
 }
 @utility animate-popover-out {
+  @apply pointer-events-none;
   animation: var(--animate-popover-out);
-  pointer-events: none;
   will-change: transform, scale, opacity;
 }
 @utility animate-calendar-next {
@@ -814,38 +786,19 @@ body.dark ::-webkit-scrollbar-thumb {
   pointer-events: none;
 }
 
-.skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700) {
-  position: relative;
-  overflow: hidden;
-}
+@layer components {
+  .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700) {
+    @apply relative overflow-hidden;
+  }
 
-.skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700)::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.55) 50%,
-    transparent 100%
-  );
-  animation: skeletonShimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700)::after {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    transparent 100%
-  );
-}
-
-@media (prefers-reduced-motion: reduce) {
   .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700)::after {
-    animation: none;
-    display: none;
+    @apply content-[''] absolute inset-0 bg-gradient-to-r from-transparent via-white/55 to-transparent;
+    transform: translateX(-100%);
+    animation: skeletonShimmer 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700)::after {
+    @apply via-white/[0.08];
   }
 }
 
@@ -872,45 +825,60 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
   transform-origin: left center;
 }
 
+@layer components {
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-danger-light,
+.btn-cancel,
+.btn-ghost,
+.btn-success,
+.btn-info,
+.btn-reload,
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5;
+}
+
 .btn {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl whitespace-nowrap transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5;
+  @apply whitespace-nowrap;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white shadow-md shadow-primary/15 hover:shadow-primary/25;
+  @apply bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white shadow-md shadow-primary/15 hover:shadow-primary/25;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-primary/[0.08] border border-primary/[0.20] text-primary hover:bg-primary/[0.15] hover:border-primary/[0.30] dark:bg-secondary/[0.12] dark:border-secondary/[0.30] dark:text-secondary dark:hover:bg-secondary/[0.20] dark:hover:border-secondary/[0.45];
+  @apply bg-primary/[0.08] border border-primary/[0.20] text-primary hover:bg-primary/[0.15] hover:border-primary/[0.30] dark:bg-secondary/[0.12] dark:border-secondary/[0.30] dark:text-secondary dark:hover:bg-secondary/[0.20] dark:hover:border-secondary/[0.45];
 }
 
 .btn-danger {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/15 hover:shadow-rose-500/25;
+  @apply bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/15 hover:shadow-rose-500/25;
 }
 
 .btn-danger-light {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-rose-500/[0.08] border border-rose-500/20 text-rose-600 hover:bg-rose-500/[0.15] dark:bg-rose-400/[0.15] dark:border-rose-400/30 dark:text-rose-300 dark:hover:bg-rose-400/[0.25] shadow-xs;
+  @apply bg-rose-500/[0.08] border border-rose-500/20 text-rose-600 hover:bg-rose-500/[0.15] dark:bg-rose-400/[0.15] dark:border-rose-400/30 dark:text-rose-300 dark:hover:bg-rose-400/[0.25] shadow-xs;
 }
 
 .btn-cancel {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-slate-200/90 hover:bg-slate-300/90 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/50 dark:border-slate-800/50 text-slate-800 dark:text-slate-100 hover:text-slate-950 dark:hover:text-white shadow-xs;
+  @apply bg-slate-200/90 hover:bg-slate-300/90 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200/50 dark:border-slate-800/50 text-slate-800 dark:text-slate-100 hover:text-slate-950 dark:hover:text-white shadow-xs;
 }
 
 .btn-ghost {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-transparent;
+  @apply bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-transparent;
 }
 
 .btn-success {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/15 hover:shadow-emerald-500/25;
+  @apply bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/15 hover:shadow-emerald-500/25;
 }
 
 .btn-info {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/15 hover:shadow-blue-600/25;
+  @apply bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/15 hover:shadow-blue-600/25;
 }
 
 .btn-reload,
 .btn-outline {
-  @apply inline-flex items-center justify-center gap-1.5 font-bold text-sm rounded-xl transition-[transform,scale,background-color,background-image,box-shadow,opacity] duration-200 cursor-pointer select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed px-4 py-2.5 bg-white dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-50 hover:text-[var(--color-primary)] dark:hover:bg-slate-900 dark:hover:text-white shadow-2xs;
+  @apply bg-white dark:bg-slate-950 border border-slate-200/50 dark:border-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-50 hover:text-[var(--color-primary)] dark:hover:bg-slate-900 dark:hover:text-white shadow-2xs;
 }
 
 .btn-close {
@@ -940,34 +908,30 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
 .btn-group-attached-h > .btn,
 .btn-group-attached-h > button,
 .btn-group-attached-h > a {
-  border-radius: 0;
-  box-shadow: none;
+  @apply rounded-none shadow-none;
 }
 
 .btn-group-attached-h > *:not(:first-child) {
-  margin-left: -1px;
+  @apply -ml-px;
 }
 
 .btn-group-attached-h > *:first-child,
 .btn-group-attached-h > *:first-child > .btn,
 .btn-group-attached-h > *:first-child > button,
 .btn-group-attached-h > *:first-child > a {
-  border-top-left-radius: 12px;
-  border-bottom-left-radius: 12px;
+  @apply rounded-l-[12px];
 }
 
 .btn-group-attached-h > *:last-child,
 .btn-group-attached-h > *:last-child > .btn,
 .btn-group-attached-h > *:last-child > button,
 .btn-group-attached-h > *:last-child > a {
-  border-top-right-radius: 12px;
-  border-bottom-right-radius: 12px;
+  @apply rounded-r-[12px];
 }
 
 .btn-group-attached-h > *:hover,
 .btn-group-attached-h > *:focus-within {
-  position: relative;
-  z-index: 10;
+  @apply relative z-10;
 }
 
 .split-btn-group {
@@ -978,8 +942,7 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
 .split-btn-group > app-dropdown-menu > div,
 .split-btn-group > app-dropdown-menu > div > div:not(.dropdown-menu-popover),
 .split-btn-group > app-dropdown-menu > div > div:not(.dropdown-menu-popover) > div {
-  display: inline-flex;
-  align-items: stretch;
+  @apply inline-flex items-stretch;
 }
 
 .btn-group-attached-v {
@@ -989,33 +952,25 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
 .btn-group-attached-v > .btn,
 .btn-group-attached-v > button,
 .btn-group-attached-v > a {
-  border-radius: 0;
-  box-shadow: none;
-  width: 100%;
+  @apply rounded-none shadow-none w-full;
 }
 
 .btn-group-attached-v > *:not(:first-child) {
-  margin-top: -1px;
+  @apply -mt-px;
 }
 
 .btn-group-attached-v > *:first-child {
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
+  @apply rounded-t-[12px];
 }
 
 .btn-group-attached-v > *:last-child {
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
+  @apply rounded-b-[12px];
 }
 
 .btn-group-attached-v > *:hover,
 .btn-group-attached-v > *:focus-within {
-  position: relative;
-  z-index: 10;
+  @apply relative z-10;
 }
-
-.btn-full {
-  @apply w-full justify-center;
 }
 
 @mixin form-control-base {
@@ -1036,8 +991,12 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
   @apply py-3 px-4 transition-[background-color,box-shadow] duration-200 resize-none;
 }
 
-@utility form-label {
+@mixin form-label-base {
   @apply block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider select-none;
+}
+
+@utility form-label {
+  @include form-label-base;
 }
 
 @utility form-field {
@@ -1046,7 +1005,7 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
   & > label,
   & > div > label:not(.group):not([class*="custom-"]):not(.sr-only),
   .form-label {
-    @apply block text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider select-none;
+    @include form-label-base;
   }
 }
 
@@ -1057,12 +1016,7 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
 
 @utility tab-group {
   @apply h-[42px] flex items-center gap-1 bg-slate-100 dark:bg-slate-950/40 p-1 rounded-xl border border-slate-200/40 dark:border-slate-800/40 overflow-x-auto flex-nowrap shrink-0 max-w-full select-none;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    @apply hidden;
-  }
+  @include hide-scrollbar;
 }
 
 @utility tab-group-sm {
@@ -1107,36 +1061,26 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
 
 @utility glass-popover {
   @apply bg-white/90 dark:bg-slate-900/85 backdrop-blur-xl shadow-lg shadow-slate-900/10 dark:shadow-slate-950/50;
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
 }
 
 @utility glass-dialog {
   @apply bg-white/98 dark:bg-slate-900/95 backdrop-blur-xl shadow-xl shadow-slate-900/15 dark:shadow-slate-950/60;
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
 }
 
 @utility glass-header {
   @apply bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl;
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
 }
 
 .app-ripple-element {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
+  @apply absolute rounded-full pointer-events-none origin-center z-10;
   background-color: currentColor;
   transform: scale(0);
-  transform-origin: center center;
   opacity: var(--ripple-opacity, 0.35);
   animation-name: app-ripple-scale, app-ripple-fade;
   animation-duration: var(--ripple-duration, 600ms);
   animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1), linear;
   animation-fill-mode: forwards;
   will-change: transform, opacity;
-  z-index: 10;
 }
 
 @utility aura-wrapper {
@@ -1212,6 +1156,7 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
   border-radius: inherit;
 }
 
+@layer components {
 .tok-keyword {
   @apply text-violet-600 dark:text-violet-400 font-semibold;
 }
@@ -1285,29 +1230,18 @@ html.dark .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .da
 .alert-error-bordered {
   @apply bg-rose-100/85 text-rose-950 border border-rose-400/60 dark:bg-rose-950/50 dark:text-rose-200 dark:border-rose-600/60;
 }
+}
 
 
 /* ==========================================================================
    Global Placeholder Typography Standardization (Consistent 14px, Font-Normal)
    ========================================================================== */
-::placeholder,
-::-webkit-input-placeholder,
-::-moz-placeholder,
-:-ms-input-placeholder {
-  font-size: 0.875rem !important; /* text-sm 14px */
-  font-weight: 400 !important; /* font-normal thanh thoat */
-  font-family: var(--font-sans) !important;
-  color: rgb(148 163 184) !important; /* slate-400 */
-  letter-spacing: normal !important;
-  text-transform: none !important;
-  line-height: normal !important;
+::placeholder {
+  @apply text-sm! font-normal! font-sans! text-slate-400! tracking-normal! normal-case! leading-normal!;
 }
 
-html.dark ::placeholder,
-html.dark ::-webkit-input-placeholder,
-html.dark ::-moz-placeholder,
-html.dark :-ms-input-placeholder {
-  color: rgb(100 116 139) !important; /* slate-500 */
+html.dark ::placeholder {
+  @apply text-slate-500!;
 }
 
 /* ==========================================================================
@@ -1448,6 +1382,25 @@ html.dark :-ms-input-placeholder {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-spin {
+    animation-duration: 3s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .skeleton-shimmer :is(.bg-slate-100, .bg-slate-200, .bg-slate-300, .dark\:bg-slate-800, .dark\:bg-slate-700)::after {
+    animation: none;
+    display: none;
+  }
+
   .sd-backdrop,
   .sd-menu,
   .sd-item,
