@@ -160,6 +160,7 @@ export const VI_TRANSLATIONS: TranslationDictionary = {
     toast_tx_success: 'Giao dịch chuyển tiền đã thành công',
     toast_tx_failed: 'Giao dịch thất bại: ',
     toast_tx_rejected: 'Bạn đã hủy yêu cầu giao dịch trên ví.',
+    toast_sign_rejected: 'Bạn đã hủy yêu cầu ký tin nhắn trên ví.',
     toast_tx_confirmed: 'Giao dịch đã hoàn tất và được ghi vào khối',
     toast_enter_msg: 'Vui lòng nhập nội dung tin nhắn cần ký.',
     toast_signing_msg: 'Đang yêu cầu ký tin nhắn...',

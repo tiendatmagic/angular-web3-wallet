@@ -430,4 +430,165 @@ describe('Web3Service', () => {
       expect(Number(orderedEth[0].id)).toBe(1);
     });
   });
+
+  describe('signMessage, transfer and contract tx safety', () => {
+    it('should sign message directly via EIP-1193 personal_sign with UTF-8 hex payload and active address', async () => {
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'eth_chainId') return '0x61';
+          if (method === 'personal_sign') return '0xsigned_hex_result';
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+
+      const sig = await service.signMessage('Hello Web3');
+
+      expect(sig).toBe('0xsigned_hex_result');
+      expect(mockProvider.request).toHaveBeenCalledWith({
+        method: 'personal_sign',
+        params: ['0x48656c6c6f2057656233', '0x7a52000000000000000000000000000000002222']
+      });
+    });
+
+    it('should format user rejection error differently for sign vs tx context', () => {
+      const rejectErr = { code: 4001, message: 'User rejected the request.' };
+      const signMsg = service.formatWeb3Error(rejectErr, 'sign');
+      const txMsg = service.formatWeb3Error(rejectErr, 'tx');
+
+      expect(signMsg).not.toBe(txMsg);
+    });
+
+    it('should abort executeContractTx when ensureProviderChain fails instead of sending tx on wrong chain', async () => {
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'eth_chainId') return '0x61';
+          if (method === 'wallet_switchEthereumChain') {
+            const err: any = new Error('User rejected the request.');
+            err.code = 4001;
+            throw err;
+          }
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+
+      const txCallback = vi.fn().mockResolvedValue({ hash: '0xabc' });
+
+      await expect(
+        service.executeContractTx(txCallback, { chainId: 421614 })
+      ).rejects.toThrow('User rejected the request.');
+
+      expect(txCallback).not.toHaveBeenCalled();
+    });
+
+    it('should reject invalid recipient address or non-positive amount in sendNativeTransaction', async () => {
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+
+      await expect(
+        service.sendNativeTransaction('not-an-address', '0.1', 97)
+      ).rejects.toThrow('Invalid recipient address');
+
+      await expect(
+        service.sendNativeTransaction('0x7a52000000000000000000000000000000002222', '0', 97)
+      ).rejects.toThrow('Transfer amount must be greater than 0');
+    });
+
+    it('should attach hex gas overrides in sendNativeTransaction when provided', async () => {
+      const requestSpy = vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+        if (method === 'eth_chainId') return '0x61';
+        if (method === 'eth_sendTransaction') return '0xtxhash123';
+        return null;
+      });
+      const mockProvider = {
+        request: requestSpy,
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+
+      const res = await service.sendNativeTransaction(
+        '0x7a52000000000000000000000000000000001111',
+        '0.1',
+        97,
+        { gasPrice: BigInt('4500000000') }
+      );
+
+      expect(res.hash).toBe('0xtxhash123');
+      expect(requestSpy).toHaveBeenCalledWith({
+        method: 'eth_sendTransaction',
+        params: [
+          expect.objectContaining({
+            gas: '0x5208',
+            gasPrice: '0x10c388d00'
+          })
+        ]
+      });
+    });
+
+    it('should notify onError when background transaction receipt has status 0 (reverted)', async () => {
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'eth_chainId') return '0x61';
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+      vi.spyOn(service, 'updateBalanceAndNetwork').mockResolvedValue(undefined);
+      vi.spyOn(service, 'getGasOverrides').mockResolvedValue({});
+
+      const onSuccess = vi.fn();
+      const onError = vi.fn();
+      const mockTx = {
+        hash: '0xreverted_hash',
+        wait: vi.fn().mockResolvedValue({ status: 0 })
+      };
+
+      await service.executeContractTx(() => Promise.resolve(mockTx), {
+        chainId: 97,
+        onSuccess,
+        onError
+      });
+
+      await new Promise(r => setTimeout(r, 20));
+
+      expect(onSuccess).not.toHaveBeenCalled();
+      expect(onError).toHaveBeenCalledTimes(1);
+    });
+  });
 });

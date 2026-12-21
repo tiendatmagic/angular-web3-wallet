@@ -2,8 +2,8 @@ import { Injectable, signal, inject, effect } from '@angular/core';
 import { createAppKit, type AppKit } from '@reown/appkit';
 import { EthersAdapter } from '@reown/appkit-adapter-ethers';
 import { mainnet, arbitrum, arbitrumSepolia, bsc, bscTestnet, avalanche, avalancheFuji } from '@reown/appkit/networks';
-import { ApiController, ModalController, RouterController } from '@reown/appkit-controllers';
-import { BrowserProvider, JsonRpcProvider, formatEther, parseEther } from 'ethers';
+import { ModalController, RouterController } from '@reown/appkit-controllers';
+import { BrowserProvider, JsonRpcProvider, formatEther, parseEther, hexlify, toUtf8Bytes, isAddress } from 'ethers';
 import { environment } from '@environments/environment';
 import { ThemeService } from './theme.service';
 import { ToastService } from './toast.service';
@@ -947,18 +947,6 @@ export class Web3Service {
     } catch (e) { }
   }
 
-  private getAppKitNetworkByChainId(chainId: string | number): any {
-    const id = chainId.toString().trim();
-    switch (id) {
-      case '1': return mainnet;
-      case '56': return bsc;
-      case '97': return bscTestnet;
-      case '42161': return arbitrum;
-      case '421614': return arbitrumSepolia;
-      default: return arbitrum;
-    }
-  }
-
   public async addNetworkToWallet(chainId: number | string, provider?: any): Promise<boolean> {
     const walletProvider: any = provider || this.modal?.getWalletProvider() || (typeof window !== 'undefined' ? (window as any).ethereum : null);
     if (!walletProvider?.request) return false;
@@ -1016,8 +1004,10 @@ export class Web3Service {
     }
   }
 
-  public formatWeb3Error(err: any): string {
-    if (!err) return this.translationService.t('home.toast_tx_failed');
+  public formatWeb3Error(err: any, context: 'tx' | 'sign' = 'tx'): string {
+    if (!err) {
+      return this.translationService.t(context === 'sign' ? 'home.toast_signing_failed' : 'home.toast_tx_failed');
+    }
 
     const errStr = (typeof err === 'string' ? err : (err?.message || err?.reason || JSON.stringify(err))).toLowerCase();
 
@@ -1026,9 +1016,10 @@ export class Web3Service {
       err?.code === 'ACTION_REJECTED' ||
       errStr.includes('user rejected') ||
       errStr.includes('user cancelled') ||
+      errStr.includes('user denied') ||
       errStr.includes('transaction rejected')
     ) {
-      return this.translationService.t('home.toast_tx_rejected');
+      return this.translationService.t(context === 'sign' ? 'home.toast_sign_rejected' : 'home.toast_tx_rejected');
     }
 
     if (
@@ -1211,12 +1202,10 @@ export class Web3Service {
       throw new Error('Wallet provider does not support EIP-1193 requests');
     }
 
-    let activeChainId: number | null = null;
-    try {
-      activeChainId = this.parseProviderChainId(await provider.request({ method: 'eth_chainId' }));
-    } catch (error) {
-      console.warn('[Web3] Unable to read provider chain:', error);
-    }
+    this.wrapProviderAutoAdd(provider);
+    this.bindProviderEvents(provider);
+
+    const activeChainId = await this.readProviderChainId(provider);
 
     if (activeChainId !== null && activeChainId !== targetChainId) {
       const chainIdHex = '0x' + targetChainId.toString(16);
@@ -1228,10 +1217,13 @@ export class Web3Service {
       } catch (error: any) {
         const isNotAdded = error?.code === 4902 ||
           error?.info?.error?.code === 4902 ||
+          error?.data?.originalError?.code === 4902 ||
+          error?.cause?.code === 4902 ||
           error?.message?.toLowerCase().includes('unrecognized') ||
-          error?.message?.toLowerCase().includes('add');
+          error?.message?.toLowerCase().includes('try adding the chain') ||
+          error?.message?.toLowerCase().includes('wallet_addethereumchain');
 
-        if (!isNotAdded || !(await this.addNetworkToWallet(targetChainId, provider))) {
+        if (!isNotAdded || provider.__chainAutoAddWrapped || !(await this.addNetworkToWallet(targetChainId, provider))) {
           throw error;
         }
 
@@ -1242,13 +1234,13 @@ export class Web3Service {
       }
     }
 
-    const verifiedChainId = this.parseProviderChainId(
-      await provider.request({ method: 'eth_chainId' })
-    );
+    const verifiedChainId = await this.waitForProviderChain(provider, targetChainId, 6000);
     if (verifiedChainId !== targetChainId) {
       throw new Error(`Wallet is on chain ${verifiedChainId ?? 'unknown'}, expected chain ${targetChainId}`);
     }
 
+    this.persistConfiguredChainId(targetChainId);
+    this.syncDefaultChainToProvider(targetChainId);
     this.checkAndUpdateNetworkState(targetChainId, false);
   }
 
@@ -1262,7 +1254,7 @@ export class Web3Service {
     const targetChainId = Number(targetChainIdParam || this.configuredChainId() || this.chainId() || 42161);
     this.syncDefaultChainToProvider(targetChainId);
 
-    const ethersProvider = new BrowserProvider(walletProvider as any);
+    const ethersProvider = new BrowserProvider(walletProvider as any, 'any');
     const currentAddress = this.address();
     const originalSend = ethersProvider.send.bind(ethersProvider);
 
@@ -1275,13 +1267,59 @@ export class Web3Service {
       return await originalSend(method, params);
     };
 
-    return await ethersProvider.getSigner();
+    return await ethersProvider.getSigner(currentAddress || undefined);
   }
 
-  public async sendNativeTransaction(to: string, amountEth: string, targetChainId?: number): Promise<{ hash: string }> {
+  public async signMessage(message: string): Promise<string> {
+    if (!this.isEnabled) {
+      throw new Error(this.translationService.t('showcase.web3_disabled'));
+    }
     const userAddress = this.address();
-    if (!userAddress) {
+    if (!this.isConnected() || !userAddress) {
       throw new Error(this.translationService.t('showcase.web3_wallet_not_connected'));
+    }
+
+    const walletProvider: any = await this.getWalletProviderWithRetry(3000);
+    if (!walletProvider) {
+      throw new Error(this.translationService.t('showcase.web3_wallet_not_connected'));
+    }
+
+    const activeChainId = (await this.readProviderChainId(walletProvider)) || this.chainId() || Number(this.configuredChainId()) || 42161;
+    this.syncDefaultChainToProvider(activeChainId);
+
+    if (typeof walletProvider.request === 'function') {
+      const hexMessage = hexlify(toUtf8Bytes(message));
+      const signature = await walletProvider.request({
+        method: 'personal_sign',
+        params: [hexMessage, userAddress]
+      });
+      if (typeof signature === 'string' && signature.length > 0) {
+        return signature;
+      }
+    }
+
+    const signer = await this.getSigner(activeChainId);
+    return await signer.signMessage(message);
+  }
+
+  public async sendNativeTransaction(
+    to: string,
+    amountEth: string,
+    targetChainId?: number,
+    gasOverrides?: { gasPrice?: bigint | number | string; maxFeePerGas?: bigint | number | string; maxPriorityFeePerGas?: bigint | number | string }
+  ): Promise<{ hash: string }> {
+    const userAddress = this.address();
+    if (!this.isConnected() || !userAddress) {
+      throw new Error(this.translationService.t('showcase.web3_wallet_not_connected'));
+    }
+
+    if (!isAddress(to)) {
+      throw new Error('Invalid recipient address');
+    }
+
+    const valBigInt = parseEther(amountEth);
+    if (valBigInt <= BigInt(0)) {
+      throw new Error('Transfer amount must be greater than 0');
     }
 
     const chainId = Number(targetChainId || this.configuredChainId() || this.chainId() || 42161);
@@ -1292,7 +1330,6 @@ export class Web3Service {
 
     await this.ensureProviderChain(walletProvider, chainId);
 
-    const valBigInt = parseEther(amountEth);
     const valHex = '0x' + valBigInt.toString(16);
 
     const txParams: any = {
@@ -1304,6 +1341,17 @@ export class Web3Service {
 
     if (chainId === 56 || chainId === 97) {
       txParams.gas = '0x5208';
+    }
+
+    if (gasOverrides) {
+      if (gasOverrides.gasPrice !== undefined && gasOverrides.gasPrice !== null) {
+        txParams.gasPrice = '0x' + BigInt(gasOverrides.gasPrice).toString(16);
+      } else if (gasOverrides.maxFeePerGas !== undefined && gasOverrides.maxFeePerGas !== null) {
+        txParams.maxFeePerGas = '0x' + BigInt(gasOverrides.maxFeePerGas).toString(16);
+        if (gasOverrides.maxPriorityFeePerGas !== undefined && gasOverrides.maxPriorityFeePerGas !== null) {
+          txParams.maxPriorityFeePerGas = '0x' + BigInt(gasOverrides.maxPriorityFeePerGas).toString(16);
+        }
+      }
     }
 
     const txHash = await walletProvider.request({
@@ -1325,7 +1373,7 @@ export class Web3Service {
     if (!this.isEnabled) throw new Error(this.translationService.t('showcase.web3_disabled'));
     const walletProvider = this.modal?.getWalletProvider();
     if (walletProvider) {
-      return new BrowserProvider(walletProvider as any);
+      return new BrowserProvider(walletProvider as any, 'any');
     }
     return this.getReadonlyProvider();
   }
@@ -1335,40 +1383,40 @@ export class Web3Service {
     try {
       const targetChainId = Number(targetChainIdParam || this.configuredChainId() || this.chainId() || 42161);
       const isBscChain = targetChainId === 56 || targetChainId === 97;
-      let currentSigner = signer;
-      if (!currentSigner) {
-        currentSigner = await this.getSigner(targetChainId);
+      let provider = signer?.provider;
+      if (!provider) {
+        provider = this.getReadonlyProvider(targetChainId);
       }
-      const provider = currentSigner?.provider;
-      if (!provider) return overrides;
 
-      const feeData = await provider.getFeeData();
+      const feeData = await this.withTimeout<any>(provider.getFeeData(), 3000);
       const speed = this.txSpeed();
       const multiplier = speed === 'fast' ? 1.5 : (speed === 'custom' ? this.gasMultiplier() : 1.0);
       const factor = BigInt(Math.round(multiplier * 100));
+      const hundred = BigInt(100);
+      const minBscGas = BigInt('3000000000');
 
       if (isBscChain) {
         overrides.type = 0;
-        let baseGasPrice = feeData.gasPrice || 3000000000n;
-        if (targetChainId === 97 && baseGasPrice < 3000000000n) {
-          baseGasPrice = 3000000000n;
+        let baseGasPrice = feeData.gasPrice || minBscGas;
+        if (targetChainId === 97 && baseGasPrice < minBscGas) {
+          baseGasPrice = minBscGas;
         }
-        overrides.gasPrice = (baseGasPrice * factor) / 100n;
-        if (targetChainId === 97 && overrides.gasPrice < 3000000000n) {
-          overrides.gasPrice = 3000000000n;
+        overrides.gasPrice = (baseGasPrice * factor) / hundred;
+        if (targetChainId === 97 && overrides.gasPrice < minBscGas) {
+          overrides.gasPrice = minBscGas;
         }
         delete overrides.maxFeePerGas;
         delete overrides.maxPriorityFeePerGas;
       } else {
         if (speed !== 'default') {
           if (feeData.maxFeePerGas) {
-            overrides.maxFeePerGas = (feeData.maxFeePerGas * factor) / 100n;
+            overrides.maxFeePerGas = (feeData.maxFeePerGas * factor) / hundred;
             if (feeData.maxPriorityFeePerGas) {
-              overrides.maxPriorityFeePerGas = (feeData.maxPriorityFeePerGas * factor) / 100n;
+              overrides.maxPriorityFeePerGas = (feeData.maxPriorityFeePerGas * factor) / hundred;
             }
             delete overrides.gasPrice;
           } else if (feeData.gasPrice) {
-            overrides.gasPrice = (feeData.gasPrice * factor) / 100n;
+            overrides.gasPrice = (feeData.gasPrice * factor) / hundred;
             delete overrides.maxFeePerGas;
             delete overrides.maxPriorityFeePerGas;
           }
@@ -1388,14 +1436,11 @@ export class Web3Service {
       const targetChainId = options?.chainId ? Number(options.chainId) : (this.configuredChainId() ? Number(this.configuredChainId()) : null);
       if (targetChainId && this.isConnected()) {
         this.syncDefaultChainToProvider(targetChainId);
-        const walletProvider = await this.getWalletProviderWithRetry(2000);
-        if (walletProvider) {
-          try {
-            await this.ensureProviderChain(walletProvider, targetChainId);
-          } catch (chainErr) {
-            console.warn('[Web3] ensureProviderChain warning in executeContractTx:', chainErr);
-          }
+        const walletProvider = await this.getWalletProviderWithRetry(3000);
+        if (!walletProvider) {
+          throw new Error(this.translationService.t('showcase.web3_wallet_not_connected'));
         }
+        await this.ensureProviderChain(walletProvider, targetChainId);
       }
 
       let txPromise: Promise<any>;
@@ -1418,36 +1463,37 @@ export class Web3Service {
           symbol: options?.symbol || this.chainSymbol() || 'ETH',
           toAddress: options?.toAddress || undefined,
           confirmText: options?.confirmText,
-          chainId: this.chainId(),
+          chainId: targetChainId || this.chainId(),
           networkName: this.networkName(),
         });
       }
 
+      const handleReceipt = async (receipt: any) => {
+        if (!receipt) return;
+        await this.updateBalanceAndNetwork(targetChainId || undefined);
+        if (receipt.status === 1) {
+          this.toastService.showToast(
+            this.translationService.t('home.toast_tx_confirmed'),
+            'success'
+          );
+          options?.onSuccess?.(receipt);
+        } else if (receipt.status === 0) {
+          const revertErr = new Error('Transaction reverted on-chain');
+          this.toastService.showToast(
+            this.translationService.t('home.toast_tx_failed') + revertErr.message,
+            'error'
+          );
+          options?.onError?.(revertErr);
+        }
+      };
+
       if (tx && typeof tx.wait === 'function') {
-        tx.wait().then(async (receipt: any) => {
-          if (receipt && receipt.status === 1) {
-            await this.updateBalanceAndNetwork();
-            this.toastService.showToast(
-              this.translationService.t('home.toast_tx_confirmed'),
-              'success'
-            );
-            options?.onSuccess?.(receipt);
-          }
-        }).catch((waitErr: any) => {
+        tx.wait().then(handleReceipt).catch((waitErr: any) => {
           console.warn('[Web3] Error background waiting for tx receipt:', waitErr);
         });
       } else if (txHash) {
         const provider = this.getReadonlyProvider(targetChainId || undefined);
-        provider.waitForTransaction(txHash).then(async (receipt: any) => {
-          if (receipt && receipt.status === 1) {
-            await this.updateBalanceAndNetwork();
-            this.toastService.showToast(
-              this.translationService.t('home.toast_tx_confirmed'),
-              'success'
-            );
-            options?.onSuccess?.(receipt);
-          }
-        }).catch((waitErr: any) => {
+        provider.waitForTransaction(txHash).then(handleReceipt).catch((waitErr: any) => {
           console.warn('[Web3] Error background waiting for tx receipt by hash:', waitErr);
         });
       }
@@ -1455,7 +1501,7 @@ export class Web3Service {
       return tx;
     } catch (err: any) {
       console.error('[Web3] Error executing contract transaction:', err);
-      const errMsg = this.formatWeb3Error(err);
+      const errMsg = this.formatWeb3Error(err, 'tx');
       this.toastService.showToast(errMsg, 'error');
       options?.onError?.(err);
       throw err;

@@ -80,6 +80,11 @@ export class Web3DemoComponent {
   }
 
   public async sendTransaction(): Promise<void> {
+    if (!this.stateService.isConnected() || !this.stateService.address()) {
+      this.stateService.showToast(this.translationService.t('showcase.web3_wallet_not_connected'), 'error');
+      return;
+    }
+
     const to = String(this.toAddress() || '').trim();
     const val = String(this.amount() || '').trim().replace(/,/g, '.');
 
@@ -97,7 +102,7 @@ export class Web3DemoComponent {
       const targetChainId = Number(this.stateService.configuredChainId() || this.stateService.chainId() || 42161);
 
       const tx = await this.stateService.executeContractTx(
-        () => this.stateService.sendNativeTransaction(to, val, targetChainId),
+        (overrides) => this.stateService.sendNativeTransaction(to, val, targetChainId, overrides),
         {
           amount: val,
           symbol: this.stateService.chainSymbol() || 'ETH',
@@ -111,7 +116,7 @@ export class Web3DemoComponent {
       this.toAddress.set('');
       this.amount.set('');
     } catch (err: any) {
-      const errMsg = this.stateService.formatWeb3Error(err);
+      const errMsg = this.stateService.formatWeb3Error(err, 'tx');
       this.txError.set(errMsg);
     } finally {
       this.txLoading.set(false);
@@ -119,6 +124,11 @@ export class Web3DemoComponent {
   }
 
   public async signMessage(): Promise<void> {
+    if (!this.stateService.isConnected() || !this.stateService.address()) {
+      this.stateService.showToast(this.translationService.t('showcase.web3_wallet_not_connected'), 'error');
+      return;
+    }
+
     const msg = String(this.messageToSign() || '').trim();
     if (!msg) {
       this.stateService.showToast(this.translationService.t('home.toast_enter_msg'), 'error');
@@ -131,16 +141,14 @@ export class Web3DemoComponent {
     this.stateService.showToast(this.translationService.t('home.toast_signing_msg'), 'warning');
 
     try {
-      const targetChainId = Number(this.stateService.configuredChainId() || this.stateService.chainId() || 42161);
-      const signer = await this.stateService.getSigner(targetChainId);
-      const sig = await signer.signMessage(msg);
+      const sig = await this.stateService.signMessage(msg);
       this.signature.set(sig);
       this.stateService.showToast(this.translationService.t('home.toast_signed_success'), 'success');
     } catch (err: any) {
       console.error('Error signing message:', err);
-      const errMsg = this.stateService.formatWeb3Error(err);
+      const errMsg = this.stateService.formatWeb3Error(err, 'sign');
       this.signError.set(errMsg);
-      this.stateService.showToast(this.translationService.t('home.toast_signing_failed') + errMsg, 'error');
+      this.stateService.showToast(errMsg, 'error');
     } finally {
       this.signLoading.set(false);
     }
