@@ -420,5 +420,14 @@ describe('Web3Service', () => {
       expect(service.isBalanceLoading()).toBe(false);
       expect(service.balance()).toBe('0.2500');
     });
+
+    it('should place the saved chain first in AppKit networks so ChainController initializes on it', () => {
+      const ordered = service.getOrderedAppKitNetworks(56);
+      expect(Number(ordered[0].id)).toBe(56);
+      expect(ordered.length).toBe(service.supportedChains.length);
+
+      const orderedEth = service.getOrderedAppKitNetworks(1);
+      expect(Number(orderedEth[0].id)).toBe(1);
+    });
   });
 });

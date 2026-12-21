@@ -575,6 +575,15 @@ export class Web3Service {
     }
   }
 
+  public getOrderedAppKitNetworks(chainId: number | string = this.configuredChainId()): any[] {
+    const targetId = Number(chainId) || 42161;
+    const defaultChain = this.supportedChains.find(c => Number(c.id) === targetId) || this.supportedChains[0];
+    return [
+      defaultChain,
+      ...this.supportedChains.filter(c => Number(c.id) !== Number(defaultChain.id))
+    ];
+  }
+
   private async initAppKit() {
     if (typeof window === 'undefined') return;
 
@@ -595,15 +604,16 @@ export class Web3Service {
 
     const isDark = this.themeService.isDarkMode();
     const currentConfiguredId = Number(this.configuredChainId()) || 42161;
-    const defaultChain = this.supportedChains.find(c => Number(c.id) === currentConfiguredId) || this.supportedChains[0];
+    const orderedNetworks = this.getOrderedAppKitNetworks(currentConfiguredId);
+    const defaultChain = orderedNetworks[0];
 
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('@appkit/active_caip_network_id', `eip155:${currentConfiguredId}`);
+      localStorage.setItem('@appkit/active_caip_network_id', `eip155:${Number(defaultChain.id)}`);
     }
 
     this.modal = createAppKit({
       adapters: [new CustomEthersAdapter(this)],
-      networks: this.supportedChains as any,
+      networks: orderedNetworks as any,
       defaultNetwork: defaultChain as any,
       allowUnsupportedChain: true,
       metadata: {
