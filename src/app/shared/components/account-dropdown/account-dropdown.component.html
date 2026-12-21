@@ -23,11 +23,20 @@
         >
           {{ stateService.address() | appShortAddress }}
         </span>
-        <span
-          class="hidden min-[380px]:inline-block text-[9px] sm:text-[10px] font-black text-primary tracking-tight mt-0.5 sm:mt-0"
-        >
-          {{ stateService.balance() }} {{ stateService.chainSymbol() }}
-        </span>
+        @if (stateService.isBalanceLoading()) {
+          <span
+            class="hidden min-[380px]:inline-block skeleton-shimmer mt-0.5 sm:mt-0"
+            aria-busy="true"
+          >
+            <span class="block h-2.5 sm:h-3 w-16 rounded-md bg-slate-200 dark:bg-slate-800"></span>
+          </span>
+        } @else {
+          <span
+            class="hidden min-[380px]:inline-block text-[9px] sm:text-[10px] font-black text-primary tracking-tight mt-0.5 sm:mt-0"
+          >
+            {{ stateService.balance() }} {{ stateService.chainSymbol() }}
+          </span>
+        }
       </div>
       <span class="!hidden sm:!inline-flex items-center shrink-0">
         <app-icon
@@ -68,10 +77,19 @@
                   </app-badge>
                 }
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate mt-0.5 select-none">
-                {{ stateService.balance() }} {{ stateService.chainSymbol() }} •
-                {{ stateService.networkName() }}
-              </p>
+              @if (stateService.isBalanceLoading()) {
+                <p class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-mono truncate mt-0.5 select-none">
+                  <span class="skeleton-shimmer inline-block shrink-0" aria-busy="true">
+                    <span class="block h-3 w-20 rounded-md bg-slate-200 dark:bg-slate-800"></span>
+                  </span>
+                  <span class="truncate">• {{ stateService.networkName() }}</span>
+                </p>
+              } @else {
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate mt-0.5 select-none">
+                  {{ stateService.balance() }} {{ stateService.chainSymbol() }} •
+                  {{ stateService.networkName() }}
+                </p>
+              }
             </div>
           </div>
         </div>

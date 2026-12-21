@@ -30,6 +30,7 @@ export class StateService {
   public readonly chainId = this.web3Service.chainId;
   public readonly isConnected = this.web3Service.isConnected;
   public readonly balance = this.web3Service.balance;
+  public readonly isBalanceLoading = this.web3Service.isBalanceLoading;
   public readonly networkName = this.web3Service.networkName;
   public readonly isWrongChain = this.web3Service.isWrongChain;
   public readonly chainSymbol = this.web3Service.chainSymbol;

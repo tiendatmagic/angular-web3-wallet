@@ -26,7 +26,7 @@
         @for (chain of stateService.POPULAR_CHAINS; track chain.chainId) {
           @let isSelected =
             (stateService.isConnected()
-              ? stateService.chainId()
+              ? (stateService.chainId() ?? +stateService.configuredChainId())
               : +stateService.configuredChainId()) === +chain.chainId;
           <button
             type="button"

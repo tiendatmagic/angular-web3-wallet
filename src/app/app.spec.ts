@@ -10,6 +10,7 @@ const web3ServiceMock = {
   chainId: signal<number | null>(null),
   isConnected: signal(false),
   balance: signal('0.0000'),
+  isBalanceLoading: signal(false),
   networkName: signal(''),
   isWrongChain: signal(false),
   chainSymbol: signal('ETH'),

@@ -100,4 +100,260 @@ describe('Web3Service', () => {
       expect((p2 as any).__chainAutoAddWrapped).toBe(true);
     });
   });
+
+  describe('chain and balance synchronization', () => {
+    it('should resolve accurate native currency symbols per chain', () => {
+      expect(service.getChainSymbol(97)).toBe('tBNB');
+      expect(service.getChainSymbol(56)).toBe('BNB');
+      expect(service.getChainSymbol(43114)).toBe('AVAX');
+      expect(service.getChainSymbol(43113)).toBe('AVAX');
+      expect(service.getChainSymbol(1)).toBe('ETH');
+      expect(service.getChainSymbol(42161)).toBe('ETH');
+      expect(service.getChainSymbol(421614)).toBe('ETH');
+    });
+
+    it('should reset stale balance when switching to a different chain instead of pairing old amount with new symbol', async () => {
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'eth_chainId') return '0x66eee';
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+      service.chainId.set(97);
+      service.chainSymbol.set('tBNB');
+      service.balance.set('29.3346');
+      (service as any).balanceChainId.set(97);
+
+      vi.spyOn(service as any, 'fetchBalanceFromRpcUrls').mockResolvedValue(BigInt(0));
+
+      await service.updateBalanceAndNetwork(421614);
+
+      expect(service.chainId()).toBe(421614);
+      expect(service.chainSymbol()).toBe('ETH');
+      expect(service.balance()).toBe('0.0000');
+      expect(service.isBalanceLoading()).toBe(false);
+    });
+
+    it('should set isBalanceLoading to true while fetching balance for a newly switched chain', async () => {
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'eth_chainId') return '0x66eee';
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+      service.chainId.set(97);
+      service.chainSymbol.set('tBNB');
+      service.balance.set('29.3346');
+      (service as any).balanceChainId.set(97);
+
+      let resolveBalance!: (val: bigint | null) => void;
+      let markFetchStarted!: () => void;
+      const fetchStarted = new Promise<void>(resolve => {
+        markFetchStarted = resolve;
+      });
+      vi.spyOn(service as any, 'fetchBalanceFromRpcUrls').mockImplementation(
+        () => {
+          markFetchStarted();
+          return new Promise<bigint | null>(resolve => { resolveBalance = resolve; });
+        }
+      );
+
+      const updatePromise = service.updateBalanceAndNetwork(421614);
+      await fetchStarted;
+
+      expect(service.isBalanceLoading()).toBe(true);
+      expect(service.chainSymbol()).toBe('ETH');
+
+      resolveBalance(BigInt('125000000000000000'));
+      await updatePromise;
+
+      expect(service.isBalanceLoading()).toBe(false);
+      expect(service.balance()).toBe('0.1250');
+    });
+
+    it('should ignore stale out-of-order balance responses from a previous chain', async () => {
+      let currentHexChain = '0x61';
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'eth_chainId') return currentHexChain;
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+
+      let resolveBsc!: (val: bigint | null) => void;
+      let markBscStarted!: () => void;
+      const bscStarted = new Promise<void>(resolve => {
+        markBscStarted = resolve;
+      });
+      const bscPromise = new Promise<bigint | null>(resolve => {
+        resolveBsc = resolve;
+      });
+
+      const fetchSpy = vi.spyOn(service as any, 'fetchBalanceFromRpcUrls').mockImplementation(async (chainId: unknown) => {
+        if (chainId === 97) {
+          markBscStarted();
+          return await bscPromise;
+        }
+        return BigInt('100000000000000000');
+      });
+
+      const firstCall = service.updateBalanceAndNetwork(97);
+      await bscStarted;
+
+      currentHexChain = '0x66eee';
+      await service.updateBalanceAndNetwork(421614);
+
+      resolveBsc(BigInt('29334600000000000000'));
+      await firstCall;
+
+      expect(fetchSpy).toHaveBeenCalledTimes(2);
+      expect(service.chainId()).toBe(421614);
+      expect(service.chainSymbol()).toBe('ETH');
+      expect(service.balance()).toBe('0.1000');
+    });
+
+    it('should keep BSC Testnet state and balance when wallet rejects switchNetwork', async () => {
+      const modalSwitchSpy = vi.fn().mockResolvedValue(undefined);
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'wallet_switchEthereumChain') {
+            const err: any = new Error('User rejected the request.');
+            err.code = 4001;
+            throw err;
+          }
+          if (method === 'eth_chainId') return '0x61';
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: modalSwitchSpy,
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+      service.configuredChainId.set('97');
+      service.chainId.set(97);
+      service.chainSymbol.set('tBNB');
+      service.balance.set('29.3346');
+      (service as any).balanceChainId.set(97);
+
+      vi.spyOn(service as any, 'fetchBalanceFromRpcUrls').mockResolvedValue(BigInt('29334600000000000000'));
+
+      await service.switchNetwork(421614);
+
+      expect(modalSwitchSpy).not.toHaveBeenCalled();
+      expect(service.configuredChainId()).toBe('97');
+      expect(service.chainId()).toBe(97);
+      expect(service.chainSymbol()).toBe('tBNB');
+      expect(service.balance()).toBe('29.3346');
+    });
+
+    it('should sync network and balance only after wallet provider confirms the new chainId', async () => {
+      let currentHexChain = '0x61';
+      const modalSwitchSpy = vi.fn().mockResolvedValue(undefined);
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'wallet_switchEthereumChain') {
+            currentHexChain = '0x66eee';
+            return null;
+          }
+          if (method === 'eth_chainId') return currentHexChain;
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: modalSwitchSpy,
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+      service.configuredChainId.set('97');
+      service.chainId.set(97);
+      service.chainSymbol.set('tBNB');
+      service.balance.set('29.3346');
+      (service as any).balanceChainId.set(97);
+
+      vi.spyOn(service as any, 'fetchBalanceFromRpcUrls').mockResolvedValue(BigInt('50000000000000000'));
+
+      await service.switchNetwork(421614);
+
+      expect(modalSwitchSpy).toHaveBeenCalled();
+      expect(service.configuredChainId()).toBe('421614');
+      expect(service.chainId()).toBe(421614);
+      expect(service.chainSymbol()).toBe('ETH');
+      expect(service.balance()).toBe('0.0500');
+    });
+
+    it('should not overwrite saved configuredChainId when AppKit emits a stale chain while disconnected', async () => {
+      const modalSwitchSpy = vi.fn().mockResolvedValue(undefined);
+      (service as any).modal = {
+        getWalletProvider: () => null,
+        switchNetwork: modalSwitchSpy,
+        close: vi.fn()
+      };
+
+      service.isConnected.set(false);
+      service.configuredChainId.set('97');
+
+      await service.handleAppKitNetworkChange({ chainId: 42161 });
+
+      expect(service.configuredChainId()).toBe('97');
+      expect(modalSwitchSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not overwrite saved configuredChainId during reload before walletProvider restores', async () => {
+      (service as any).modal = {
+        getWalletProvider: () => null,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.isConnected.set(true);
+      service.configuredChainId.set('97');
+      service.chainId.set(null);
+
+      await service.handleAppKitNetworkChange({ chainId: 421614 });
+
+      expect(service.configuredChainId()).toBe('97');
+      expect(service.chainId()).toBeNull();
+    });
+  });
 });

@@ -36,11 +36,17 @@
               <span class="form-label">{{
                 'wallet.balance' | translate
               }}</span>
-              <span
-                class="text-3xl sm:text-4xl font-extrabold text-[var(--color-primary)] tabular-nums mt-0.5"
-              >
-                {{ stateService.balance() }} {{ stateService.chainSymbol() }}
-              </span>
+              @if (stateService.isBalanceLoading()) {
+                <span class="skeleton-shimmer inline-block mt-1.5" aria-busy="true">
+                  <span class="block h-9 sm:h-10 w-48 rounded-md bg-slate-200 dark:bg-slate-800"></span>
+                </span>
+              } @else {
+                <span
+                  class="text-3xl sm:text-4xl font-extrabold text-[var(--color-primary)] tabular-nums mt-0.5"
+                >
+                  {{ stateService.balance() }} {{ stateService.chainSymbol() }}
+                </span>
+              }
             </div>
 
             <div>
@@ -70,9 +76,15 @@
                 >
                   {{ 'showcase.balance' | translate }}
                 </span>
-                <span class="text-lg font-black text-slate-800 dark:text-slate-100">
-                  {{ stateService.balance() || '0.00' }} {{ stateService.chainSymbol() }}
-                </span>
+                @if (stateService.isBalanceLoading()) {
+                  <span class="skeleton-shimmer inline-block mt-1" aria-busy="true">
+                    <span class="block h-6 w-28 rounded-md bg-slate-200 dark:bg-slate-800"></span>
+                  </span>
+                } @else {
+                  <span class="text-lg font-black text-slate-800 dark:text-slate-100">
+                    {{ stateService.balance() || '0.00' }} {{ stateService.chainSymbol() }}
+                  </span>
+                }
               </div>
               <div>
                 <span
@@ -97,22 +109,14 @@
           </h3>
           <div class="grid grid-cols-2 gap-3">
             @for (chain of stateService.POPULAR_CHAINS; track chain.chainId) {
+              @let isChainActive =
+                (stateService.isConnected()
+                  ? (stateService.chainId() ?? +stateService.configuredChainId())
+                  : +stateService.configuredChainId()) === +chain.chainId;
               <button
-                [class.!border-primary]="
-                  (stateService.isConnected()
-                    ? stateService.chainId()
-                    : +stateService.configuredChainId()) === +chain.chainId
-                "
-                [class.!bg-primary\/5]="
-                  (stateService.isConnected()
-                    ? stateService.chainId()
-                    : +stateService.configuredChainId()) === +chain.chainId
-                "
-                [class.!text-primary]="
-                  (stateService.isConnected()
-                    ? stateService.chainId()
-                    : +stateService.configuredChainId()) === +chain.chainId
-                "
+                [class.!border-primary]="isChainActive"
+                [class.!bg-primary\/5]="isChainActive"
+                [class.!text-primary]="isChainActive"
                 (click)="stateService.switchNetwork(+chain.chainId)"
                 class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200/60 dark:border-slate-800/60 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-900/80 transition-[transform,scale,background-color,box-shadow] duration-200 cursor-pointer shadow-xs"
               >
