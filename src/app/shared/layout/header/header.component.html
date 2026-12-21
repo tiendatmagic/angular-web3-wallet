@@ -4,13 +4,13 @@
   <div aria-hidden="true" class="absolute inset-0 glass-header pointer-events-none"></div>
 
   <div
-    class="relative max-w-[1530px] mx-auto w-full px-4 sm:px-6 h-full flex items-center justify-between min-w-0"
+    class="relative max-w-[1530px] mx-auto w-full px-4 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-3 min-w-0"
   >
-    <div class="flex md:hidden items-center gap-1 sm:gap-3 shrink-0">
+    <div class="flex lg:hidden items-center gap-1 sm:gap-3 shrink-0">
       <button
         type="button"
         (click)="stateService.showMobileMenu.set(true)"
-        class="flex md:hidden min-w-9 w-9 h-9 min-[360px]:min-w-10 min-[360px]:w-10 min-[360px]:h-10 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 hover:bg-slate-200/80 dark:hover:bg-slate-800/80 border border-slate-200/50 dark:border-slate-800/50 text-slate-700 dark:text-slate-200 transition-[transform,scale,background-color,box-shadow] duration-200 !p-0 shrink-0 items-center justify-center cursor-pointer shadow-xs active:scale-95"
+        class="flex lg:hidden min-w-9 w-9 h-9 min-[360px]:min-w-10 min-[360px]:w-10 min-[360px]:h-10 rounded-xl bg-slate-100/80 dark:bg-slate-900/80 hover:bg-slate-200/80 dark:hover:bg-slate-800/80 border border-slate-200/50 dark:border-slate-800/50 text-slate-700 dark:text-slate-200 transition-[transform,scale,background-color,box-shadow] duration-200 !p-0 shrink-0 items-center justify-center cursor-pointer shadow-xs active:scale-95"
         [attr.aria-label]="'header.open_menu' | translate"
       >
         <app-icon name="hamburger" class="w-5 h-5" />
@@ -35,10 +35,15 @@
       </a>
     </div>
 
-    <div class="hidden md:block">
+    <div class="hidden lg:flex items-center min-w-0 flex-1">
       @if (stateService.isWeb3Enabled && stateService.isConnected()) {
         <div
-          class="inline-flex items-center gap-2 text-xs font-bold select-none"
+          class="inline-flex items-center gap-2 text-xs font-bold select-none min-w-0 max-w-full"
+          [title]="
+            stateService.isWrongChain()
+              ? ('header.wrong_network' | translate)
+              : stateService.networkName()
+          "
           [class]="
             stateService.isWrongChain()
               ? 'text-rose-600 dark:text-rose-400'
@@ -50,7 +55,7 @@
             [class.bg-rose-500]="stateService.isWrongChain()"
             class="w-2 h-2 rounded-full inline-block shrink-0"
           ></span>
-          <span>
+          <span class="truncate whitespace-nowrap">
             {{
               stateService.isWrongChain()
                 ? ('header.wrong_network' | translate)
@@ -69,7 +74,7 @@
         [attr.aria-label]="'cards.command_palette.action_open_palette' | translate"
       >
         <app-icon name="search" class="w-4 h-4 shrink-0" />
-        <span class="hidden lg:inline text-xs font-bold whitespace-nowrap">
+        <span class="hidden xl:inline text-xs font-bold whitespace-nowrap">
           {{ 'header.quick_search' | translate }}
         </span>
         <span class="hidden sm:inline-flex items-center gap-0.5 ml-0.5">

@@ -214,7 +214,7 @@ export class SidebarComponent implements AfterViewInit, OnDestroy {
   }
 
   public onGlobalKeyDown(event: KeyboardEvent): void {
-    if (event.defaultPrevented || typeof window === 'undefined' || window.innerWidth < 768) {
+    if (event.defaultPrevented || typeof window === 'undefined' || window.innerWidth < 1024) {
       return;
     }
     const target = event.target as HTMLElement | null;

@@ -154,4 +154,19 @@ describe('SidebarComponent', () => {
     expect(aside.className).not.toContain('transition-all');
     expect(aside.className).not.toContain('transition-colors');
   });
+
+  it('uses lg breakpoint for desktop sidebar and ignores collapse shortcuts on tablet width', () => {
+    const aside = fixture.nativeElement.querySelector('aside') as HTMLElement;
+    expect(aside.classList.contains('lg:flex')).toBe(true);
+    expect(aside.classList.contains('md:flex')).toBe(false);
+
+    Object.defineProperty(window, 'innerWidth', {
+      configurable: true,
+      writable: true,
+      value: 769,
+    });
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: '[', bubbles: true }));
+    expect(stateService.isSidebarCollapsed()).toBe(false);
+  });
 });
