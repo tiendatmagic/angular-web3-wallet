@@ -1,4 +1,8 @@
-<nav class="flex items-center flex-nowrap whitespace-nowrap text-sm font-bold text-slate-500 dark:text-slate-400 select-none overflow-x-auto py-1 no-scrollbar">
+<nav
+  aria-label="Breadcrumb"
+  (wheel)="onWheel($event)"
+  class="flex items-center flex-nowrap whitespace-nowrap max-w-full min-w-0 text-sm font-bold text-slate-500 dark:text-slate-400 select-none overflow-x-auto overscroll-x-contain pt-1 pb-1.5 custom-scrollbar"
+>
   @if (showHome) {
     <a
       routerLink="/"
@@ -9,10 +13,12 @@
     </a>
   }
 
-  @for (item of items; track $index; let isLast = $last) {
-    <span class="mx-2 text-slate-300 dark:text-slate-700 shrink-0">
-      <app-icon [name]="separatorIcon" class="w-3.5 h-3.5"></app-icon>
-    </span>
+  @for (item of items; track $index; let isFirst = $first; let isLast = $last) {
+    @if (showHome || !isFirst) {
+      <span class="mx-2 text-slate-300 dark:text-slate-700 shrink-0">
+        <app-icon [name]="separatorIcon" class="w-3.5 h-3.5"></app-icon>
+      </span>
+    }
 
     @if (!isLast && item.url) {
       <a

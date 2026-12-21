@@ -355,5 +355,70 @@ describe('Web3Service', () => {
       expect(service.configuredChainId()).toBe('97');
       expect(service.chainId()).toBeNull();
     });
+
+    it('should stop skeleton and show "--" when all balance sources fail instead of spinning forever', async () => {
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'eth_chainId') return '0x66eee';
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+      service.chainId.set(97);
+      service.balance.set('29.3346');
+      (service as any).balanceChainId.set(97);
+
+      vi.spyOn(service as any, 'fetchBalanceForChain').mockResolvedValue(null);
+
+      await service.updateBalanceAndNetwork(421614);
+
+      expect(service.isBalanceLoading()).toBe(false);
+      expect(service.balance()).toBe('--');
+      expect(service.chainSymbol()).toBe('ETH');
+    });
+
+    it('should deduplicate concurrent balance fetches for the same address and chain', async () => {
+      const mockProvider = {
+        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+          if (method === 'eth_chainId') return '0x66eee';
+          return null;
+        }),
+        on: vi.fn()
+      };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+
+      const fetchSpy = vi.spyOn(service as any, 'fetchBalanceFromRpcUrls').mockImplementation(
+        async () => {
+          await new Promise(r => setTimeout(r, 20));
+          return BigInt('250000000000000000');
+        }
+      );
+
+      await Promise.all([
+        service.updateBalanceAndNetwork(421614),
+        service.updateBalanceAndNetwork(421614)
+      ]);
+
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      expect(service.isBalanceLoading()).toBe(false);
+      expect(service.balance()).toBe('0.2500');
+    });
   });
 });

@@ -103,8 +103,11 @@ export class Web3Service {
   private sessionRestoreTimeout: any = null;
   private balanceRequestSeq = 0;
   private balanceChainId = signal<number | null>(null);
+  private inFlightBalanceKey: string | null = null;
+  private inFlightBalancePromise: Promise<void> | null = null;
   private boundProviders = new WeakSet<object>();
   private isSwitchingNetwork = false;
+  private isSyncingSavedNetwork = false;
 
   public readonly supportedChains = [arbitrum, avalanche, mainnet, bsc, arbitrumSepolia, avalancheFuji, bscTestnet].map(chain => {
     const popular = POPULAR_CHAINS.find(c => Number(c.chainId) === Number(chain.id));
@@ -158,6 +161,7 @@ export class Web3Service {
       const chain = this.configuredChainId();
       if (typeof window !== 'undefined' && typeof localStorage !== 'undefined' && chain) {
         localStorage.setItem('angular_web3_configured_chain_id', chain);
+        localStorage.setItem('@appkit/active_caip_network_id', `eip155:${chain}`);
       }
     });
 
@@ -222,6 +226,8 @@ export class Web3Service {
 
   private clearConnectionState(showToast = false): void {
     this.balanceRequestSeq++;
+    this.inFlightBalanceKey = null;
+    this.inFlightBalancePromise = null;
     this.balanceChainId.set(null);
     if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
       localStorage.removeItem('angular_web3_last_address');
@@ -246,7 +252,40 @@ export class Web3Service {
     this.configuredChainId.set(idStr);
     if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
       localStorage.setItem('angular_web3_configured_chain_id', idStr);
+      localStorage.setItem('@appkit/active_caip_network_id', `eip155:${idStr}`);
     }
+  }
+
+  private withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`Timeout after ${timeoutMs}ms`)), timeoutMs);
+      promise.then(
+        value => {
+          clearTimeout(timer);
+          resolve(value);
+        },
+        err => {
+          clearTimeout(timer);
+          reject(err);
+        }
+      );
+    });
+  }
+
+  private parseHexBigInt(raw: unknown): bigint | null {
+    if (typeof raw === 'bigint') {
+      return raw;
+    }
+    if (typeof raw === 'string') {
+      const trimmed = raw.trim();
+      if (/^0x[0-9a-fA-F]+$/.test(trimmed)) {
+        return BigInt(trimmed);
+      }
+      if (/^\d+$/.test(trimmed)) {
+        return BigInt(trimmed);
+      }
+    }
+    return null;
   }
 
   public async handleAppKitNetworkChange(networkState: { chainId?: number | string | null }): Promise<void> {
@@ -290,8 +329,6 @@ export class Web3Service {
     }
   }
 
-  private isSyncingSavedNetwork = false;
-
   public getChainSymbol(chainId: number | string | null | undefined): string {
     const idNum = Number(chainId);
     if (!Number.isFinite(idNum) || idNum <= 0) {
@@ -325,12 +362,12 @@ export class Web3Service {
     return { name: 'Ether', symbol: 'ETH', decimals: 18 };
   }
 
-  private async readProviderChainId(provider: any): Promise<number | null> {
+  private async readProviderChainId(provider: any, timeoutMs = 2000): Promise<number | null> {
     if (!provider || typeof provider.request !== 'function') {
       return null;
     }
     try {
-      const raw = await provider.request({ method: 'eth_chainId' });
+      const raw = await this.withTimeout(provider.request({ method: 'eth_chainId' }), timeoutMs);
       const parsed = this.parseProviderChainId(raw);
       return parsed && parsed > 0 ? parsed : null;
     } catch (e) {
@@ -365,11 +402,7 @@ export class Web3Service {
       if (!nextChainId || nextChainId <= 0 || !this.isConnected()) {
         return;
       }
-      const idStr = nextChainId.toString();
-      this.configuredChainId.set(idStr);
-      if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
-        localStorage.setItem('angular_web3_configured_chain_id', idStr);
-      }
+      this.persistConfiguredChainId(nextChainId);
       this.checkAndUpdateNetworkState(nextChainId, true);
       void this.updateBalanceAndNetwork(nextChainId);
     });
@@ -398,7 +431,7 @@ export class Web3Service {
     });
   }
 
-  private async fetchBalanceFromRpcUrls(chainId: number, address: string, timeoutMs = 2500): Promise<bigint | null> {
+  private async fetchBalanceFromRpcUrls(chainId: number, address: string, timeoutMs = 3500): Promise<bigint | null> {
     if (typeof fetch !== 'function') {
       return null;
     }
@@ -408,7 +441,11 @@ export class Web3Service {
     }
 
     const controllers = rpcUrls.map(() => new AbortController());
-    const timers = controllers.map(controller => setTimeout(() => controller.abort(), timeoutMs));
+    const timers = controllers.map(controller => setTimeout(() => {
+      try {
+        controller.abort();
+      } catch (e) { }
+    }, timeoutMs));
 
     const requests = rpcUrls.map(async (rpcUrl, index) => {
       const response = await fetch(rpcUrl, {
@@ -426,19 +463,42 @@ export class Web3Service {
         throw new Error(`RPC HTTP ${response.status}`);
       }
       const payload = await response.json();
-      if (typeof payload?.result === 'string' && payload.result.startsWith('0x')) {
-        return BigInt(payload.result);
+      const parsed = this.parseHexBigInt(payload?.result);
+      if (parsed !== null) {
+        return parsed;
       }
       throw new Error('Invalid RPC balance response');
     });
 
     try {
-      return await Promise.any(requests);
-    } catch {
-      return null;
+      return await new Promise<bigint | null>(resolve => {
+        let settled = false;
+        let failedCount = 0;
+        requests.forEach(req => {
+          req.then(
+            val => {
+              if (!settled) {
+                settled = true;
+                resolve(val);
+              }
+            },
+            () => {
+              failedCount++;
+              if (!settled && failedCount === requests.length) {
+                settled = true;
+                resolve(null);
+              }
+            }
+          );
+        });
+      });
     } finally {
       timers.forEach(timer => clearTimeout(timer));
-      controllers.forEach(controller => controller.abort());
+      controllers.forEach(controller => {
+        try {
+          controller.abort();
+        } catch (e) { }
+      });
     }
   }
 
@@ -454,28 +514,32 @@ export class Web3Service {
         return null;
       }
       try {
-        const raw = await walletProvider.request({
-          method: 'eth_getBalance',
-          params: [address, 'latest']
-        });
+        const raw = await this.withTimeout(
+          walletProvider.request({
+            method: 'eth_getBalance',
+            params: [address, 'latest']
+          }),
+          3500
+        );
         const afterChainId = await this.readProviderChainId(walletProvider);
         if (afterChainId !== null && afterChainId !== chainId) {
           return null;
         }
-        if (typeof raw === 'string' && raw.startsWith('0x')) {
-          return BigInt(raw);
+        const parsed = this.parseHexBigInt(raw);
+        if (parsed !== null) {
+          return parsed;
         }
       } catch (e) {
         try {
           const ethersProvider = new BrowserProvider(walletProvider as any);
-          const balanceVal = await ethersProvider.getBalance(address);
+          const balanceVal = await this.withTimeout(ethersProvider.getBalance(address), 3500);
           const afterChainId = await this.readProviderChainId(walletProvider);
           if (afterChainId !== null && afterChainId !== chainId) {
             return null;
           }
           return balanceVal;
         } catch (err) {
-          console.error('[Web3] Error reading balance from wallet provider:', err);
+          console.warn('[Web3] Error reading balance from wallet provider:', err);
         }
       }
     }
@@ -532,6 +596,10 @@ export class Web3Service {
     const isDark = this.themeService.isDarkMode();
     const currentConfiguredId = Number(this.configuredChainId()) || 42161;
     const defaultChain = this.supportedChains.find(c => Number(c.id) === currentConfiguredId) || this.supportedChains[0];
+
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('@appkit/active_caip_network_id', `eip155:${currentConfiguredId}`);
+    }
 
     this.modal = createAppKit({
       adapters: [new CustomEthersAdapter(this)],
@@ -693,33 +761,48 @@ export class Web3Service {
     }
   }
 
-  public async updateBalanceAndNetwork(expectedChainId?: number) {
-    const requestId = ++this.balanceRequestSeq;
+  public async updateBalanceAndNetwork(expectedChainId?: number): Promise<void> {
     const currentAddress = this.address();
 
     if (!currentAddress) {
+      this.balanceRequestSeq++;
+      this.inFlightBalanceKey = null;
+      this.inFlightBalancePromise = null;
       this.balanceChainId.set(null);
       this.balance.set('0.0000');
       this.isBalanceLoading.set(false);
       return;
     }
 
-    try {
-      const walletProvider = this.modal?.getWalletProvider();
-      if (walletProvider) {
-        this.wrapProviderAutoAdd(walletProvider);
-        this.bindProviderEvents(walletProvider);
-      }
+    const preliminaryChainId = expectedChainId || this.chainId() || Number(this.configuredChainId()) || null;
+    if (preliminaryChainId && this.inFlightBalanceKey === `${currentAddress.toLowerCase()}:${preliminaryChainId}` && this.inFlightBalancePromise) {
+      return this.inFlightBalancePromise;
+    }
 
-      const providerChainId = walletProvider ? await this.readProviderChainId(walletProvider) : null;
-      if (requestId !== this.balanceRequestSeq || this.address() !== currentAddress) {
-        return;
-      }
+    const requestId = ++this.balanceRequestSeq;
+    const run = async (): Promise<void> => {
+      try {
+        const walletProvider = this.modal?.getWalletProvider();
+        if (walletProvider) {
+          this.wrapProviderAutoAdd(walletProvider);
+          this.bindProviderEvents(walletProvider);
+        }
 
-      const fallbackChainId = expectedChainId || this.chainId() || Number(this.configuredChainId()) || null;
-      const effectiveChainId = providerChainId ?? fallbackChainId;
+        const providerChainId = walletProvider ? await this.readProviderChainId(walletProvider) : null;
+        if (requestId !== this.balanceRequestSeq || this.address() !== currentAddress) {
+          return;
+        }
 
-      if (effectiveChainId && effectiveChainId > 0) {
+        const fallbackChainId = expectedChainId || this.chainId() || Number(this.configuredChainId()) || null;
+        const effectiveChainId = providerChainId ?? fallbackChainId;
+
+        if (!effectiveChainId || effectiveChainId <= 0) {
+          return;
+        }
+
+        const requestKey = `${currentAddress.toLowerCase()}:${effectiveChainId}`;
+        this.inFlightBalanceKey = requestKey;
+
         if (providerChainId !== null || this.chainId() === null) {
           this.checkAndUpdateNetworkState(effectiveChainId, false);
         }
@@ -727,9 +810,20 @@ export class Web3Service {
           this.isBalanceLoading.set(true);
         }
 
-        const balanceVal = await this.fetchBalanceForChain(currentAddress, effectiveChainId, walletProvider);
+        let balanceVal = await this.fetchBalanceForChain(currentAddress, effectiveChainId, walletProvider);
         if (requestId !== this.balanceRequestSeq || this.address() !== currentAddress) {
           return;
+        }
+
+        if (balanceVal === null) {
+          await new Promise(r => setTimeout(r, 600));
+          if (requestId !== this.balanceRequestSeq || this.address() !== currentAddress) {
+            return;
+          }
+          balanceVal = await this.fetchBalanceForChain(currentAddress, effectiveChainId, walletProvider);
+          if (requestId !== this.balanceRequestSeq || this.address() !== currentAddress) {
+            return;
+          }
         }
 
         const currentActiveChain = this.chainId();
@@ -742,12 +836,33 @@ export class Web3Service {
           this.balance.set(parseFloat(formattedBalance).toFixed(4));
           this.balanceChainId.set(effectiveChainId);
           this.chainSymbol.set(this.getChainSymbol(effectiveChainId));
+        } else if (this.balanceChainId() !== effectiveChainId) {
+          this.balance.set('--');
+          this.chainSymbol.set(this.getChainSymbol(effectiveChainId));
+        }
+        this.isBalanceLoading.set(false);
+      } catch (error) {
+        console.error('[Web3] Error updating balance or network:', error);
+        if (requestId === this.balanceRequestSeq) {
+          if (this.balanceChainId() !== this.chainId()) {
+            this.balance.set('--');
+          }
           this.isBalanceLoading.set(false);
         }
+      } finally {
+        if (requestId === this.balanceRequestSeq) {
+          this.inFlightBalanceKey = null;
+          this.inFlightBalancePromise = null;
+        }
       }
-    } catch (error) {
-      console.error('[Web3] Error updating balance or network:', error);
+    };
+
+    const promise = run();
+    if (preliminaryChainId) {
+      this.inFlightBalanceKey = `${currentAddress.toLowerCase()}:${preliminaryChainId}`;
     }
+    this.inFlightBalancePromise = promise;
+    return promise;
   }
 
   public async connect() {
@@ -993,27 +1108,21 @@ export class Web3Service {
             }
           }
 
-          const verifiedChainId = await this.waitForProviderChain(walletProvider, chainId, 2000);
+          const verifiedChainId = await this.waitForProviderChain(walletProvider, chainId, 6000);
           if (verifiedChainId !== chainId) {
             switchSucceeded = false;
             if (verifiedChainId) {
-              const actualStr = verifiedChainId.toString();
-              this.configuredChainId.set(actualStr);
-              if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
-                localStorage.setItem('angular_web3_configured_chain_id', actualStr);
-              }
+              this.persistConfiguredChainId(verifiedChainId);
               this.checkAndUpdateNetworkState(verifiedChainId, false);
               await this.updateBalanceAndNetwork(verifiedChainId);
             }
+            this.toastService.showToast(this.translationService.t('home.toast_tx_failed'), 'warning');
             return;
           }
         }
 
         if (switchSucceeded || !walletProvider?.request) {
-          this.configuredChainId.set(chainIdStr);
-          if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
-            localStorage.setItem('angular_web3_configured_chain_id', chainIdStr);
-          }
+          this.persistConfiguredChainId(chainIdStr);
 
           this.syncDefaultChainToProvider(chainId);
           this.checkAndUpdateNetworkState(chainId, true);
@@ -1032,11 +1141,7 @@ export class Web3Service {
         const walletProvider: any = this.modal?.getWalletProvider() || (typeof window !== 'undefined' ? (window as any).ethereum : null);
         const actualChainId = await this.readProviderChainId(walletProvider);
         if (actualChainId) {
-          const actualStr = actualChainId.toString();
-          this.configuredChainId.set(actualStr);
-          if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
-            localStorage.setItem('angular_web3_configured_chain_id', actualStr);
-          }
+          this.persistConfiguredChainId(actualChainId);
           this.checkAndUpdateNetworkState(actualChainId, false);
           await this.updateBalanceAndNetwork(actualChainId);
         }
@@ -1045,10 +1150,7 @@ export class Web3Service {
         this.isSwitchingNetwork = false;
       }
     } else {
-      this.configuredChainId.set(chainIdStr);
-      if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
-        localStorage.setItem('angular_web3_configured_chain_id', chainIdStr);
-      }
+      this.persistConfiguredChainId(chainIdStr);
       this.syncDefaultChainToProvider(chainId);
 
       const network = this.supportedChains.find(chain => Number(chain.id) === chainId);

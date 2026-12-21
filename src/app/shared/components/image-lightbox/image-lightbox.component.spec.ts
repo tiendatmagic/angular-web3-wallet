@@ -59,4 +59,26 @@ describe('ImageLightboxComponent', () => {
     expect(closedCount).toBe(1);
     expect(component.isOpen).toBe(false);
   });
+
+  it('uses distinct icons for rotate and reset actions and displays tooltip on focus', () => {
+    const resetBtn = fixture.nativeElement.querySelector(
+      `button[aria-label="${component.labels().resetViewAria}"]`
+    ) as HTMLButtonElement | null;
+    const rotateLeftBtn = fixture.nativeElement.querySelector(
+      `button[aria-label="${component.labels().rotateLeftAria}"]`
+    ) as HTMLButtonElement | null;
+    const rotateRightBtn = fixture.nativeElement.querySelector(
+      `button[aria-label="${component.labels().rotateRightAria}"]`
+    ) as HTMLButtonElement | null;
+
+    expect(rotateLeftBtn?.querySelector('circle')).toBeNull();
+    expect(rotateRightBtn?.querySelector('circle')).toBeNull();
+    expect(resetBtn?.querySelector('circle')).not.toBeNull();
+
+    resetBtn?.dispatchEvent(new Event('focusin'));
+    fixture.detectChanges();
+
+    expect(document.body.textContent).toContain(component.labels().resetViewAria);
+    resetBtn?.dispatchEvent(new Event('focusout'));
+  });
 });

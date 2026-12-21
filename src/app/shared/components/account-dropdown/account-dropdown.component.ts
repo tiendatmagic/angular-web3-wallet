@@ -106,6 +106,9 @@ export class AccountDropdownComponent implements OnDestroy {
       this.dropdownService.open(this.instanceId);
       this.attachListeners();
       this.updateDropdownPosition();
+      if (this.stateService.isConnected() && this.stateService.balance() === '--') {
+        void this.stateService.web3Service.updateBalanceAndNetwork();
+      }
       this.cdr.markForCheck();
     } else {
       this.dropdownService.close(this.instanceId);

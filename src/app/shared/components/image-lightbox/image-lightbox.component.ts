@@ -16,6 +16,7 @@ import {
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { IconComponent } from '../icon/icon.component';
 import { ButtonComponent } from '../button/button.component';
+import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { TranslationService } from '@core/services/translation.service';
 
 export interface LightboxImage {
@@ -35,7 +36,7 @@ const ZOOM_STEP = 0.25;
   selector: 'app-image-lightbox',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, IconComponent, ButtonComponent],
+  imports: [CommonModule, IconComponent, ButtonComponent, TooltipDirective],
   templateUrl: './image-lightbox.component.html',
   host: {
     class: 'block',
