@@ -433,12 +433,14 @@ describe('Web3Service', () => {
 
   describe('signMessage, transfer and contract tx safety', () => {
     it('should sign message directly via EIP-1193 personal_sign with UTF-8 hex payload and active address', async () => {
+      const mockRequest = vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+        if (method === 'eth_chainId') return '0x61';
+        if (method === 'eth_accounts') return ['0x7a52000000000000000000000000000000002222'];
+        if (method === 'personal_sign') return '0xsigned_hex_result';
+        return null;
+      });
       const mockProvider = {
-        request: vi.fn().mockImplementation(async ({ method }: { method: string }) => {
-          if (method === 'eth_chainId') return '0x61';
-          if (method === 'personal_sign') return '0xsigned_hex_result';
-          return null;
-        }),
+        request: mockRequest,
         on: vi.fn()
       };
 
@@ -454,7 +456,7 @@ describe('Web3Service', () => {
       const sig = await service.signMessage('Hello Web3');
 
       expect(sig).toBe('0xsigned_hex_result');
-      expect(mockProvider.request).toHaveBeenCalledWith({
+      expect(mockRequest).toHaveBeenCalledWith({
         method: 'personal_sign',
         params: ['0x48656c6c6f2057656233', '0x7a52000000000000000000000000000000002222']
       });
