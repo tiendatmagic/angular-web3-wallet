@@ -177,6 +177,7 @@ export interface TranslationDictionary {
     toast_session_sync_error: string;
     toast_insufficient_funds: string;
     toast_wallet_unsupported_chain_or_method: string;
+    toast_wallet_unauthorized: string;
   };
   cards: {
     buttons: {

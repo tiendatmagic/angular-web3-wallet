@@ -1041,6 +1041,15 @@ export class Web3Service {
     }
 
     if (
+      err?.code === 4100 ||
+      err?.info?.error?.code === 4100 ||
+      errStr.includes('not been authorized') ||
+      errStr.includes('unauthorized')
+    ) {
+      return this.translationService.t('home.toast_wallet_unauthorized');
+    }
+
+    if (
       err?.code === 5201 ||
       errStr.includes('unknown method')
     ) {
@@ -1244,6 +1253,68 @@ export class Web3Service {
     this.checkAndUpdateNetworkState(targetChainId, false);
   }
 
+  private isUnauthorizedError(err: any): boolean {
+    const code = err?.code ?? err?.info?.error?.code ?? err?.data?.originalError?.code ?? err?.cause?.code;
+    if (code === 4100) return true;
+    const msg = (err?.message || err?.reason || '').toLowerCase();
+    return msg.includes('not been authorized') || msg.includes('unauthorized');
+  }
+
+  private async ensureAuthorizedAccount(provider: any, preferredAddress?: string | null): Promise<string> {
+    if (!provider || typeof provider.request !== 'function') {
+      if (preferredAddress) return preferredAddress;
+      throw new Error(this.translationService.t('showcase.web3_wallet_not_connected'));
+    }
+
+    const pickAccount = (accounts: unknown): string | null => {
+      if (!Array.isArray(accounts) || accounts.length === 0) return null;
+      const valid = accounts.filter((a): a is string => typeof a === 'string' && a.length > 0);
+      if (valid.length === 0) return null;
+      if (preferredAddress) {
+        const matched = valid.find(a => a.toLowerCase() === preferredAddress.toLowerCase());
+        if (matched) return matched;
+      }
+      return valid[0];
+    };
+
+    try {
+      const existing = await this.withTimeout<unknown>(provider.request({ method: 'eth_accounts' }), 3000);
+      const matchedExisting = pickAccount(existing);
+      if (matchedExisting && (!preferredAddress || matchedExisting.toLowerCase() === preferredAddress.toLowerCase())) {
+        return matchedExisting;
+      }
+    } catch (e) { }
+
+    try {
+      const requested = await provider.request({ method: 'eth_requestAccounts' });
+      const authorized = pickAccount(requested);
+      if (authorized) {
+        if (authorized.toLowerCase() !== (this.address() || '').toLowerCase()) {
+          this.address.set(authorized);
+          if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+            localStorage.setItem('angular_web3_last_address', authorized);
+          }
+        }
+        return authorized;
+      }
+    } catch (reqErr: any) {
+      const code = reqErr?.code ?? reqErr?.info?.error?.code;
+      const msg = (reqErr?.message || '').toLowerCase();
+      if (code === 4001 || code === 'ACTION_REJECTED' || msg.includes('user rejected') || msg.includes('user denied')) {
+        throw reqErr;
+      }
+      if (preferredAddress) {
+        return preferredAddress;
+      }
+      throw reqErr;
+    }
+
+    if (preferredAddress) {
+      return preferredAddress;
+    }
+    throw new Error(this.translationService.t('showcase.web3_wallet_not_connected'));
+  }
+
   public async getSigner(targetChainIdParam?: number | string) {
     if (!this.isEnabled) throw new Error(this.translationService.t('showcase.web3_disabled'));
     const walletProvider: any = await this.getWalletProviderWithRetry(3000);
@@ -1254,20 +1325,20 @@ export class Web3Service {
     const targetChainId = Number(targetChainIdParam || this.configuredChainId() || this.chainId() || 42161);
     this.syncDefaultChainToProvider(targetChainId);
 
+    const authorizedAddress = await this.ensureAuthorizedAccount(walletProvider, this.address());
     const ethersProvider = new BrowserProvider(walletProvider as any, 'any');
-    const currentAddress = this.address();
     const originalSend = ethersProvider.send.bind(ethersProvider);
 
     ethersProvider.send = async (method: string, params: any[]) => {
       if (method === 'eth_requestAccounts' || method === 'eth_accounts') {
-        if (currentAddress) {
-          return [currentAddress];
+        if (authorizedAddress) {
+          return [authorizedAddress];
         }
       }
       return await originalSend(method, params);
     };
 
-    return await ethersProvider.getSigner(currentAddress || undefined);
+    return await ethersProvider.getSigner(authorizedAddress || undefined);
   }
 
   public async signMessage(message: string): Promise<string> {
@@ -1288,13 +1359,37 @@ export class Web3Service {
     this.syncDefaultChainToProvider(activeChainId);
 
     if (typeof walletProvider.request === 'function') {
+      const authorizedAddress = await this.ensureAuthorizedAccount(walletProvider, userAddress);
       const hexMessage = hexlify(toUtf8Bytes(message));
-      const signature = await walletProvider.request({
-        method: 'personal_sign',
-        params: [hexMessage, userAddress]
-      });
-      if (typeof signature === 'string' && signature.length > 0) {
-        return signature;
+      try {
+        const signature = await walletProvider.request({
+          method: 'personal_sign',
+          params: [hexMessage, authorizedAddress]
+        });
+        if (typeof signature === 'string' && signature.length > 0) {
+          return signature;
+        }
+      } catch (signErr: any) {
+        if (this.isUnauthorizedError(signErr)) {
+          const reauthorized = await walletProvider.request({ method: 'eth_requestAccounts' });
+          const nextAccount = Array.isArray(reauthorized) && typeof reauthorized[0] === 'string'
+            ? reauthorized[0]
+            : authorizedAddress;
+          if (nextAccount.toLowerCase() !== (this.address() || '').toLowerCase()) {
+            this.address.set(nextAccount);
+            if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+              localStorage.setItem('angular_web3_last_address', nextAccount);
+            }
+          }
+          const retrySignature = await walletProvider.request({
+            method: 'personal_sign',
+            params: [hexMessage, nextAccount]
+          });
+          if (typeof retrySignature === 'string' && retrySignature.length > 0) {
+            return retrySignature;
+          }
+        }
+        throw signErr;
       }
     }
 
@@ -1328,12 +1423,13 @@ export class Web3Service {
       throw new Error('Wallet provider is not available');
     }
 
+    const authorizedAddress = await this.ensureAuthorizedAccount(walletProvider, userAddress);
     await this.ensureProviderChain(walletProvider, chainId);
 
     const valHex = '0x' + valBigInt.toString(16);
 
     const txParams: any = {
-      from: userAddress,
+      from: authorizedAddress,
       to,
       value: valHex,
       data: '0x'

@@ -590,5 +590,40 @@ describe('Web3Service', () => {
       expect(onSuccess).not.toHaveBeenCalled();
       expect(onError).toHaveBeenCalledTimes(1);
     });
+
+    it('should request account authorization and retry personal_sign when wallet returns 4100 unauthorized', async () => {
+      let signAttempts = 0;
+      const requestSpy = vi.fn().mockImplementation(async ({ method }: { method: string }) => {
+        if (method === 'eth_chainId') return '0x66eee';
+        if (method === 'eth_accounts') return [];
+        if (method === 'eth_requestAccounts') return ['0x7a52000000000000000000000000000000002222'];
+        if (method === 'personal_sign') {
+          signAttempts++;
+          if (signAttempts === 1) {
+            const err: any = new Error('The requested account and/or method has not been authorized by the user.');
+            err.code = 4100;
+            throw err;
+          }
+          return '0xreauthorized_sig';
+        }
+        return null;
+      });
+      const mockProvider = { request: requestSpy, on: vi.fn() };
+
+      (service as any).modal = {
+        getWalletProvider: () => mockProvider,
+        switchNetwork: vi.fn().mockResolvedValue(undefined),
+        close: vi.fn()
+      };
+
+      service.address.set('0x7a52000000000000000000000000000000002222');
+      service.isConnected.set(true);
+
+      const sig = await service.signMessage('Hello MetaMask');
+
+      expect(sig).toBe('0xreauthorized_sig');
+      expect(signAttempts).toBe(2);
+      expect(requestSpy).toHaveBeenCalledWith({ method: 'eth_requestAccounts' });
+    });
   });
 });
