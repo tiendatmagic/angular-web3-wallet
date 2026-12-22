@@ -30,6 +30,7 @@ describe('ToastComponent & ToastService', () => {
 
     const toastEl: HTMLElement = fixture.nativeElement.querySelector('.toast-animate');
     expect(toastEl).toBeTruthy();
+    expect(toastEl.classList.contains('glass-popover')).toBe(true);
     expect(toastEl.textContent).toContain('Saved');
 
     const progressEl: HTMLElement = toastEl.querySelector('.origin-left')!;
