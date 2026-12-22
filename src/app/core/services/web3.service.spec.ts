@@ -591,11 +591,12 @@ describe('Web3Service', () => {
       expect(onError).toHaveBeenCalledTimes(1);
     });
 
-    it('should request account authorization and retry personal_sign when wallet returns 4100 unauthorized', async () => {
+    it('should request wallet_requestPermissions and retry personal_sign when wallet returns 4100 unauthorized', async () => {
       let signAttempts = 0;
       const requestSpy = vi.fn().mockImplementation(async ({ method }: { method: string }) => {
         if (method === 'eth_chainId') return '0x66eee';
-        if (method === 'eth_accounts') return [];
+        if (method === 'eth_accounts') return ['0x7a52000000000000000000000000000000002222'];
+        if (method === 'wallet_requestPermissions') return [{ parentCapability: 'eth_accounts' }];
         if (method === 'eth_requestAccounts') return ['0x7a52000000000000000000000000000000002222'];
         if (method === 'personal_sign') {
           signAttempts++;
@@ -623,7 +624,10 @@ describe('Web3Service', () => {
 
       expect(sig).toBe('0xreauthorized_sig');
       expect(signAttempts).toBe(2);
-      expect(requestSpy).toHaveBeenCalledWith({ method: 'eth_requestAccounts' });
+      expect(requestSpy).toHaveBeenCalledWith({
+        method: 'wallet_requestPermissions',
+        params: [{ eth_accounts: {} }]
+      });
     });
   });
 });

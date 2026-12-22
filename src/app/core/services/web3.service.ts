@@ -1260,6 +1260,24 @@ export class Web3Service {
     return msg.includes('not been authorized') || msg.includes('unauthorized');
   }
 
+  private async reauthorizeWalletPermissions(provider: any): Promise<void> {
+    if (!provider || typeof provider.request !== 'function') {
+      return;
+    }
+    try {
+      await provider.request({
+        method: 'wallet_requestPermissions',
+        params: [{ eth_accounts: {} }]
+      });
+    } catch (permErr: any) {
+      const code = permErr?.code ?? permErr?.info?.error?.code;
+      const msg = (permErr?.message || '').toLowerCase();
+      if (code === 4001 || code === 'ACTION_REJECTED' || msg.includes('user rejected') || msg.includes('user denied')) {
+        throw permErr;
+      }
+    }
+  }
+
   private async ensureAuthorizedAccount(provider: any, preferredAddress?: string | null): Promise<string> {
     if (!provider || typeof provider.request !== 'function') {
       if (preferredAddress) return preferredAddress;
@@ -1371,6 +1389,7 @@ export class Web3Service {
         }
       } catch (signErr: any) {
         if (this.isUnauthorizedError(signErr)) {
+          await this.reauthorizeWalletPermissions(walletProvider);
           const reauthorized = await walletProvider.request({ method: 'eth_requestAccounts' });
           const nextAccount = Array.isArray(reauthorized) && typeof reauthorized[0] === 'string'
             ? reauthorized[0]
@@ -1450,12 +1469,28 @@ export class Web3Service {
       }
     }
 
-    const txHash = await walletProvider.request({
-      method: 'eth_sendTransaction',
-      params: [txParams]
-    });
-
-    return { hash: txHash };
+    try {
+      const txHash = await walletProvider.request({
+        method: 'eth_sendTransaction',
+        params: [txParams]
+      });
+      return { hash: txHash };
+    } catch (txErr: any) {
+      if (this.isUnauthorizedError(txErr)) {
+        await this.reauthorizeWalletPermissions(walletProvider);
+        const reauthorized = await walletProvider.request({ method: 'eth_requestAccounts' });
+        const nextAccount = Array.isArray(reauthorized) && typeof reauthorized[0] === 'string'
+          ? reauthorized[0]
+          : authorizedAddress;
+        txParams.from = nextAccount;
+        const retryHash = await walletProvider.request({
+          method: 'eth_sendTransaction',
+          params: [txParams]
+        });
+        return { hash: retryHash };
+      }
+      throw txErr;
+    }
   }
 
   public getReadonlyProvider(chainId?: number | string): JsonRpcProvider {
