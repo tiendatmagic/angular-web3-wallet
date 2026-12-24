@@ -515,7 +515,7 @@ describe('Web3Service', () => {
       ).rejects.toThrow('Transfer amount must be greater than 0');
     });
 
-    it('should attach hex gas overrides in sendNativeTransaction when provided', async () => {
+    it('should attach hex gas overrides without hardcoding 21000 gas limit in sendNativeTransaction', async () => {
       const requestSpy = vi.fn().mockImplementation(async ({ method }: { method: string }) => {
         if (method === 'eth_chainId') return '0x61';
         if (method === 'eth_sendTransaction') return '0xtxhash123';
@@ -543,15 +543,14 @@ describe('Web3Service', () => {
       );
 
       expect(res.hash).toBe('0xtxhash123');
-      expect(requestSpy).toHaveBeenCalledWith({
-        method: 'eth_sendTransaction',
-        params: [
-          expect.objectContaining({
-            gas: '0x5208',
-            gasPrice: '0x10c388d00'
-          })
-        ]
-      });
+      const sentCall = requestSpy.mock.calls.find(([arg]) => arg?.method === 'eth_sendTransaction');
+      expect(sentCall).toBeDefined();
+      expect(sentCall![0].params[0]).toEqual(
+        expect.objectContaining({
+          gasPrice: '0x10c388d00'
+        })
+      );
+      expect(sentCall![0].params[0].gas).toBeUndefined();
     });
 
     it('should notify onError when background transaction receipt has status 0 (reverted)', async () => {

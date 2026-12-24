@@ -1454,10 +1454,6 @@ export class Web3Service {
       data: '0x'
     };
 
-    if (chainId === 56 || chainId === 97) {
-      txParams.gas = '0x5208';
-    }
-
     if (gasOverrides) {
       if (gasOverrides.gasPrice !== undefined && gasOverrides.gasPrice !== null) {
         txParams.gasPrice = '0x' + BigInt(gasOverrides.gasPrice).toString(16);
